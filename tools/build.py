@@ -1,7 +1,13 @@
-import json, sys
+import base64, json, os, re, sys
 root = sys.argv[1]
 a = json.load(open(f"{root}/src/assets.json"))
 s = open(f"{root}/src/index.template.html").read()
+# The lockup comes from Figma as vector (src/lockup.svg); assets.json keeps the old raster as a fallback.
+if os.path.exists(f"{root}/src/lockup.svg"):
+    svg = open(f"{root}/src/lockup.svg").read()
+    vb = re.search(r'viewBox="([^"]+)"', svg).group(1).split()
+    a["lockup"] = "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+    a["lockup_w"], a["lockup_h"] = vb[2], vb[3]
 for k, v in {"LOCKUP": a["lockup"], "LOCKUP_W": str(a["lockup_w"]), "LOCKUP_H": str(a["lockup_h"]),
              "MARK_PATHS": a["mark_paths"], "MARK_VB": a["mark_vb"]}.items():
     s = s.replace("{{" + k + "}}", v)
@@ -39,6 +45,8 @@ def team(m):
 s = re.sub(r"\{\{TEAM:([a-z0-9-]+)\|([A-Z]{2})\}\}", team, s)
 s = re.sub(r"\{\{PRESS:([a-z0-9-]+)\|([^}]+)\}\}", press, s)
 assert "{{" not in s
+# Review notes live in the source only.
+s = re.sub(r'\s+data-note="[^"]*"', "", s)
 os.makedirs(f"{root}/dist", exist_ok=True)
 open(f"{root}/dist/index.html", "w").write(s)
 # Standalone page at the repo root: opens directly in a browser and works on GitHub Pages.

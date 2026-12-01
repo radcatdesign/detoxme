@@ -2,7 +2,7 @@
 
 The coming-soon landing page for the new Detox Me app from Silent Spring Institute. Designed and built by RADCAT.
 
-Open `index.html` in a browser to view it. It's a single self-contained file: images, logos and scripts are inlined, and the only outside requests are Google Fonts (Nunito Sans) and GSAP from jsDelivr.
+Open `index.html` in a browser to view it. It's a single self-contained file: images, logos and scripts are inlined, and the only outside requests are Google Fonts (Nunito Sans), GSAP from jsDelivr and, when deployed, the assistant's `/api/assistant`.
 
 ## Edit and rebuild
 
@@ -24,14 +24,28 @@ That writes two files:
 - `src/img/`: photos. Any `name.jpg` here is available as `{{IMG_NAME}}`.
 - `src/img/press/`: "As featured in" logos.
 - `src/img/team/`: researcher headshots, named by their silentspring.org profile slug. Missing ones fall back to initials.
-- `src/assets.json`: the Detox Me lockup and mark, made by `tools/make_assets.py`.
+- `src/lockup.svg`: the Detox Me lockup, exported as vector from the Figma Landing Page file. `src/assets.json` holds the mark and an older raster lockup, made by `tools/make_assets.py`.
+- `src/assistant-kb.json`: everything the Detox Me assistant knows and says: answers, suggested questions, the rules it follows and the health-question guard.
+- `api/assistant.js`: optional AI backend for the assistant (see below).
+
+## The Detox Me assistant
+
+The "Ask Detox Me" button opens a chat that answers questions about the app, the study and Silent Spring Institute, and links to resources. It never gives medical advice: questions about symptoms, treatment, test results, pregnancy, children's health or emergencies get a fixed reply pointing to a doctor, 911 or Poison Control, and never reach a model.
+
+How it answers depends on where the page runs:
+
+- **On a deployed site with `api/assistant.js`** (Vercel): Claude answers from `src/assistant-kb.json`. Set `ANTHROPIC_API_KEY` in the Vercel project settings to turn it on. `ASSISTANT_MODEL` overrides the default model (`claude-haiku-5-5`).
+- **Inside Claude** (the artifact link): Claude answers using the viewer's own Claude account, after they allow it.
+- **Anywhere else** (GitHub Pages, a plain file, or before the key is set): it matches the question to the closest FAQ answer.
+
+To change what it says, edit `src/assistant-kb.json` and rebuild.
 
 ## Before launch
 
-Turn on **Review notes** in the top bar to see every open item on the page. The main ones:
+Open items are marked with `data-note` attributes in `src/index.template.html` (stripped from the built page). The main ones:
 
 - The notify form posts nowhere yet. Set `notifyEndpoint` in the `CONFIG` block near the bottom of `src/index.template.html`.
-- The film player needs `sizzleSrc`, captions and a poster in the same block.
+- The hero film needs `sizzleSrc` and captions in the same block. Until then the play button says the film is coming soon, and the poster is the hero photo.
 - The kit photo in the gifting section is an AI placeholder render. Replace `src/img/kit.jpg` with a real photo of the kit.
 - Copy marked as RADCAT drafts needs SSI and IRB sign-off.
 - Researcher headshots still need to be pulled from silentspring.org.
