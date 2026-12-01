@@ -964,15 +964,15 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
           <li><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg></span>Swap what matters first</li>
         </ul>
         <div class="mores">
-          <details class="more">
+          <details class="more" name="pcr-more">
             <summary>How the report works</summary>
             <div class="more-body"><p>We analyze the ingredients in your products and how you use them, then show you which ones are the riskiest and worth swapping for safer alternatives. No overwhelm, no need to toss everything out. Your personalized report shows you where to start.</p></div>
           </details>
-          <details class="more">
+          <details class="more" name="pcr-more">
             <summary>How it's different</summary>
             <div class="more-body"><p>Unlike other apps, our product report tool looks at both hazardous ingredients in your products and how much you're exposed in your daily life. You'll get clear steps for reducing your exposure, backed by the latest science.</p></div>
           </details>
-          <details class="more">
+          <details class="more" name="pcr-more">
             <summary>Included with the Exposure Project</summary>
             <div class="more-body"><p>Your sign-up includes a personal care product report, available in the Detox Me app. (You can also sign up for the product report on its own.) Start building your inventory right away by snapping photos of your products and answering a few questions about how you use them. Then, while wearing the wristband, log each time you use each product for 7 days. We'll build a prioritized roadmap showing which products pose the greatest risk and should be swapped out first.</p></div>
           </details>
@@ -1892,6 +1892,11 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
   document.querySelectorAll("details").forEach(function (d) {
     d.addEventListener("toggle", function () {
       if (d.open) track("faq_open", { question: d.querySelector("summary").textContent.trim() });
+      // One open at a time inside a named group (native in newer browsers, this covers the rest)
+      var group = d.getAttribute("name");
+      if (d.open && group) {
+        document.querySelectorAll('details[name="' + group + '"]').forEach(function (o) { if (o !== d && o.open) o.open = false; });
+      }
     });
   });
 
