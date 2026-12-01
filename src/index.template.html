@@ -1,0 +1,1465 @@
+<title>Detox Me Soft Launch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The new Detox Me from Silent Spring Institute is coming soon. Wear a chemical-sensing wristband, scan your personal care products, and get clear steps to reduce your exposures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap">
+<script>
+/* Motion is opt-in: content only starts hidden when animation can actually run. */
+(function () {
+  try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anm"); } catch (e) {}
+  setTimeout(function () { if (!window.gsap || !window.ScrollTrigger || !window.SplitText) document.documentElement.classList.remove("anm"); }, 4000);
+})();
+</script>
+<style>
+/* Layout: Stringer editorial kit (BYQ Supply) in Detox Me colours. Hairlines, label-led sections,
+   big tight headlines, square media. Navy carries the study, paper and white carry the product. */
+:root {
+  color-scheme: light;
+  --azure: #2962ff;
+  --azure-shade: #1f4abf;
+  --azure-tint: #eaefff;
+  --navy: #0e2b5c;
+  --navy-deep: #0a2148;
+  --ink: #0b1a36;
+  --ink-2: rgba(11, 26, 54, 0.66);
+  --line: rgba(11, 26, 54, 0.14);
+  --paper: #eef1f6;
+  --surface: #ffffff;
+  --on-navy: #ffffff;
+  --on-navy-2: rgba(255, 255, 255, 0.7);
+  --on-navy-line: rgba(255, 255, 255, 0.16);
+  --swirl: rgba(41, 98, 255, 0.34);
+  --error: #a8261a;
+  --error-on-navy: #ffb3a8;
+  --note: #b45309;
+  --note-bg: #fdf2d9;
+  --note-light: #f59e0b;
+
+  --font: "Nunito Sans", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-hero: clamp(3rem, 0.9rem + 5.6vw, 6.25rem);
+  --fs-display: clamp(2.5rem, 1.25rem + 3.6vw, 4.5rem);
+  --fs-h2: clamp(2rem, 1.3rem + 2vw, 3rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+
+  --wrap: 1320px;
+  --gut: clamp(20px, 2.6vw, 36px);
+  --gap: 16px;
+  --pad: clamp(88px, 10vw, 152px);
+  --pill: 100px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, figure, ul, ol { margin: 0; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
+a { color: inherit; }
+img, video { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--azure); outline-offset: 3px; }
+.on-navy :focus-visible { outline-color: var(--on-navy); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gut));
+  margin-inline: auto;
+  padding-left: max(var(--gut), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
+}
+.band { padding-block: var(--pad); }
+.paper { background: var(--paper); }
+.on-navy { background: var(--navy); color: var(--on-navy); }
+
+/* Type */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.label::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--azure); }
+.on-navy .label { color: var(--on-navy-2); }
+.on-navy .label::before { background: #7ea0ff; }
+.label.plain::before { display: none; }
+.display { font-size: var(--fs-display); line-height: 0.98; letter-spacing: -0.035em; }
+.h2 { font-size: var(--fs-h2); line-height: 1.04; letter-spacing: -0.03em; }
+.lead { font-size: var(--fs-lead); line-height: 1.45; color: var(--ink-2); max-width: 36em; }
+.on-navy .lead { color: var(--on-navy-2); }
+.muted { color: var(--ink-2); }
+.on-navy .muted { color: var(--on-navy-2); }
+
+.lockup {
+  display: block;
+  width: 156px;
+  aspect-ratio: {{LOCKUP_W}} / {{LOCKUP_H}};
+  background: currentColor;
+  -webkit-mask: var(--lockup) center / contain no-repeat;
+  mask: var(--lockup) center / contain no-repeat;
+}
+:root { --lockup: url("{{LOCKUP}}"); }
+
+.icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons + links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--azure);
+  color: var(--on-navy);
+  font: 700 0.9375rem/1 var(--font);
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 300ms var(--ease);
+}
+.btn:hover { background: var(--azure-shade); }
+.btn[aria-busy="true"] { opacity: 0.7; cursor: progress; }
+.btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--surface); }
+.on-navy .btn-line { color: var(--on-navy); box-shadow: inset 0 0 0 1px var(--on-navy-line); }
+.on-navy .btn-line:hover { background: var(--on-navy); color: var(--navy); }
+[data-anm-magnetic-text] { display: block; line-height: 1; user-select: none; -webkit-user-select: none; }
+
+/* Annnimate Text Underline (CSS only) */
+.tlink {
+  display: inline-block;
+  padding-bottom: 4px;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+}
+[data-anm-text-underline] {
+  --anm-underline-color: currentColor;
+  --anm-underline-height: 1px;
+  --anm-duration: 0.4s;
+  --anm-easing: cubic-bezier(0.16, 1, 0.3, 1);
+  --anm-initial-scale: 0;
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+[data-anm-text-underline]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--anm-underline-height);
+  background-color: var(--anm-underline-color);
+  transform: scaleX(var(--anm-initial-scale));
+  transform-origin: right center;
+  transition: transform var(--anm-duration) var(--anm-easing);
+}
+[data-anm-text-underline]:hover::after,
+[data-anm-text-underline]:focus-visible::after { transform: scaleX(1); transform-origin: left center; }
+[data-anm-text-underline][data-anm-initial-scale="25"] { --anm-initial-scale: 0.25; }
+[data-anm-text-underline][data-anm-initial-scale="100"] { --anm-initial-scale: 1; }
+
+/* Annnimate reveal states. Scoped to html.anm so nothing stays hidden if the motion
+   scripts never load or the visitor asks for reduced motion. */
+html.anm [data-anm-scroll-text-reveal] { visibility: hidden; }
+html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
+[data-anm-scroll-text-reveal] .split-line { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+[data-anm-scroll-text-reveal] .split-word { will-change: transform; }
+[data-anm-scroll-reveal="clip"] { overflow: hidden; }
+[data-anm-parallax] { will-change: transform; }
+.rectangle_text_reveal_line_wrapper { padding-bottom: 0.12em; margin-bottom: -0.12em; vertical-align: top; }
+.rectangle_text_reveal_line { display: inline-block; position: relative; }
+
+/* Top bar */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.topbar .lockup { color: var(--navy); width: 140px; }
+.topnav { display: none; align-items: center; gap: 28px; }
+@media (min-width: 1040px) { .topnav { display: flex; } }
+.topnav a { color: var(--ink); }
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+.topbar-actions .btn { min-height: 42px; padding: 0 20px; font-size: 0.875rem; }
+@media (max-width: 599px) { .topbar-actions .btn { display: none; } }
+.review-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--ink-2);
+  font: 700 0.6875rem/1 var(--font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.review-toggle::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.review-toggle[aria-pressed="true"] { color: var(--note); border-color: var(--note-light); }
+.review-toggle[aria-pressed="true"]::before { background: var(--note-light); }
+
+/* Hero: BYQ email-signup hero (nimbus-hero-17). Short on purpose, so the logos and
+   the next section show above the fold. */
+.hero { background: var(--surface); padding-block: clamp(32px, 4vw, 56px) clamp(36px, 4vw, 56px); }
+.hero-grid { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(40px, 5vw, 88px); } }
+.hero-copy { display: grid; gap: 24px; align-content: center; }
+.hero h1 { font-size: clamp(2.375rem, 0.9rem + 4.1vw, 4.75rem); line-height: 0.98; letter-spacing: -0.045em; }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px 8px 11px; border: 1px solid var(--line); border-radius: var(--pill); font-size: 0.875rem; font-weight: 600; }
+.chips .icon { width: 18px; height: 18px; color: var(--azure); }
+.hero-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.hero-caption p { font-size: var(--fs-small); color: var(--ink-2); }
+.hero-media { position: relative; }
+.hero-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--paper); }
+.hero-frame img { position: absolute; left: 0; top: -40px; width: 100%; height: calc(100% + 40px); object-fit: cover; object-position: 56% 60%; }
+.hero-float { position: absolute; left: -28px; bottom: 28px; display: flex; align-items: center; gap: 14px; max-width: 300px; padding: 16px 20px 16px 16px; background: var(--navy); color: var(--on-navy); box-shadow: 0 24px 48px -24px rgba(10, 33, 72, 0.55); }
+.hero-float .mark { border-color: var(--on-navy-line); background: transparent; color: #9db6ff; }
+.hero-float strong { display: block; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; }
+.hero-float span { display: block; font-size: 0.8125rem; line-height: 1.35; color: var(--on-navy-2); }
+@media (max-width: 1099px) { .hero-float { left: 14px; bottom: 14px; } }
+@media (max-width: 599px) { .hero-float { position: relative; left: auto; bottom: auto; max-width: none; margin: -28px 14px 0; } }
+
+/* Notify form: boxed field with the button inside */
+.notify { display: grid; gap: 10px; max-width: 600px; }
+.notify-row { display: flex; gap: 6px; padding: 6px; border-radius: var(--pill); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(10, 33, 72, 0.06); transition: box-shadow 200ms var(--ease); }
+.notify-row:focus-within { box-shadow: 0 0 0 2px var(--azure); }
+.notify input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--ink);
+  font: 400 1.0625rem/1 var(--font);
+}
+.notify input[type="email"]::placeholder { color: var(--ink-2); }
+.notify input[type="email"]:focus { outline: none; }
+.notify .btn { min-height: 52px; flex: none; }
+.notify-fine { font-size: var(--fs-small); color: var(--ink-2); }
+.on-navy .notify-fine { color: var(--on-navy-2); }
+.notify-error { font-size: var(--fs-small); font-weight: 700; color: var(--error); }
+.on-navy .notify-error { color: var(--error-on-navy); }
+.notify-row[data-invalid] { box-shadow: 0 0 0 2px var(--error); }
+.on-navy .notify-row[data-invalid] { box-shadow: 0 0 0 2px var(--error-on-navy); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.notify-done { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; max-width: 600px; padding: 18px 0; border-top: 1px solid var(--on-navy-line); border-bottom: 1px solid var(--on-navy-line); }
+.notify-done svg { width: 40px; height: 40px; }
+.notify-done strong { display: block; font-size: 1.0625rem; font-weight: 700; }
+.notify-done span { color: var(--on-navy-2); font-size: var(--fs-small); }
+@media (max-width: 479px) {
+  .notify-row, .notify-row:focus-within, .notify-row[data-invalid], .on-navy .notify-row[data-invalid] { flex-direction: column; gap: 12px; padding: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .notify input[type="email"] { flex: none; width: 100%; height: 56px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+  .notify input[type="email"]:focus { box-shadow: 0 0 0 2px var(--azure); }
+  .notify-row[data-invalid] input[type="email"] { box-shadow: 0 0 0 2px var(--error); }
+  .on-navy .notify-row[data-invalid] input[type="email"] { box-shadow: 0 0 0 2px var(--error-on-navy); }
+  .notify .btn { width: 100%; min-height: 56px; }
+}
+
+/* Press: one compact scrolling strip */
+.press { background: var(--surface); color: var(--ink); padding-block: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.press-grid { display: grid; gap: 14px; align-items: center; }
+@media (min-width: 900px) { .press-grid { grid-template-columns: 150px minmax(0, 1fr); gap: 24px; } }
+.press .label { color: var(--ink-2); }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 46s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+.press-row { list-style: none; margin: 0; padding: 0 0 0 0; display: flex; align-items: center; gap: 56px; padding-right: 56px; }
+.press-row a { --logo-h: 26px; display: grid; place-items: center; min-height: 56px; color: var(--ink); text-decoration: none; opacity: 0.5; transition: opacity 300ms var(--ease); }
+.press-row a:hover, .press-row a:focus-visible { opacity: 0.95; }
+.press-row img { display: block; width: auto; height: calc(var(--logo-h) * 0.92); filter: brightness(0); }
+.press-name { font-size: 0.9375rem; font-weight: 700; white-space: nowrap; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; width: auto; }
+  .press-row { flex-wrap: wrap; gap: 20px 40px; padding-right: 0; }
+  .press-row[aria-hidden="true"] { display: none; }
+}
+
+/* Icon marker (Stringer step square) */
+.mark { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--azure); }
+.mark .icon { width: 22px; height: 22px; }
+.on-navy .mark { border-color: var(--on-navy-line); background: transparent; color: #9db6ff; }
+
+/* Expanders: long copy folds away */
+.more { border-top: 1px solid var(--line); }
+.more:last-child { border-bottom: 1px solid var(--line); }
+.more summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; cursor: pointer; list-style: none; font-weight: 700; font-size: 0.9375rem; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: "+"; flex: none; font-weight: 400; font-size: 1.25rem; line-height: 1; color: var(--ink-2); }
+.more[open] summary::after { content: "\2212"; }
+.more .more-body { padding: 0 0 20px; color: var(--ink-2); font-size: 0.9688rem; }
+.more .more-body p + p { margin-top: 12px; }
+
+/* Wirecutter quote band */
+.quote-band blockquote { margin: 0; }
+.quote-band .quote-mark { display: block; font-size: 5rem; line-height: 0.5; font-weight: 800; color: #7ea0ff; margin-bottom: 28px; }
+.quote-band blockquote p { font-size: clamp(1.625rem, 1.05rem + 1.9vw, 2.75rem); line-height: 1.2; letter-spacing: -0.025em; max-width: 26em; }
+.quote-band figcaption { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--on-navy-line); }
+
+/* FAQ extras */
+.answer ul { margin: 12px 0; padding-left: 20px; display: grid; gap: 6px; }
+.answer p + p { margin-top: 12px; }
+.answer a { color: var(--azure); }
+.answer .btn { margin-top: 16px; color: var(--on-navy); }
+
+/* Toggle groups */
+.mores { display: grid; }
+.mores .more + .more { border-top: 1px solid var(--line); }
+.on-navy .more { border-color: var(--on-navy-line); }
+.on-navy .more summary::after { color: var(--on-navy-2); }
+.on-navy .more .more-body { color: var(--on-navy-2); }
+.more summary .sum { display: flex; align-items: center; gap: 14px; }
+.more summary .mark { width: 40px; height: 40px; }
+.toggles { list-style: none; padding: 0; display: grid; border-top: 1px solid var(--line); }
+@media (min-width: 900px) { .toggles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gap) * 2); } }
+.toggles > li { border-bottom: 1px solid var(--line); }
+.toggles .more { border: 0; }
+.toggles .more summary { padding: 14px 0; font-size: 1rem; }
+.toggles .more .more-body { padding-left: 54px; }
+.bonus { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: rgba(255, 255, 255, 0.07); font-size: 0.9688rem; color: var(--on-navy); }
+.bonus .icon { color: #9db6ff; }
+
+/* Section heads */
+.sec-head { display: grid; gap: 18px; align-content: start; }
+.sec-row { display: grid; gap: 24px; margin-bottom: clamp(36px, 5vw, 64px); }
+@media (min-width: 900px) { .sec-row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; } }
+
+/* Film */
+.film-meta { font-size: var(--fs-small); color: var(--ink-2); }
+@media (min-width: 900px) { .film-meta { justify-self: end; } }
+.player { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: radial-gradient(120% 120% at 30% 20%, #1b4593 0%, var(--navy) 60%, var(--navy-deep) 100%); color: var(--on-navy); }
+.player video { width: 100%; height: 100%; object-fit: cover; }
+.player-poster { position: absolute; inset: 0; display: grid; place-items: center; }
+.player-poster .poster-mark { position: absolute; width: 62%; aspect-ratio: 1; color: var(--swirl); }
+.player-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(76px, 9vw, 112px);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: var(--azure);
+  color: var(--on-navy);
+  cursor: pointer;
+}
+.player-play svg { width: 30%; margin-left: 8%; }
+.player-meta { position: absolute; left: clamp(16px, 2.4vw, 28px); bottom: clamp(16px, 2.4vw, 28px); display: flex; gap: 8px; }
+.player-meta span { padding: 6px 10px; background: rgba(10, 33, 72, 0.6); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.player-msg { position: absolute; left: 50%; bottom: clamp(16px, 2.4vw, 28px); translate: -50% 0; max-width: calc(100% - 32px); padding: 10px 16px; background: var(--surface); color: var(--ink); font-size: var(--fs-small); font-weight: 700; text-align: center; }
+
+/* Exposure Project: Stringer media bento */
+.study { padding-top: clamp(56px, 6vw, 96px); }
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+.cell { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(22px, 2.4vw, 32px); border: 1px solid var(--on-navy-line); min-width: 0; }
+.cell-a { grid-column: 1 / 8; grid-row: 1 / 3; min-height: 560px; }
+.cell-a .cell-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.cell-a .cell-top p { font-size: var(--fs-small); color: var(--on-navy-2); }
+.cell-a-body { display: grid; gap: 22px; }
+.cell-a .display { font-size: clamp(1.75rem, 0.55rem + 3.9vw, 3.75rem); line-height: 1.02; }
+@media (min-width: 900px) { .cell-a .display { font-size: clamp(2.25rem, -0.05rem + 3.9vw, 3.75rem); } }
+.study-note { font-size: var(--fs-small); font-weight: 700; color: var(--on-navy); }
+.study-form { margin-top: 4px; }
+.study-form .notify { max-width: 560px; }
+.cell-media { grid-column: 8 / 13; grid-row: 1 / 3; position: relative; overflow: hidden; min-height: 420px; }
+.cell-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.bento-sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding-top: clamp(28px, 4vw, 48px); }
+.bento-sub h3 { font-size: var(--fs-h3); }
+.cell-tabs { grid-column: 1 / -1; display: grid; gap: 0; padding: 0; }
+@media (min-width: 900px) { .cell-tabs { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+.tablist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--on-navy-line); }
+@media (min-width: 900px) { .tablist { grid-template-columns: 1fr; border-bottom: 0; border-right: 1px solid var(--on-navy-line); } }
+.tab { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 12px; font-size: 0.875rem; border: 0; background: transparent; color: var(--on-navy-2); font: 600 0.9375rem/1.2 var(--font); text-align: left; cursor: pointer; transition: background-color 300ms var(--ease), color 300ms var(--ease); }
+.tab + .tab { border-left: 1px solid var(--on-navy-line); }
+@media (min-width: 900px) {
+  .tab { flex-direction: row; align-items: center; gap: 16px; padding: 22px clamp(22px, 2.4vw, 32px); font-size: 1.125rem; }
+  .tab + .tab { border-left: 0; border-top: 1px solid var(--on-navy-line); }
+}
+.tab .mark { width: 40px; height: 40px; }
+.tab[aria-selected="true"] { background: rgba(255, 255, 255, 0.06); color: var(--on-navy); }
+.tab[aria-selected="true"] .mark { background: var(--azure); border-color: var(--azure); color: var(--on-navy); }
+.tab:hover { color: var(--on-navy); }
+.tabpanel { padding: clamp(22px, 3vw, 40px); align-self: center; }
+.tabpanel p { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.5; color: var(--on-navy-2); max-width: 40em; }
+.tabpanel p + p { margin-top: 14px; }
+@media (max-width: 899px) {
+  .cell-a, .cell-media, .cell-tabs { grid-column: 1 / -1; grid-row: auto; }
+  .cell-a { min-height: 0; }
+  .cell-media { min-height: 0; aspect-ratio: 4 / 3; }
+}
+
+/* What to expect: Annnimate Process Rail on a hairline */
+.prl_wrap {
+  position: relative;
+  width: 100%;
+  height: var(--prl-track, auto);
+  --prl-bg: var(--paper);
+  --prl-fg: var(--ink);
+  --prl-grey: var(--ink-2);
+  --prl-line: var(--line);
+  --prl-gutter: var(--gap);
+  background: var(--prl-bg);
+  color: var(--prl-fg);
+}
+.prl_stage { position: relative; padding-block: var(--pad); }
+.prl_rail { position: relative; width: 100%; }
+.prl_svg { display: block; width: 100%; height: 24px; overflow: visible; }
+.prl_svg_mobile { display: none; }
+.prl_path, .prl_path_ghost { fill: none; stroke: var(--prl-fg); stroke-width: 1; stroke-linecap: round; }
+.prl_path_ghost { stroke: var(--prl-line); }
+.prl_bead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: var(--prl-bead, 10px);
+  height: var(--prl-bead, 10px);
+  border-radius: 50%;
+  background: var(--azure);
+  box-shadow: 0 0 0 calc(var(--prl-bead, 10px) * 0.5) var(--prl-bg);
+  pointer-events: none;
+}
+html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
+.prl_steps { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; column-gap: var(--prl-gutter); margin: 0; padding: 0; list-style: none; }
+.prl_step { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.prl_circle {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--prl-line);
+  background: var(--surface);
+  color: var(--azure);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 450ms var(--ease), border-color 450ms var(--ease), color 450ms var(--ease), transform 450ms var(--ease);
+}
+.prl_step.is-reached .prl_circle { border-color: var(--azure); }
+.prl_step.is-active .prl_circle { background: var(--azure); border-color: var(--azure); color: var(--on-navy); transform: scale(1.08); }
+.prl_step_title { font-size: 1.125rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+.prl_step_text { max-width: 19em; font-size: 0.9375rem; line-height: 1.45; color: var(--prl-grey); text-wrap: pretty; }
+.prl_svg_desktop { position: absolute; top: 20px; left: 0; }
+@media (max-width: 767px) {
+  .prl_rail { padding-left: 56px; }
+  .prl_svg_desktop { display: none; }
+  .prl_svg_mobile { display: block; position: absolute; top: 0; left: 0; width: 56px; height: 100%; }
+  .prl_steps { grid-auto-flow: row; grid-auto-rows: auto; row-gap: 36px; margin-top: 0; }
+  .prl_step { align-items: flex-start; gap: 6px; text-align: left; min-height: 52px; padding-top: 2px; }
+  .prl_rail { padding-left: 68px; }
+  .prl_circle { position: absolute; left: -64px; top: 0; width: 48px; height: 48px; margin: 0; font-size: 1.125rem; }
+}
+
+/* Personal Care Report: Stringer image + copy split */
+.split { display: grid; gap: clamp(36px, 5vw, 72px); }
+@media (min-width: 960px) { .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; } }
+.split-media { position: relative; overflow: hidden; background: var(--paper); aspect-ratio: 1 / 1; width: 100%; align-self: start; }
+.split-media img { width: 100%; height: 100%; object-fit: cover; }
+.split-copy { display: flex; flex-direction: column; gap: 28px; }
+.split-copy .body { display: grid; gap: 16px; color: var(--ink-2); font-size: 1.0625rem; }
+.features { list-style: none; padding: 0; display: grid; gap: 10px; }
+.features li { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.split-copy .lead { color: var(--ink-2); }
+.split-copy .mores { margin-top: auto; }
+.included { margin-top: auto; display: grid; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
+.included h3 { font-size: var(--fs-h3); }
+.included p { color: var(--ink-2); font-size: 0.9688rem; }
+
+/* Large image band: full-bleed photo with Annnimate parallax, heading on the photo */
+.band-image { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(460px, 86vh, 900px); background: var(--navy-deep); color: var(--on-navy); }
+.band-image .band-bg { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; object-position: 50% 40%; }
+.band-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 33, 72, 0.9) 0%, rgba(10, 33, 72, 0.55) 34%, rgba(10, 33, 72, 0) 64%); }
+.band-image .wrap { position: relative; z-index: 1; padding-bottom: clamp(36px, 5vw, 72px); }
+.band-image .label { color: var(--on-navy); }
+.band-image .label::before { background: #9db6ff; }
+.band-image .display { max-width: 14ch; margin-top: 18px; }
+
+/* Healthy living actions: heading row, then photo + icon list */
+.tips-grid { display: grid; gap: clamp(32px, 5vw, 64px); }
+@media (min-width: 960px) { .tips-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+.tips-media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+.tips-media img { width: 100%; height: 100%; object-fit: cover; }
+.list-title { margin-bottom: 8px; }
+.gets { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.gets li { display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.gets .icon { color: var(--azure); margin-top: 1px; }
+.gets strong { display: block; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
+.gets span { color: var(--ink-2); font-size: 0.9688rem; }
+/* Tip carousel, styled after the app's tip cards */
+.tips-carousel { margin: 0 0 clamp(44px, 6vw, 72px); }
+.tips-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.tips-caption { font-size: 0.9688rem; color: var(--ink-2); }
+.tips-caption strong { color: var(--ink); font-weight: 700; }
+.tips-nav { display: flex; gap: 8px; }
+.tips-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: background-color 250ms var(--ease), color 250ms var(--ease), opacity 250ms var(--ease); }
+.tips-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tips-btn:hover:not(:disabled) { background: var(--ink); color: var(--surface); }
+.tips-btn:disabled { opacity: 0.35; cursor: default; }
+.tips-track {
+  --tips-edge: max(var(--gut), calc((100vw - var(--wrap)) / 2));
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(250px, 76vw, 300px);
+  gap: 16px;
+  margin: 0 calc(-1 * var(--tips-edge));
+  padding: 4px var(--tips-edge) 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--tips-edge);
+  scrollbar-width: none;
+}
+.tips-track::-webkit-scrollbar { display: none; }
+.tips-track:focus-visible { outline-offset: -2px; }
+.tip { scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 18px 32px -28px rgba(10, 33, 72, 0.45); }
+.tip-top { position: relative; height: 96px; background: var(--cat); }
+.tip-ico { position: absolute; left: 16px; bottom: -22px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); color: var(--cat); box-shadow: 0 2px 8px rgba(10, 33, 72, 0.12); }
+.tip-ico .icon { width: 22px; height: 22px; }
+.tip-num { position: absolute; top: 14px; right: 16px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; color: rgba(11, 26, 54, 0.55); font-variant-numeric: tabular-nums; }
+.tip-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 34px 18px 18px; }
+.tip-cat { align-self: flex-start; padding: 4px 10px; border-radius: var(--pill); background: var(--cat-tint); font-size: 0.75rem; font-weight: 700; color: var(--ink); }
+.tip-text { flex: 1; font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+.tip-do { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; min-height: 34px; padding: 0 14px 0 10px; border: 0; border-radius: var(--pill); background: transparent; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); font: 700 0.8125rem/1 var(--font); cursor: pointer; transition: background-color 250ms var(--ease), color 250ms var(--ease), box-shadow 250ms var(--ease); }
+.tip-do .icon { width: 18px; height: 18px; }
+.tip-do:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.tip-do[aria-pressed="true"] { background: #e8f3e8; color: #2f6b34; box-shadow: inset 0 0 0 1px #95b294; }
+
+.returning { padding: 16px 20px; background: var(--surface); font-size: 0.9688rem; }
+@media (min-width: 900px) { .returning { justify-self: end; max-width: 30em; } }
+.returning strong { font-weight: 700; }
+
+/* Why Silent Spring + Wirecutter quote */
+.why-grid { display: grid; gap: var(--gap); }
+@media (min-width: 960px) { .why-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.why-text { display: grid; gap: 24px; align-content: start; padding-right: clamp(0px, 4vw, 64px); }
+.why-text .statement { font-size: clamp(1.625rem, 1.15rem + 1.5vw, 2.5rem); line-height: 1.14; letter-spacing: -0.025em; font-weight: 500; }
+.why-text .more { border-bottom: 1px solid var(--line); max-width: 34em; }
+.quote { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(28px, 3.4vw, 44px); background: var(--navy); color: var(--on-navy); }
+.quote-mark { font-size: 4.5rem; line-height: 0.6; font-weight: 800; color: #7ea0ff; }
+.quote blockquote { margin: 0; }
+.quote blockquote p { font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem); line-height: 1.3; letter-spacing: -0.015em; }
+.quote figcaption { padding-top: 20px; border-top: 1px solid var(--on-navy-line); }
+
+/* Researchers: hairline register */
+.team { padding-top: 0; }
+.team-list { list-style: none; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.team-more { border-top: 0; }
+.team-more summary { justify-content: flex-start; gap: 10px; }
+.team-more .team-list { border-top: 0; }
+.team-more[open] summary { color: var(--ink-2); }
+@media (min-width: 720px) { .team-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); } }
+@media (min-width: 1100px) { .team-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.person { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.person-img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: var(--paper); }
+.person-photo { display: grid; place-items: center; width: 56px; aspect-ratio: 1; border-radius: 50%; background: var(--azure-tint); color: var(--azure); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.04em; }
+.person h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+.person h3 a { text-decoration: none; }
+.person p { color: var(--ink-2); font-size: var(--fs-small); line-height: 1.4; }
+
+/* Gifting */
+.gift-grid { display: grid; gap: clamp(32px, 5vw, 72px); }
+@media (min-width: 960px) { .gift-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } }
+.gift-media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #dfe6ee; }
+.gift-media img { width: 100%; height: 100%; object-fit: cover; }
+.gift-side { display: grid; gap: 28px; }
+.gift-side .display { font-size: clamp(2.25rem, 1.2rem + 2.4vw, 3.5rem); }
+.gift-copy { display: grid; gap: 16px; color: var(--ink-2); font-size: 1.0625rem; }
+.gift-head { display: grid; gap: 18px; }
+.gift-head .mark { width: 56px; height: 56px; }
+.gift-head .mark .icon { width: 26px; height: 26px; }
+.gift-copy .btn { justify-self: start; margin-top: 12px; }
+.gift-copy .more { border-bottom: 1px solid var(--line); }
+
+/* FAQ: Stringer sticky head + hairline accordion */
+.faq-grid { display: grid; gap: 40px; }
+@media (min-width: 960px) {
+  .faq-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: calc(var(--gap) * 4); align-items: start; }
+  .faq-grid .sec-head { position: sticky; top: 32px; }
+}
+.faq-list { border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; cursor: pointer; list-style: none; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; flex: none; font-size: 1.25rem; font-weight: 400; color: var(--ink-2); transition: transform 300ms var(--ease); }
+.faq-list details[open] summary::after { content: "\2212"; }
+.faq-list .answer { padding: 0 0 24px; color: var(--ink-2); max-width: 44em; }
+.slot-text { display: inline-block; padding: 2px 8px; background: var(--note-bg); color: var(--note); font-family: var(--font-mono); font-size: 0.8125rem; }
+
+/* Final signup: Stringer newsletter split */
+.final-grid { display: grid; gap: 40px; }
+@media (min-width: 960px) { .final-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: calc(var(--gap) * 4); align-items: end; } }
+.final .display { max-width: 10ch; }
+
+/* Footer */
+.footer { background: var(--navy-deep); color: var(--on-navy-2); padding-block: 64px calc(48px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-small); }
+.footer-grid { display: grid; gap: 28px; }
+@media (min-width: 800px) { .footer-grid { grid-template-columns: 1fr auto; align-items: end; } }
+.footer .lockup { color: var(--on-navy); }
+.footer-brand { display: grid; gap: 16px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.footer nav a { color: var(--on-navy); }
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--on-navy-line); }
+
+/* Mobile sticky CTA */
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: var(--surface);
+  box-shadow: 0 -1px 0 var(--line), 0 -8px 24px rgba(10, 33, 72, 0.08);
+  translate: 0 110%;
+  transition: translate 250ms var(--ease);
+}
+.sticky-cta.show { translate: 0 0; }
+.sticky-cta p { font-size: var(--fs-small); font-weight: 700; line-height: 1.3; }
+.sticky-cta p span { display: block; color: var(--ink-2); font-weight: 400; }
+.sticky-cta .btn { min-height: 46px; padding: 0 22px; }
+@media (max-width: 719px) { .sticky-cta { display: flex; } }
+
+/* Review notes */
+.review [data-note] { position: relative; outline: 2px dashed var(--note); outline-offset: 6px; }
+.review [data-note]::after {
+  content: attr(data-note);
+  position: absolute;
+  top: -16px;
+  left: 0;
+  z-index: 5;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--note-bg);
+  color: var(--note);
+  font: 600 11px/1.3 var(--font-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  max-width: calc(100vw - 48px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 1ms !important; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="{{MARK_VB}}"><path fill="currentColor" fill-rule="evenodd" d="{{MARK_PATHS}}"/></symbol>
+  <symbol id="check" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" style="fill:var(--azure)"/><path d="M12 20.5l5.5 5.5L28.5 15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.75v.01"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 24 24"><rect x="6.5" y="7" width="11" height="10" rx="3"/><path d="M9 7l.7-4h4.6l.7 4M9 17l.7 4h4.6l.7-4M12 10v2.2l1.4 1.2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 19.5h16M5.5 15.5l4.2-4.2 3.2 3.2 5.6-6.3M14.5 8.2h4v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.4 5.3 8.2 4.8 4.5 5v13c3.7-.2 5.9.3 7.5 1.5 1.6-1.2 3.8-1.7 7.5-1.5V5c-3.7-.2-5.9.3-7.5 1.5zM12 6.5v13"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.7 10.8l6.6-3.6M8.7 13.2l6.6 3.6"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 9v6M11 9v6M13.5 9v6M16.5 9v6"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5M18.5 8v6M15.5 11h6"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5.5" y="5" width="13" height="16" rx="1.5"/><path d="M9 5V3.5h6V5M8.5 10h7M8.5 13.5h7M8.5 17h4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 7.5L12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M4 7.5l8 3.5 8-3.5M12 11v9"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 9.5h3.5l3 3v3H14"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 17v-3M12 17v-5M15 17v-2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9C10.5 5.5 6.5 5 6.5 7.5S10 9 12 9zM12 9c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"/></symbol>
+  <symbol id="i-rank" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h8M9 17.5h5"/><circle cx="5" cy="6.5" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="17.5" r="1.3"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 8h13.5M15 4.5L18.5 8 15 11.5M19 16H5.5M9 12.5L5.5 16 9 19.5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10 3.5v6L5 18.5a1.5 1.5 0 0 0 1.3 2.2h11.4a1.5 1.5 0 0 0 1.3-2.2L14 9.5v-6M7.5 14.5h9"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3.2 4 5.5 7.2 5.5 10.2a5.5 5.5 0 0 1-11 0c0-3 2.3-6.2 5.5-10.2z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3.5v17M4.5 3.5V8a2.5 2.5 0 0 0 5 0V3.5M17 20.5V3.5c-2 1-3.5 3.6-3.5 7.5h3.5"/></symbol>
+  <symbol id="i-spray" viewBox="0 0 24 24"><path d="M8 9.5h6l1 3v8H7v-8z"/><path d="M9 9.5V6h4.5l2.5 1.5M16 4.5h3M16.5 7.5l2.5 1M16.5 1.5L19 2.5"/></symbol>
+  <symbol id="i-kids" viewBox="0 0 24 24"><circle cx="8" cy="6.5" r="2.5"/><circle cx="16.5" cy="9" r="2"/><path d="M3.5 20.5c.3-4.2 2.1-7 4.5-7s4.2 2.8 4.5 7M12.8 20.5c.4-3.3 1.8-5.5 3.7-5.5s3.3 2.2 3.7 5.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 9h8M8 12h8M8 15h5"/></symbol>
+</svg>
+
+<header class="topbar" data-section="topbar">
+  <div class="wrap">
+    <a href="#top" id="top" aria-label="Detox Me by Silent Spring Institute"><span class="lockup"></span></a>
+    <nav class="topnav" aria-label="Sections">
+      <a class="tlink" href="#study" data-anm-text-underline data-track="nav_environment">Environment report</a>
+      <a class="tlink" href="#personal-care-report" data-anm-text-underline data-track="nav_pcr">Personal care report</a>
+      <a class="tlink" href="#healthy-living-actions" data-anm-text-underline data-track="nav_tips">Tips</a>
+      <a class="tlink" href="#faq" data-anm-text-underline data-track="nav_faq">FAQ</a>
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" class="review-toggle" id="review-toggle" aria-pressed="false">Review notes</button>
+      <a class="btn" href="#notify" data-track="cta_nav_notify">Notify me</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" data-section="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="label" data-note="Launch date not public yet · confirm with SSI">The new Detox Me · Coming soon</p>
+      <h1 id="hero-title" data-anm-scroll-text-reveal data-anm-type="words" data-anm-stagger="0.07" data-anm-duration="0.9" data-note="Draft headline by RADCAT · SSI review">See what you're<br> exposed to.</h1>
+      <ul class="chips" data-anm-scroll-reveal="slide" data-anm-distance="12" data-anm-stagger="0.07" data-note="Feature chips by RADCAT · confirm">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg>7-day wristband</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>Product scanning</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Science-backed tips</li>
+      </ul>
+      <div data-notify-wrap>
+        <form class="notify" data-notify="hero" novalidate>
+          <label class="sr-only" for="email-hero">Email address</label>
+          <div class="notify-row">
+            <input type="email" id="email-hero" name="email" autocomplete="email" inputmode="email" placeholder="Your email address" required>
+            <button class="btn" type="submit" data-anm-magnetic-button data-anm-strength="14" data-anm-text-strength="20"><span data-anm-magnetic-text>Notify me</span></button>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="company-hero">Company</label><input type="text" id="company-hero" name="company" tabindex="-1" autocomplete="off"></div>
+          <p class="notify-error" role="alert" hidden></p>
+        </form>
+        <div class="notify-done" role="status" hidden>
+          <svg aria-hidden="true"><use href="#check"/></svg>
+          <div><strong>You're on the list.</strong><span>We'll email you when the new Detox Me is ready to download.</span></div>
+        </div>
+      </div>
+      <div class="hero-caption">
+        <p data-note="Consent + privacy line from SSI">Sign-ups go directly to Silent Spring Institute. Unsubscribe anytime.</p>
+        <a class="tlink" href="#film" data-anm-text-underline data-anm-initial-scale="25" data-track="hero_watch_film">Watch the film</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div data-anm-scroll-reveal="clip" data-anm-duration="1.2" data-anm-ease="expo.inOut"><div class="hero-frame"><img src="{{IMG_HERO}}" alt="A woman wearing the Detox Me wristband wipes down her kitchen counter." width="1280" height="960" data-anm-parallax data-anm-speed="0.4" data-anm-start="top top" data-anm-end="bottom top" data-anm-scrub="1" data-anm-trigger=".hero"></div></div>
+      <div class="hero-float" data-note="Float card by RADCAT, from SSI copy">
+        <span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg></span>
+        <div><strong>100+ chemicals</strong><span>The Fresh Air wristband detects them in indoor and outdoor air.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="press" data-section="press" aria-labelledby="press-title">
+  <div class="wrap press-grid">
+    <h2 class="label plain" id="press-title">As featured in</h2>
+    <div class="marquee" data-note="Logos from each outlet's own site, set in white · list + links from SSI">
+      <div class="marquee-track">
+        <ul class="press-row">
+          <li><a href="https://www.nytimes.com/wirecutter/reviews/how-to-improve-indoor-air-quality/" target="_blank" rel="noopener" data-track="press_wirecutter" aria-label="The New York Times Wirecutter (opens in a new tab)">{{PRESS:wirecutter|The New York Times Wirecutter}}</a></li>
+          <li><a href="https://www.cnn.com/2016/09/14/health/toxic-chemicals-house-dust/" target="_blank" rel="noopener" data-track="press_cnn" aria-label="CNN (opens in a new tab)">{{PRESS:cnn|CNN}}</a></li>
+          <li><a href="https://www.theguardian.com/us-news/2019/jun/25/toxic-chemicals-risks-infants-what-to-know" target="_blank" rel="noopener" data-track="press_guardian" aria-label="The Guardian (opens in a new tab)">{{PRESS:guardian|The Guardian}}</a></li>
+          <li><a href="https://www.vox.com/22848245/beauty-cosmetics-hormone-endocrine-disruptor-chemicals-ingredients" target="_blank" rel="noopener" data-track="press_vox" aria-label="Vox (opens in a new tab)">{{PRESS:vox|Vox}}</a></li>
+          <li><a href="https://www.oprahdaily.com/life/health/a74221377/breast-cancer-risk-factors/" target="_blank" rel="noopener" data-track="press_oprah_daily" aria-label="Oprah Daily (opens in a new tab)">{{PRESS:oprah-daily|Oprah Daily}}</a></li>
+          <li><a href="https://katiecouric.com/news/toxic-household-chemicals/" target="_blank" rel="noopener" data-track="press_katie_couric" aria-label="Katie Couric Media (opens in a new tab)">{{PRESS:katie-couric|Katie Couric Media}}</a></li>
+          <li><a href="https://www.prevention.com/health/a35944213/how-to-detox-home/" target="_blank" rel="noopener" data-track="press_prevention" aria-label="Prevention (opens in a new tab)">{{PRESS:prevention|Prevention}}</a></li>
+          <li><a href="https://www.architecturaldigest.com/story/low-tox-living-movement" target="_blank" rel="noopener" data-track="press_architectural_digest" aria-label="Architectural Digest (opens in a new tab)">{{PRESS:architectural-digest|Architectural Digest}}</a></li>
+          <li><a href="https://www.byrdie.com/beauty-ingredient-websites-5080754" target="_blank" rel="noopener" data-track="press_byrdie" aria-label="Byrdie (opens in a new tab)">{{PRESS:byrdie|Byrdie}}</a></li>
+          <li><a href="https://www.hbomax.com/show/e22e8ebc-9cbc-4607-a855-64abf1bba46b" target="_blank" rel="noopener" data-track="press_not_so_pretty" aria-label="Not So Pretty on HBO Max (opens in a new tab)">{{PRESS:not-so-pretty|Not So Pretty, HBO Max}}</a></li>
+        </ul>
+        <ul class="press-row" aria-hidden="true">
+          <li><a tabindex="-1" href="https://www.nytimes.com/wirecutter/reviews/how-to-improve-indoor-air-quality/" target="_blank" rel="noopener" data-track="press_wirecutter" aria-label="The New York Times Wirecutter (opens in a new tab)">{{PRESS:wirecutter|The New York Times Wirecutter}}</a></li>
+          <li><a tabindex="-1" href="https://www.cnn.com/2016/09/14/health/toxic-chemicals-house-dust/" target="_blank" rel="noopener" data-track="press_cnn" aria-label="CNN (opens in a new tab)">{{PRESS:cnn|CNN}}</a></li>
+          <li><a tabindex="-1" href="https://www.theguardian.com/us-news/2019/jun/25/toxic-chemicals-risks-infants-what-to-know" target="_blank" rel="noopener" data-track="press_guardian" aria-label="The Guardian (opens in a new tab)">{{PRESS:guardian|The Guardian}}</a></li>
+          <li><a tabindex="-1" href="https://www.vox.com/22848245/beauty-cosmetics-hormone-endocrine-disruptor-chemicals-ingredients" target="_blank" rel="noopener" data-track="press_vox" aria-label="Vox (opens in a new tab)">{{PRESS:vox|Vox}}</a></li>
+          <li><a tabindex="-1" href="https://www.oprahdaily.com/life/health/a74221377/breast-cancer-risk-factors/" target="_blank" rel="noopener" data-track="press_oprah_daily" aria-label="Oprah Daily (opens in a new tab)">{{PRESS:oprah-daily|Oprah Daily}}</a></li>
+          <li><a tabindex="-1" href="https://katiecouric.com/news/toxic-household-chemicals/" target="_blank" rel="noopener" data-track="press_katie_couric" aria-label="Katie Couric Media (opens in a new tab)">{{PRESS:katie-couric|Katie Couric Media}}</a></li>
+          <li><a tabindex="-1" href="https://www.prevention.com/health/a35944213/how-to-detox-home/" target="_blank" rel="noopener" data-track="press_prevention" aria-label="Prevention (opens in a new tab)">{{PRESS:prevention|Prevention}}</a></li>
+          <li><a tabindex="-1" href="https://www.architecturaldigest.com/story/low-tox-living-movement" target="_blank" rel="noopener" data-track="press_architectural_digest" aria-label="Architectural Digest (opens in a new tab)">{{PRESS:architectural-digest|Architectural Digest}}</a></li>
+          <li><a tabindex="-1" href="https://www.byrdie.com/beauty-ingredient-websites-5080754" target="_blank" rel="noopener" data-track="press_byrdie" aria-label="Byrdie (opens in a new tab)">{{PRESS:byrdie|Byrdie}}</a></li>
+          <li><a tabindex="-1" href="https://www.hbomax.com/show/e22e8ebc-9cbc-4607-a855-64abf1bba46b" target="_blank" rel="noopener" data-track="press_not_so_pretty" aria-label="Not So Pretty on HBO Max (opens in a new tab)">{{PRESS:not-so-pretty|Not So Pretty, HBO Max}}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <section class="band on-navy study" id="study" data-section="study" aria-labelledby="study-title">
+    <div class="wrap">
+      <div class="bento" data-anm-scroll-reveal="slide" data-anm-distance="28" data-anm-stagger="0.1" data-anm-start="top 75%">
+        <div class="cell cell-a" data-note="SSI copy, Dec 1 · IRB review">
+          <div class="cell-top">
+            <p class="label">My Environment Report</p>
+          </div>
+          <div class="cell-a-body">
+            <h2 class="display" id="study-title">Wear a wristband.<br> Track your exposures.</h2>
+            <p class="lead">Wear a chemical-sensing wristband for 7 days and get a report on 100+ chemicals, plus actions you can take to protect your health.</p>
+            <p class="bonus"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg><span>Sign up and you'll also get 2 free months of access to our personal care product report.</span></p>
+            <p class="study-note">By wearing a wristband, you will join the Detox Me Exposure Project.</p>
+            <div class="study-form" data-notify-wrap>
+              <form class="notify" data-notify="study" novalidate>
+                <label class="sr-only" for="email-study">Email address</label>
+                <div class="notify-row">
+                  <input type="email" id="email-study" name="email" autocomplete="email" inputmode="email" placeholder="Your email address" required>
+                  <button class="btn" type="submit" data-track="cta_study_notify">Notify me</button>
+                </div>
+                <div class="hp" aria-hidden="true"><label for="company-study">Company</label><input type="text" id="company-study" name="company" tabindex="-1" autocomplete="off"></div>
+                <p class="notify-error" role="alert" hidden></p>
+                <p class="notify-fine" data-note="Consent + privacy line from SSI">Sign-ups go directly to Silent Spring Institute. Unsubscribe anytime.</p>
+              </form>
+              <div class="notify-done" role="status" hidden>
+                <svg aria-hidden="true"><use href="#check"/></svg>
+                <div><strong>You're on the list.</strong><span>We'll email you when enrollment opens.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure class="cell-media"><img src="{{IMG_FAMILY}}" alt="A mother plays with her two young children in a park, wearing a wristband." width="1100" height="825"></figure>
+        <div class="bento-sub" data-note="SSI copy, Dec 1 · IRB review">
+          <h3>The Detox Me Exposure Project</h3>
+          <p class="label">A research study by Silent Spring Institute</p>
+        </div>
+        <div class="cell cell-tabs" data-tabs data-note="SSI copy, Dec 1 · IRB review">
+          <div class="tablist" role="tablist" aria-label="About the Exposure Project">
+            <button class="tab" role="tab" type="button" id="tab-what" aria-controls="panel-what" aria-selected="true"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>What is it?</button>
+            <button class="tab" role="tab" type="button" id="tab-how" aria-controls="panel-how" aria-selected="false" tabindex="-1"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg></span>How it works</button>
+            <button class="tab" role="tab" type="button" id="tab-ssi" aria-controls="panel-ssi" aria-selected="false" tabindex="-1"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>Why Silent Spring</button>
+            <button class="tab" role="tab" type="button" id="tab-why" aria-controls="panel-why" aria-selected="false" tabindex="-1"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>Why join</button>
+          </div>
+          <div class="tabpanels">
+            <div class="tabpanel" role="tabpanel" id="panel-what" aria-labelledby="tab-what" tabindex="0">
+              <p>Every day, we're exposed to chemicals in the air we breathe and the products we use. Many are endocrine disruptors (EDCs), which interfere with the body's natural hormones and can affect health.</p>
+              <p>The Fresh Air wristband, developed by our research partners at Yale University, detects more than 100 of these chemicals in indoor and outdoor air. It's easy and non-invasive, and anyone can wear one, even babies.</p>
+            </div>
+            <div class="tabpanel" role="tabpanel" id="panel-how" aria-labelledby="tab-how" tabindex="0">
+              <p>Wear the wristband for one week and log your daily routines. We'll analyze the results and send you a personalized report that highlights likely sources of harmful chemicals and simple steps to reduce your exposures.</p>
+            </div>
+            <div class="tabpanel" role="tabpanel" id="panel-ssi" aria-labelledby="tab-ssi" tabindex="0">
+              <p>Silent Spring Institute is an independent, nonprofit scientific research organization and a leading authority on the links between chemicals in our environment and cancer, with a focus on prevention. We've spent 30+ years uncovering people's exposures to harmful chemicals in their everyday lives, empowering communities to make informed decisions about their health.</p>
+            </div>
+            <div class="tabpanel" role="tabpanel" id="panel-why" aria-labelledby="tab-why" tabindex="0">
+              <p>You'll get answers about your own environment and tools to protect your health. You'll also help generate new science that supports stronger policies against dangerous chemicals in consumer products and healthier communities for everyone.</p>
+              <p>The more people who enroll, the more statistical power we will have to draw connections between people's products, their daily activities, and the chemicals they're exposed to.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prl_wrap" data-section="steps" aria-labelledby="steps-title" data-anm-process-rail data-anm-scrub="0.6" data-anm-bead-size="10" data-anm-sticky="false" data-anm-stagger="0.08">
+    <div class="prl_stage">
+      <div class="wrap">
+        <div class="sec-row">
+          <div class="sec-head">
+            <p class="label">Detox Me Exposure Project</p>
+            <h2 class="display" id="steps-title" data-anm-scroll-text-reveal data-anm-type="words">What to expect</h2>
+          </div>
+        </div>
+        <div class="prl_rail" data-anm-prl-rail data-note="Condensed from SSI's six steps by RADCAT · SSI and IRB review">
+          <svg class="prl_svg prl_svg_desktop" viewBox="0 0 1200 24" aria-hidden="true" focusable="false"><path class="prl_path" data-anm-prl-path="desktop" d="M 0 12 L 1200 12"/></svg>
+          <svg class="prl_svg prl_svg_mobile" viewBox="0 0 56 560" aria-hidden="true" focusable="false"><path class="prl_path" data-anm-prl-path="mobile" d="M 28 8 L 28 552"/></svg>
+          <span class="prl_bead" data-anm-prl-bead></span>
+          <ol class="prl_steps">
+            <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">1</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 1: </span>Sign up</h3><p class="prl_step_text" data-anm-prl-fade>Join the study in the Detox Me app and tell us where to ship your wristband.</p></li>
+            <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">2</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 2: </span>Scan your products</h3><p class="prl_step_text" data-anm-prl-fade>While your kit ships, scan your personal care products and take a quick survey.</p></li>
+            <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">3</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 3: </span>Unpack your kit</h3><p class="prl_step_text" data-anm-prl-fade>Inside: the air sampler in its jar, a silicone wristband, a cold pack, and a prepaid return label.</p></li>
+            <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">4</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 4: </span>Wear it and log</h3><p class="prl_step_text" data-anm-prl-fade>Wear the wristband for 7 days and log your products and daily routines in the app.</p></li>
+            <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">5</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 5: </span>Ship it back</h3><p class="prl_step_text" data-anm-prl-fade>Pack the wristband with the cold pack and send it to our partners at Yale for analysis.</p></li>
+            <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">6</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 6: </span>Get your reports</h3><p class="prl_step_text" data-anm-prl-fade>Your personal care report is ready right away, and your environment report arrives in about 8–12 weeks.</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="film" data-section="sizzle" aria-labelledby="sizzle-title">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="sec-head">
+          <p class="label">Watch</p>
+          <h2 class="display" id="sizzle-title" data-anm-scroll-text-reveal data-anm-type="words">The new Detox Me in 60 seconds</h2>
+        </div>
+        <p class="film-meta">1:00 · Captioned</p>
+      </div>
+      <div data-anm-scroll-reveal="clip" data-anm-duration="1.2" data-anm-ease="expo.inOut">
+        <div class="player" id="player" data-note="Sizzle embed · poster frame from final cut">
+          <div class="player-poster">
+            <svg class="poster-mark" aria-hidden="true"><use href="#mark"/></svg>
+            <button class="player-play" type="button" id="play" aria-label="Play the 60 second film" data-anm-magnetic-button data-anm-strength="30" data-anm-text-strength="40">
+              <svg viewBox="0 0 24 28" aria-hidden="true" data-anm-magnetic-text><path d="M0 2.3v23.4c0 1.8 2 2.9 3.5 1.9l18.6-11.7c1.4-.9 1.4-2.9 0-3.8L3.5.4C2-.6 0 .5 0 2.3z" fill="currentColor"/></svg>
+            </button>
+            <div class="player-meta"><span>1:00</span><span>Captioned</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="personal-care-report" data-section="pcr" aria-labelledby="pcr-title">
+    <div class="wrap split">
+      <div class="split-media" data-anm-scroll-reveal="clip" data-anm-duration="1.2" data-anm-ease="expo.inOut"><img src="{{IMG_PCR}}" alt="A woman in her kitchen scans a product bottle with her phone." width="1024" height="1024"></div>
+      <div class="split-copy" data-note="SSI copy, Dec 1 · IRB review">
+        <p class="label">My Personal Care Report</p>
+        <h2 class="display" id="pcr-title" data-anm-scroll-text-reveal data-anm-type="words">Scan your personal care products. Get a report.</h2>
+        <ul class="features" data-anm-scroll-reveal="slide" data-anm-distance="16" data-anm-stagger="0.08" data-note="Feature labels by RADCAT · confirm with SSI">
+          <li><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>Scan the products you use</li>
+          <li><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-rank"/></svg></span>See which ones carry the most risk</li>
+          <li><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg></span>Swap what matters first</li>
+        </ul>
+        <div class="mores">
+          <details class="more">
+            <summary>How the report works</summary>
+            <div class="more-body"><p>We analyze the ingredients in your products and how you use them, then show you which ones are the riskiest and worth swapping for safer alternatives. No overwhelm, no need to toss everything out. Your personalized report shows you where to start.</p></div>
+          </details>
+          <details class="more">
+            <summary>How it's different</summary>
+            <div class="more-body"><p>Unlike other apps, our product report tool looks at both hazardous ingredients in your products and how much you're exposed in your daily life. You'll get clear steps for reducing your exposure, backed by the latest science.</p></div>
+          </details>
+          <details class="more">
+            <summary>Included with the Exposure Project</summary>
+            <div class="more-body"><p>Your sign-up includes a personal care product report, available in the Detox Me app. (You can also sign up for the product report on its own.) Start building your inventory right away by snapping photos of your products and answering a few questions about how you use them. Then, while wearing the wristband, log each time you use each product for 7 days. We'll build a prioritized roadmap showing which products pose the greatest risk and should be swapped out first.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-image" aria-labelledby="tips-title" data-section="tips-band">
+    <img class="band-bg" src="{{IMG_BAND}}" alt="A family cooks together in the kitchen, the parents wearing wristbands." width="1366" height="1024" data-anm-parallax data-anm-speed="0.9" data-anm-trigger=".band-image">
+    <div class="wrap">
+      <p class="label">Healthy living actions</p>
+      <h2 class="display" id="tips-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="SSI copy, Dec 1 · IRB review">Explore science-backed tips to reduce your exposures.</h2>
+    </div>
+  </section>
+
+  <section class="band paper" id="healthy-living-actions" data-section="tips" aria-labelledby="tips-sub-title">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="sec-head">
+          <p class="label">What you'll get</p>
+          <h2 class="display" id="tips-sub-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="Draft headline by RADCAT, from SSI's tip copy · SSI review">Simple steps for where you live, work, and play.</h2>
+        </div>
+        <p class="returning" data-note="RADCAT line for current users · confirm with SSI"><strong>Already use Detox Me?</strong> The tips you know are still here, and still free.</p>
+      </div>
+      <div class="tips-carousel" data-carousel data-note="Tip text from the app designs in Figma · categories by RADCAT · confirm with SSI">
+        <div class="tips-bar">
+          <p class="tips-caption"><strong>Top tips</strong> from the app. Check them off as you go.</p>
+          <div class="tips-nav">
+            <button class="tips-btn" type="button" data-carousel-prev aria-label="Previous tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="tips-btn" type="button" data-carousel-next aria-label="Next tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <ul class="tips-track" data-carousel-track tabindex="0" aria-label="Tips from the Detox Me app" data-anm-scroll-reveal="slide" data-anm-distance="24" data-anm-stagger="0.06">
+          <li class="tip" style="--cat:#a650bb;--cat-tint:#f6edf8"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></span><span class="tip-num">01</span></div><div class="tip-body"><p class="tip-cat">Personal Care</p><p class="tip-text">Avoid toothpaste, deodorant, and other products containing triclosan and triclocarban.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+          <li class="tip" style="--cat:#fabe78;--cat-tint:#fef4e8"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-food"/></svg></span><span class="tip-num">02</span></div><div class="tip-body"><p class="tip-cat">Food &amp; Drink</p><p class="tip-text">Choose fish low in mercury.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+          <li class="tip" style="--cat:#44bfa0;--cat-tint:#e6f6f1"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-spray"/></svg></span><span class="tip-num">03</span></div><div class="tip-body"><p class="tip-cat">Cleaning</p><p class="tip-text">Switch to a detergent free of fragrances and dyes.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+          <li class="tip" style="--cat:#ff9796;--cat-tint:#fff0ef"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-kids"/></svg></span><span class="tip-num">04</span></div><div class="tip-body"><p class="tip-cat">Children</p><p class="tip-text">Keep cribs and toddler beds away from walls and window sills with peeling paint.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+          <li class="tip" style="--cat:#f9669a;--cat-tint:#feecf2"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span><span class="tip-num">05</span></div><div class="tip-body"><p class="tip-cat">Home</p><p class="tip-text">Vacuum rugs and carpets often.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+          <li class="tip" style="--cat:#fabe78;--cat-tint:#fef4e8"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-food"/></svg></span><span class="tip-num">06</span></div><div class="tip-body"><p class="tip-cat">Food &amp; Drink</p><p class="tip-text">Swap plastic containers for glass to reduce microplastic exposure.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+          <li class="tip" style="--cat:#ff9796;--cat-tint:#fff0ef"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-kids"/></svg></span><span class="tip-num">07</span></div><div class="tip-body"><p class="tip-cat">Children</p><p class="tip-text">Look for kids' furniture without flame retardants.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+        </ul>
+      </div>
+      <ul class="toggles two" data-anm-scroll-reveal="slide" data-anm-distance="16" data-anm-stagger="0.06" data-note="SSI copy, Dec 1">
+        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Tips you can act on.</span></summary><div class="more-body"><p>Check them off as you go.</p></div></details></li>
+        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>Progress tracking and reminders.</span></summary><div class="more-body"><p>Build healthy habits that stick.</p></div></details></li>
+        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Guides and how-tos.</span></summary><div class="more-body"><p>Decode product labels, make DIY swaps, and find non-toxic alternatives.</p></div></details></li>
+        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span>Easy sharing.</span></summary><div class="more-body"><p>Send tips to friends and family.</p></div></details></li>
+        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg></span>Fresh news.</span></summary><div class="more-body"><p>Stay current on toxics, with tips for protecting yourself.</p></div></details></li>
+        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>Why it matters</span></summary><div class="more-body"><p>The Detox Me app walks you through simple, research-based tips for limiting your exposure to toxic chemicals where you live, work, and play. Because we believe knowledge isn't just power, it's a prescription for prevention.</p></div></details></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band on-navy quote-band" data-section="quote" aria-label="What Wirecutter says">
+    <div class="wrap">
+      <figure data-note="Quote supplied by SSI · confirm wording against Wirecutter">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote cite="https://www.nytimes.com/wirecutter/reviews/how-to-improve-indoor-air-quality/">
+          <p data-anm-rectangle-reveal data-anm-rectangle-color="#2962ff" data-anm-start="top 85%" data-anm-stagger="0.07">Detox Me app from Silent Spring Institute, an evidence-based, action-oriented reference that takes a precautionary approach toward common sources of indoor air pollution and alternatives.</p>
+        </blockquote>
+        <figcaption><a class="tlink" href="https://www.nytimes.com/wirecutter/reviews/how-to-improve-indoor-air-quality/" target="_blank" rel="noopener" data-track="press_wirecutter_quote" data-anm-text-underline data-anm-initial-scale="25">The New York Times, Wirecutter</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" data-section="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="sec-head">
+          <p class="label">Our researchers</p>
+          <h2 class="h2" id="team-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="Draft heading · SSI review">The scientists at Silent Spring Institute</h2>
+        </div>
+      </div>
+      <ul class="team-list" data-anm-scroll-reveal="fade" data-anm-stagger="0.05" data-note="List and titles from SSI's PFAS study page · headshots from SSI · confirm who belongs here">
+        <li class="person">{{TEAM:laurel-schaider-phd|LS}}<div><h3><a href="https://silentspring.org/staff/laurel-schaider-phd" data-track="team_profile" data-anm-text-underline>Laurel Schaider, PhD</a></h3><p>Senior Scientist, Environmental Chemistry and Engineering</p></div></li>
+        <li class="person">{{TEAM:emily-heckel-mph|EH}}<div><h3><a href="https://silentspring.org/index%2ephp/staff/emily-heckel-mph" data-track="team_profile" data-anm-text-underline>Emily Heckel, MPH</a></h3><p>Staff Scientist</p></div></li>
+        <li class="person">{{TEAM:kristin-knox-phd|KK}}<div><h3><a href="https://silentspring.org/staff/kristin-knox-phd" data-track="team_profile" data-anm-text-underline>Kristin Knox, PhD</a></h3><p>Research Scientist, Data Science and Policy Analysis</p></div></li>
+        <li class="person">{{TEAM:aaron-maruzzo-mph|AM}}<div><h3><a href="https://silentspring.org/staff/aaron-maruzzo-mph" data-track="team_profile" data-anm-text-underline>Aaron Maruzzo, MPH</a></h3><p>Staff Scientist</p></div></li>
+        <li class="person">{{TEAM:cheryl-osimo|CO}}<div><h3><a href="https://silentspring.org/staff/cheryl-osimo" data-track="team_profile" data-anm-text-underline>Cheryl Osimo</a></h3><p>Cape Cod Coordinator</p></div></li>
+        <li class="person">{{TEAM:ruthann-rudel-ms|RR}}<div><h3><a href="https://silentspring.org/staff/ruthann-rudel-ms" data-track="team_profile" data-anm-text-underline>Ruthann Rudel, MS</a></h3><p>Dr. Jack K. Erban Director of Research</p></div></li>
+      </ul>
+      <details class="more team-more">
+        <summary>Show all 9 researchers</summary>
+        <ul class="team-list">
+          <li class="person">{{TEAM:emma-ryan-mph|ER}}<div><h3><a href="https://silentspring.org/staff/emma-ryan-mph" data-track="team_profile" data-anm-text-underline>Emma Ryan, MPH</a></h3><p>Research Associate</p></div></li>
+          <li class="person">{{TEAM:mary-beth-terry-phd|MT}}<div><h3><a href="https://silentspring.org/staff/mary-beth-terry-phd" data-track="team_profile" data-anm-text-underline>Mary Beth Terry, PhD</a></h3><p>Executive Director</p></div></li>
+          <li class="person">{{TEAM:yuting-wang-phd|YW}}<div><h3><a href="https://silentspring.org/index%2ephp/staff/yuting-wang-phd" data-track="team_profile" data-anm-text-underline>Yuting Wang, PhD</a></h3><p>Postdoctoral Research Fellow</p></div></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="band paper" id="gift" data-section="gift" aria-labelledby="gift-title">
+    <div class="wrap gift-grid" data-note="SSI copy, Dec 1 · IRB review">
+      <figure class="gift-media" data-anm-scroll-reveal="clip" data-anm-duration="1.2" data-anm-ease="expo.inOut" data-note="AI-generated placeholder render · replace with a photo of the real kit"><img src="{{IMG_KIT}}" alt="A Detox Me wristband kit in its open box: the wristband, the sampler jar, a cold pack, and an instruction card." width="1280" height="960" loading="lazy"></figure>
+      <div class="gift-side">
+      <div class="sec-head gift-head">
+        <span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></span>
+        <p class="label">Gifting</p>
+        <h2 class="display" id="gift-title" data-anm-scroll-text-reveal data-anm-type="words">Share it with people you care about</h2>
+      </div>
+      <div class="gift-copy" data-anm-scroll-reveal="slide" data-anm-distance="20" data-anm-stagger="0.1">
+        <p>A wristband kit makes a great gift.</p>
+        <details class="more">
+          <summary>Gifting for your household</summary>
+          <div class="more-body"><p>Help someone discover what's in their environment and take action. Or get one for everyone in your household, babies and kids included, and take the next step toward a healthier home together.</p></div>
+        </details>
+        <a class="btn" href="#notify" data-track="cta_gift_notify" data-anm-magnetic-button data-anm-strength="16" data-anm-text-strength="24"><span data-anm-magnetic-text>Notify me</span></a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq" data-section="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="sec-head">
+        <p class="label">FAQ</p>
+        <h2 class="display" id="faq-title" data-anm-scroll-text-reveal data-anm-type="words">Questions</h2>
+      </div>
+      <div class="faq-list" data-anm-scroll-reveal="slide" data-anm-distance="16" data-anm-stagger="0.05" data-note="SSI FAQ, Dec 1">
+        <details>
+          <summary>What chemicals does the wristband test for?</summary>
+          <div class="answer">
+            <p>The Fresh Air wristband can detect over 100 chemicals in our everyday environments, including:</p>
+            <ul>
+              <li><strong>Phthalates</strong>, from vinyl/PVC, fragrances, and personal care products</li>
+              <li><strong>PAHs</strong>, from car exhaust, wildfire smoke, and cigarette smoke</li>
+              <li><strong>Flame retardants</strong>, from furniture foam, insulation, and electronics</li>
+              <li><strong>PFAS</strong>, from industrial emissions, carpet treatments, and household products</li>
+              <li><strong>Organochlorine pesticides</strong></li>
+            </ul>
+            <p>These chemicals come from many sources. Many of them leach out of products and pollute indoor air. In other words, we are exposed to air pollution both indoors and outdoors.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Why these chemicals?</summary>
+          <div class="answer">
+            <p>Many of these chemicals are endocrine disruptors that act like or interfere with your hormones. Chemicals that disrupt your hormones could have important impacts on your health. Studies have linked exposure to endocrine disruptors with a range of health effects such as infertility, impaired brain development, diabetes, and certain cancers. About two dozen of the chemicals detected by the wristband have been linked to breast cancer risk.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Does finding a chemical mean I'll get sick?</summary>
+          <div class="answer">
+            <p>Detecting these chemicals in your surroundings does not mean you will get sick. While laboratory studies have shown that some of these chemicals may affect health, we don't yet know what levels of exposure cause harm. Some people are more sensitive than others, and chemicals can act together in ways that are hard to predict. Because of this uncertainty, some people choose to reduce their exposures to reduce their risks. Your environment report will show you how.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Who can join the Detox Me Exposure Project?</summary>
+          <div class="answer">
+            <p>Anyone curious about chemicals in their home or in their environment. There's no age limit, but participants under 18 need a parent's permission.</p>
+            <p>Many families choose to test their children too. Exposures during key stages of development, such as in the womb, during puberty, or during pregnancy, can matter most for long-term health. These critical periods, commonly referred to as “windows of susceptibility,” are when the body is developing and is most susceptible to the effects of toxic chemicals.</p>
+            <p>By learning about the chemicals in your products and environment, you can take steps to protect your family from harmful exposures and reduce the risk of health problems in the future.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How does the chemical-sensing wristband work?</summary>
+          <div class="answer">
+            <p>The Fresh Air wristband, developed by <a href="https://medicine.yale.edu/lab/pollitt/" target="_blank" rel="noopener">Dr. Krystal Pollitt at Yale University</a>, contains a tiny air sampler that absorbs chemicals from the air around you. This is called passive sampling: there are no electronics and nothing is collected from your body. The wristband looks just like a watch and is lightweight and non-invasive. They can be worn by anyone including babies and children.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can I take the wristband off during the 7 days?</summary>
+          <div class="answer">
+            <p>The wristband should be worn as much as possible over the 7 days. Avoid covering the wristband with sleeves or other clothing. The wristband should not be submerged in water so it should be removed while bathing or swimming. If you prefer, the wristband may be removed and placed near you (within a few feet) while sleeping or during other sedentary activities.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How much does it cost?</summary>
+          <div class="answer">
+            <p>It costs $449 to participate in the study. This includes a wristband kit, prepaid return shipping, lab analysis, and My Environment Report. You'll also receive 2 months access to My Personal Care Report at no extra charge.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What will My Environment Report tell me?</summary>
+          <div class="answer">
+            <p>Your report will tell you which chemicals were measured in the air around you, what we know about these chemicals (the health effects and likely sources), and simple steps you can take at home and in your community to reduce your exposure and create a healthier environment.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What is Silent Spring known for?</summary>
+          <div class="answer">
+            <p>Silent Spring Institute is an independent scientific research organization and one of the nation's leading authorities on cancer-causing chemicals in our everyday environments, with a focus on breast cancer prevention. Central to the organization's mission is the translation of its science into action: empowering people to reduce their exposures, helping companies transition to safer products, and informing policies to reduce cancer risks and create healthier communities.</p>
+            <p>Silent Spring's research was the first to show that endocrine disrupting chemicals are widespread in indoor air and dust, the chemicals end up in people's bodies, and consumer products are a major source of exposure. The institute's scientists also pioneered ethical and effective methods for sharing personal chemical exposure results with participants in large environmental health studies.</p>
+            <p>In a previous <a href="https://silentspring.org/project/detox-me-action-kit" target="_blank" rel="noopener">crowdsourced biomonitoring project</a>, Silent Spring collected urine samples from 800 participants across the United States who signed up to join the study. Participants mailed in their samples and researchers analyzed the samples for 10 common endocrine disruptors. The Detox Me Exposure Project builds on that effort by tracking more chemicals with a chemical-sensing wristband and by offering more personalized feedback delivered through the Detox Me app.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Who are your partners?</summary>
+          <div class="answer">
+            <p>Dr. Krystal Pollitt's team at Yale University developed the Fresh Air wristband and does the lab analysis. <a href="https://www.clearya.com/" target="_blank" rel="noopener">Clearya</a> powers the product scanning feature in the app and generates the list of ingredients on product labels.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is my purchase tax deductible?</summary>
+          <div class="answer">
+            <p>No. The price covers the wristband kits, chemical analysis, shipping, and data analysis to generate the personalized reports. However, because Silent Spring Institute is a registered 501(c)(3) non-profit organization, any additional contributions above the cost of being in the Detox Me Exposure Project are 100% tax deductible.</p>
+            <p>These additional funds help subsidize wristbands for people who cannot afford to pay for testing to ensure a broad pool of study participants that reflects the diversity of the U.S. population.</p>
+            <a class="btn" href="https://silentspring.org/donate" target="_blank" rel="noopener" data-track="faq_donate">Donate to Silent Spring Institute</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band on-navy final" id="notify" data-section="notify" aria-labelledby="notify-title">
+    <div class="wrap final-grid">
+      <div class="sec-head">
+        <p class="label">Coming soon</p>
+        <h2 class="display" id="notify-title" data-anm-scroll-text-reveal data-anm-type="words">Get an email when it's live.</h2>
+      </div>
+      <div data-notify-wrap>
+        <form class="notify" data-notify="final" novalidate>
+          <label class="sr-only" for="email-final">Email address</label>
+          <div class="notify-row">
+            <input type="email" id="email-final" name="email" autocomplete="email" inputmode="email" placeholder="Your email address" required>
+            <button class="btn" type="submit" data-anm-magnetic-button data-anm-strength="16" data-anm-text-strength="24"><span data-anm-magnetic-text>Notify me</span></button>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="company-final">Company</label><input type="text" id="company-final" name="company" tabindex="-1" autocomplete="off"></div>
+          <p class="notify-error" role="alert" hidden></p>
+          <p class="notify-fine" data-note="Consent + privacy line from SSI">Sign-ups go directly to Silent Spring Institute. Unsubscribe anytime.</p>
+        </form>
+        <div class="notify-done" role="status" hidden>
+          <svg aria-hidden="true"><use href="#check"/></svg>
+          <div><strong>You're on the list.</strong><span>We'll email you when the new Detox Me is ready to download.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" data-section="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="lockup"></span>
+        <p>Detox Me is a project of Silent Spring Institute.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a class="tlink" href="#privacy" data-track="footer_privacy" data-anm-text-underline>Privacy policy</a>
+        <a class="tlink" href="#terms" data-track="footer_terms" data-anm-text-underline>Terms</a>
+        <a class="tlink" href="#contact" data-track="footer_contact" data-anm-text-underline>Contact</a>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p data-note="IRB name + protocol number from SSI">Study recruitment materials reviewed by <span class="slot-text">IRB name</span> · Protocol <span class="slot-text">#</span></p>
+      <p>© 2026 Silent Spring Institute</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+  <p>The new Detox Me<span>Coming soon</span></p>
+  <a class="btn" href="#notify" data-track="cta_sticky_notify" tabindex="-1">Notify me</a>
+</div>
+
+<script>
+(function () {
+  var CONFIG = {
+    notifyEndpoint: "",
+    sizzleSrc: "",
+    sizzleCaptions: "",
+    sizzlePoster: ""
+  };
+
+  window.dataLayer = window.dataLayer || [];
+  function track(event, params) {
+    var payload = Object.assign({ event: event }, params || {});
+    try { window.dataLayer.push(payload); } catch (e) {}
+  }
+
+  function utm() {
+    var out = {};
+    try {
+      new URLSearchParams(location.search).forEach(function (v, k) { if (k.indexOf("utm_") === 0) out[k] = v; });
+    } catch (e) {}
+    return out;
+  }
+
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var subscribed = false;
+  var sticky = document.getElementById("sticky-cta");
+
+  function send(email, source) {
+    if (!CONFIG.notifyEndpoint) {
+      return new Promise(function (resolve) { setTimeout(resolve, 650); });
+    }
+    return fetch(CONFIG.notifyEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign({ email: email, source: source, page: "soft-launch" }, utm()))
+    }).then(function (res) { if (!res.ok) throw new Error("status " + res.status); });
+  }
+
+  function markSubscribed() {
+    subscribed = true;
+    document.querySelectorAll("[data-notify-wrap]").forEach(function (wrap) {
+      wrap.querySelector("form").hidden = true;
+      var done = wrap.querySelector(".notify-done");
+      done.hidden = false;
+      if (window.gsap && !document.documentElement.classList.contains("review")) {
+        window.gsap.from(done, { y: 12, opacity: 0, duration: 0.6, ease: "expo.out", clearProps: "transform,opacity" });
+      }
+    });
+    sticky.classList.remove("show");
+  }
+
+  document.querySelectorAll("form[data-notify]").forEach(function (form) {
+    var input = form.querySelector('input[type="email"]');
+    var row = form.querySelector(".notify-row");
+    var err = form.querySelector(".notify-error");
+    var btn = form.querySelector('button[type="submit"]');
+    var source = form.getAttribute("data-notify");
+
+    function showError(msg) {
+      err.textContent = msg;
+      err.hidden = false;
+      row.setAttribute("data-invalid", "");
+      input.setAttribute("aria-invalid", "true");
+    }
+    function clearError() {
+      err.hidden = true;
+      row.removeAttribute("data-invalid");
+      input.removeAttribute("aria-invalid");
+    }
+    input.addEventListener("input", clearError);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form.querySelector('input[name="company"]').value) return;
+      var email = input.value.trim();
+      if (!email) { showError("Enter your email address."); input.focus(); return; }
+      if (!EMAIL.test(email)) { showError("That email address looks incomplete. Check it and try again."); input.focus(); return; }
+      clearError();
+      btn.setAttribute("aria-busy", "true");
+      btn.disabled = true;
+      track("notify_submit", { form_location: source });
+      send(email, source).then(function () {
+        track("notify_success", { form_location: source });
+        markSubscribed();
+      }).catch(function () {
+        track("notify_error", { form_location: source });
+        showError("We couldn't save your email. Check your connection and try again.");
+      }).finally(function () {
+        btn.removeAttribute("aria-busy");
+        btn.disabled = false;
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-carousel]").forEach(function (box) {
+    var rail = box.querySelector("[data-carousel-track]");
+    var prev = box.querySelector("[data-carousel-prev]");
+    var next = box.querySelector("[data-carousel-next]");
+    function step() { var card = rail.querySelector("li"); return card ? card.getBoundingClientRect().width + 16 : 300; }
+    function update() {
+      var max = rail.scrollWidth - rail.clientWidth - 2;
+      prev.disabled = rail.scrollLeft <= 2;
+      next.disabled = rail.scrollLeft >= max;
+    }
+    prev.addEventListener("click", function () { rail.scrollBy({ left: -step(), behavior: "smooth" }); track("tips_carousel", { direction: "prev" }); });
+    next.addEventListener("click", function () { rail.scrollBy({ left: step(), behavior: "smooth" }); track("tips_carousel", { direction: "next" }); });
+    rail.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    box.querySelectorAll(".tip-do").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var on = btn.getAttribute("aria-pressed") !== "true";
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) track("tip_card_doing", { tip: btn.closest(".tip").querySelector(".tip-text").textContent.slice(0, 60) });
+      });
+    });
+  });
+
+  var player = document.getElementById("player");
+  document.getElementById("play").addEventListener("click", function () {
+    track("video_play", { video: "sizzle_60" });
+    if (CONFIG.sizzleSrc) {
+      var v = document.createElement("video");
+      v.controls = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.src = CONFIG.sizzleSrc;
+      if (CONFIG.sizzlePoster) v.poster = CONFIG.sizzlePoster;
+      if (CONFIG.sizzleCaptions) {
+        var t = document.createElement("track");
+        t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.default = true; t.src = CONFIG.sizzleCaptions;
+        v.appendChild(t);
+      }
+      v.addEventListener("ended", function () { track("video_complete", { video: "sizzle_60" }); });
+      player.innerHTML = "";
+      player.appendChild(v);
+      return;
+    }
+    if (!player.querySelector(".player-msg")) {
+      var m = document.createElement("p");
+      m.className = "player-msg";
+      m.setAttribute("role", "status");
+      m.textContent = "The 60-second film goes here once the final cut is approved.";
+      player.appendChild(m);
+    }
+  });
+
+  document.querySelectorAll("details").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (d.open) track("faq_open", { question: d.querySelector("summary").textContent.trim() });
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-track]");
+    if (el) track("cta_click", { cta: el.getAttribute("data-track") });
+  });
+
+  document.querySelectorAll('a[href="#notify"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      setTimeout(function () {
+        var i = document.getElementById("email-final");
+        if (i && !subscribed) i.focus({ preventScroll: true });
+      }, 450);
+    });
+  });
+
+  var heroForm = document.querySelector('[data-notify="hero"]');
+  var finalBand = document.getElementById("notify");
+  var heroVisible = true, finalVisible = false;
+  function updateSticky() {
+    var show = !subscribed && !heroVisible && !finalVisible;
+    sticky.classList.toggle("show", show);
+    sticky.setAttribute("aria-hidden", show ? "false" : "true");
+    sticky.querySelector("a").tabIndex = show ? 0 : -1;
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { heroVisible = en.isIntersecting; });
+      updateSticky();
+    }).observe(heroForm);
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { finalVisible = en.isIntersecting; });
+      updateSticky();
+    }, { threshold: 0.15 }).observe(finalBand);
+
+    var seen = {};
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var name = en.target.getAttribute("data-section");
+        if (en.isIntersecting && !seen[name]) {
+          seen[name] = true;
+          track("section_view", { section: name });
+          so.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll("[data-section]").forEach(function (s) { so.observe(s); });
+  }
+
+  document.querySelectorAll("[data-tabs]").forEach(function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    function select(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      if (window.gsap && document.documentElement.classList.contains("anm")) {
+        window.gsap.fromTo(panels[i].children, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.06, ease: "expo.out", clearProps: "transform,opacity" });
+      }
+      track("tab_select", { tab: tabs[i].textContent.trim() });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var n = tabs.length, to = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") to = (i + 1) % n;
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = (i - 1 + n) % n;
+        if (e.key === "Home") to = 0;
+        if (e.key === "End") to = n - 1;
+        if (to !== null) { e.preventDefault(); select(to, true); }
+      });
+    });
+    panels.forEach(function (p, k) { p.hidden = k !== 0; });
+  });
+
+  document.querySelectorAll("details").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open || !window.gsap || !document.documentElement.classList.contains("anm")) return;
+      var body = d.querySelector(".more-body, .answer, .team-list");
+      if (body) window.gsap.from(body, { height: 0, opacity: 0, duration: 0.5, ease: "expo.out", overflow: "hidden", clearProps: "height,opacity,overflow" });
+    });
+  });
+
+  var toggle = document.getElementById("review-toggle");
+  function setReview(on) {
+    document.documentElement.classList.toggle("review", on);
+    toggle.setAttribute("aria-pressed", on ? "true" : "false");
+    toggle.textContent = on ? "Review notes on" : "Review notes";
+    try { localStorage.setItem("dm-review", on ? "1" : "0"); } catch (e) {}
+  }
+  toggle.addEventListener("click", function () {
+    setReview(!document.documentElement.classList.contains("review"));
+  });
+  try { if (localStorage.getItem("dm-review") === "1") setReview(true); } catch (e) {}
+
+  track("page_view", Object.assign({ page: "soft-launch" }, utm()));
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script>
+{{FILE:anm.js}}
+</script>

@@ -1,0 +1,47 @@
+import json, sys
+root = sys.argv[1]
+a = json.load(open(f"{root}/src/assets.json"))
+s = open(f"{root}/src/index.template.html").read()
+for k, v in {"LOCKUP": a["lockup"], "LOCKUP_W": str(a["lockup_w"]), "LOCKUP_H": str(a["lockup_h"]),
+             "MARK_PATHS": a["mark_paths"], "MARK_VB": a["mark_vb"]}.items():
+    s = s.replace("{{" + k + "}}", v)
+import base64, glob, os
+for f in glob.glob(f"{root}/src/img/*.jpg"):
+    key = "IMG_" + os.path.splitext(os.path.basename(f))[0].upper()
+    s = s.replace("{{" + key + "}}", "data:image/jpeg;base64," + base64.b64encode(open(f, "rb").read()).decode())
+import re, math
+def logo_ratio(f):
+    if f.endswith(".svg"):
+        vb = re.search(r'viewBox="([^"]+)"', open(f).read()).group(1).split()
+        return float(vb[2]) / float(vb[3])
+    from PIL import Image
+    w, h = Image.open(f).size
+    return w / h
+def press(m):
+    slug, name = m.group(1), m.group(2)
+    for ext, mime in (("svg", "image/svg+xml"), ("png", "image/png")):
+        f = f"{root}/src/img/press/{slug}.{ext}"
+        if os.path.exists(f):
+            # Same visual area for every mark: wide wordmarks run shorter, compact marks taller.
+            boost = {"oprah-daily": 1.18}.get(slug, 1)  # thin script reads small
+            h = round(min(40, max(15, boost * math.sqrt(2600 / logo_ratio(f)))))
+            return (f'<img src="data:{mime};base64,{base64.b64encode(open(f, "rb").read()).decode()}" '
+                    f'alt="{name}" style="--logo-h: {h}px" loading="lazy">')
+    return f'<span class="press-name">{name}</span>'
+s = re.sub(r"\{\{FILE:([\w.-]+)\}\}", lambda m: open(f"{root}/src/{m.group(1)}").read(), s)
+def team(m):
+    slug, initials = m.group(1), m.group(2)
+    for ext, mime in (("jpg", "image/jpeg"), ("png", "image/png")):
+        f = f"{root}/src/img/team/{slug}.{ext}"
+        if os.path.exists(f):
+            return f'<img class="person-img" src="data:{mime};base64,{base64.b64encode(open(f, "rb").read()).decode()}" alt="" width="56" height="56" loading="lazy">'
+    return f'<span class="person-photo" aria-hidden="true">{initials}</span>'
+s = re.sub(r"\{\{TEAM:([a-z0-9-]+)\|([A-Z]{2})\}\}", team, s)
+s = re.sub(r"\{\{PRESS:([a-z0-9-]+)\|([^}]+)\}\}", press, s)
+assert "{{" not in s
+os.makedirs(f"{root}/dist", exist_ok=True)
+open(f"{root}/dist/index.html", "w").write(s)
+# Standalone page at the repo root: opens directly in a browser and works on GitHub Pages.
+open(f"{root}/index.html", "w").write(
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>' + s + "</body></html>")
+print("built", len(s), "bytes")

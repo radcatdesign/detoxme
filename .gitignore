@@ -1,0 +1,4 @@
+# Artifact fragment for Claude (no <html>/<head> wrapper); rebuilt by tools/build.py
+dist/
+__pycache__/
+.DS_Store
