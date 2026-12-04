@@ -236,7 +236,9 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 .hero-float { position: absolute; left: -28px; bottom: 28px; display: flex; align-items: center; gap: 14px; max-width: 300px; padding: 16px 20px 16px 16px; background: var(--navy); color: var(--on-navy); box-shadow: 0 24px 48px -24px rgba(10, 33, 72, 0.55); }
 .hero-float .mark { border-color: var(--on-navy-line); background: transparent; color: #9db6ff; }
 .hero-float strong { display: block; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; }
-.hero-float span { display: block; font-size: 0.8125rem; line-height: 1.35; color: var(--on-navy-2); }
+.hero-float div > span { display: block; font-size: 0.8125rem; line-height: 1.35; color: var(--on-navy-2); }
+.hero-float .app-mark { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #e9efff; color: var(--azure); }
+.hero-float .app-mark .glyph { width: 16px; height: 20px; }
 @media (min-width: 600px) { .hero-float { bottom: -32px; } }
 @media (min-width: 600px) and (max-width: 1099px) { .hero-float { left: 14px; bottom: -48px; } }
 @media (max-width: 599px) { .hero-float { position: relative; left: auto; bottom: auto; max-width: none; margin: -28px 14px 0; } }
@@ -383,7 +385,7 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 @media (min-width: 900px) { .cell-a .display { font-size: clamp(2.25rem, -0.05rem + 3.9vw, 3.75rem); } }
 .study-note { font-size: var(--fs-small); font-weight: 700; color: var(--on-navy); }
 .study-form { margin-top: 4px; }
-.study-form .notify { max-width: 560px; }
+.study-form .notify { max-width: 440px; }
 .cell-media { grid-column: 8 / 13; grid-row: 1 / 3; position: relative; overflow: hidden; min-height: 420px; }
 .cell-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .bento-sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding-top: clamp(28px, 4vw, 48px); }
@@ -644,7 +646,7 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 .final .display { max-width: 10ch; }
 
 /* Footer */
-.footer { background: var(--navy-deep); color: var(--on-navy-2); padding-block: 64px calc(48px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-small); }
+.footer { background: var(--navy-deep); color: var(--on-navy-2); padding-block: 64px calc(108px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-small); }
 .footer-grid { display: grid; gap: 28px; }
 @media (min-width: 800px) { .footer-grid { grid-template-columns: 1fr auto; align-items: end; } }
 .footer .lockup { color: var(--on-navy); }
@@ -903,8 +905,8 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
         </div>
       </div>
       <div class="hero-float">
-        <span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg></span>
-        <div><strong>100+ chemicals</strong></div>
+        <span class="mark app-mark"><svg class="glyph" viewBox="12.6 9.8 13 16.4" aria-hidden="true"><path fill="currentColor" d="M23.4034 13.5071L22.6637 10.3636C22.6166 10.1628 22.438 10.0215 22.2323 10.0215H16.0269C15.8212 10.0215 15.6425 10.1628 15.5954 10.3636L14.8557 13.5078C13.6673 14.6381 12.9241 16.2338 12.9241 17.9998C12.9241 19.7659 13.6672 21.3615 14.8557 22.4925L15.5954 25.6367C15.6425 25.8369 15.8212 25.9782 16.0269 25.9782H22.2323C22.438 25.9782 22.6167 25.8369 22.6637 25.636L23.4034 22.4918C24.5919 21.3616 25.3351 19.7659 25.3351 17.9998C25.3351 16.2338 24.5919 14.6381 23.4034 13.5071ZM16.378 10.9079H21.8811L22.2946 12.665C21.3672 12.113 20.2855 11.7944 19.1295 11.7944C17.9735 11.7944 16.8918 12.113 15.9644 12.665L16.378 10.9079ZM21.8811 25.0917H16.378L15.9645 23.3347C16.8919 23.8866 17.9737 24.2052 19.1297 24.2052C20.2856 24.2052 21.3673 23.8866 22.2948 23.3347L21.8811 25.0917ZM19.1295 23.3187C16.1964 23.3187 13.8106 20.9328 13.8106 17.9998C13.8106 15.0668 16.1964 12.6809 19.1295 12.6809C22.0625 12.6809 24.4484 15.0668 24.4484 17.9998C24.4484 20.9328 22.0625 23.3187 19.1295 23.3187Z"/><path fill="none" stroke="currentColor" stroke-width="1.32973" stroke-linecap="round" stroke-linejoin="round" d="M23.2075 18.0368C23.2075 18.0392 23.2075 18.0416 23.2075 18.044C23.2075 18.0464 23.2075 18.0488 23.2075 18.0512M22.6594 15.9888C22.657 15.9847 22.6546 15.9806 22.6522 15.9764M21.1529 14.4771C21.1488 14.4747 21.1446 14.4723 21.1405 14.47M19.0925 13.9219C19.0901 13.9219 19.0877 13.9219 19.0853 13.9219C19.0829 13.9219 19.0805 13.9219 19.0781 13.9219M17.0301 14.47C17.0259 14.4723 17.0218 14.4747 17.0177 14.4771M15.5184 15.9764C15.516 15.9806 15.5136 15.9847 15.5112 15.9888M14.9631 18.0368C14.9631 18.0392 14.9631 18.0416 14.9631 18.044C14.9631 18.0464 14.9631 18.0488 14.9631 18.0512M15.5112 20.0993C15.5136 20.1034 15.516 20.1075 15.5184 20.1116M17.0177 21.611C17.0218 21.6133 17.0259 21.6157 17.0301 21.6181M19.0781 22.1662C19.0805 22.1662 19.0829 22.1662 19.0853 22.1662C19.0877 22.1662 19.0901 22.1662 19.0925 22.1662M21.1405 21.6181C21.1446 21.6157 21.1488 21.6133 21.1529 21.611M22.6522 20.1116C22.6546 20.1075 22.657 20.1034 22.6594 20.0993"/><path fill="none" stroke="currentColor" stroke-width="0.930811" stroke-linecap="round" stroke-linejoin="round" d="M21.1751 17.1835C21.1757 17.1849 21.1763 17.1863 21.1769 17.1877C21.1774 17.1891 21.178 17.1905 21.1786 17.1919M19.9622 15.9615C19.9594 15.9603 19.9566 15.9591 19.9538 15.958M18.2321 15.9515C18.2307 15.9521 18.2293 15.9527 18.2279 15.9533C18.2265 15.9539 18.2251 15.9544 18.2237 15.955M17.0017 17.1679C17.0005 17.1707 16.9994 17.1735 16.9982 17.1763M16.9918 18.898C16.9923 18.8994 16.9929 18.9008 16.9935 18.9022C16.9941 18.9036 16.9947 18.905 16.9952 18.9065M18.2081 20.1284C18.2109 20.1296 18.2137 20.1308 18.2165 20.1319M19.9382 20.1384C19.9396 20.1378 19.941 20.1372 19.9425 20.1366C19.9439 20.1361 19.9453 20.1355 19.9467 20.1349M21.1686 18.922C21.1698 18.9192 21.171 18.9164 21.1722 18.9136"/><circle fill="currentColor" cx="19.0852" cy="18.0439" r="0.797838"/></svg></span>
+        <div><strong>100+ chemicals</strong><span>The Fresh Air wristband detects them in indoor and outdoor air.</span></div>
       </div>
     </div>
   </div>
@@ -1093,12 +1095,12 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
         </ul>
       </div>
       <ul class="toggles two" data-anm-scroll-reveal="slide" data-anm-distance="16" data-anm-stagger="0.06">
-        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Tips you can act on.</span></summary><div class="more-body"><p>Check them off as you go. Each tip is one specific change, like switching to a fragrance-free detergent or vacuuming rugs more often, sorted by where it happens: home, cleaning, food and drink, personal care, clothing and kids. Mark the ones you already do, and the app shows you what's left.</p></div></details></li>
-        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>Progress tracking and reminders.</span></summary><div class="more-body"><p>Build healthy habits that stick. See how many tips you've taken on in each part of your life, and get a friendly reminder to come back to the ones still on your list. Small changes, made steadily, are what lower your exposures over time.</p></div></details></li>
-        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Guides and how-tos.</span></summary><div class="more-body"><p>Decode product labels, make DIY swaps, and find non-toxic alternatives. Learn what common ingredient names really mean, follow simple recipes for cleaners and personal care products you can make at home, and know what to look for the next time you shop.</p></div></details></li>
-        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span>Easy sharing.</span></summary><div class="more-body"><p>Send tips to friends and family. Share any tip, guide or article in a couple of taps, so the people you live with can make the same changes alongside you. Healthier homes are easier when everyone's in on it.</p></div></details></li>
-        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg></span>Fresh news.</span></summary><div class="more-body"><p>Stay current on toxics, with tips for protecting yourself. Read the latest research and news on chemicals in everyday life, explained in plain language, with steps you can take right away.</p></div></details></li>
-        <li><details class="more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>Why it matters</span></summary><div class="more-body"><p>The Detox Me app walks you through simple, research-based tips for limiting your exposure to toxic chemicals where you live, work, and play. Because we believe knowledge isn't just power, it's a prescription for prevention.</p><p>Many everyday products contain chemicals linked to health problems, and most of us are exposed without knowing it. Every tip in Detox Me is grounded in Silent Spring Institute's research on where those exposures come from, so you can focus on the changes that count.</p></div></details></li>
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Tips you can act on.</span></summary><div class="more-body"><p>Check them off as you go. Each tip is one specific change, like switching to a fragrance-free detergent or vacuuming rugs more often, sorted by where it happens: home, cleaning, food and drink, personal care, clothing and kids. Mark the ones you already do, and the app shows you what's left.</p></div></details></li>
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>Progress tracking and reminders.</span></summary><div class="more-body"><p>Build healthy habits that stick. See how many tips you've taken on in each part of your life, and get a friendly reminder to come back to the ones still on your list. Small changes, made steadily, are what lower your exposures over time.</p></div></details></li>
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Guides and how-tos.</span></summary><div class="more-body"><p>Decode product labels, make DIY swaps, and find non-toxic alternatives. Learn what common ingredient names really mean, follow simple recipes for cleaners and personal care products you can make at home, and know what to look for the next time you shop.</p></div></details></li>
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span>Easy sharing.</span></summary><div class="more-body"><p>Send tips to friends and family. Share any tip, guide or article in a couple of taps, so the people you live with can make the same changes alongside you. Healthier homes are easier when everyone's in on it.</p></div></details></li>
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg></span>Fresh news.</span></summary><div class="more-body"><p>Stay current on toxics, with tips for protecting yourself. Read the latest research and news on chemicals in everyday life, explained in plain language, with steps you can take right away.</p></div></details></li>
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>Why it matters</span></summary><div class="more-body"><p>The Detox Me app walks you through simple, research-based tips for limiting your exposure to toxic chemicals where you live, work, and play. Because we believe knowledge isn't just power, it's a prescription for prevention.</p><p>Many everyday products contain chemicals linked to health problems, and most of us are exposed without knowing it. Every tip in Detox Me is grounded in Silent Spring Institute's research on where those exposures come from, so you can focus on the changes that count.</p></div></details></li>
       </ul>
     </div>
   </section>
@@ -1218,7 +1220,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
         <h2 class="display" id="faq-title" data-anm-scroll-text-reveal data-anm-type="words">Questions</h2>
       </div>
       <div class="faq-list" data-anm-scroll-reveal="slide" data-anm-distance="16" data-anm-stagger="0.05">
-        <details>
+        <details name="faq">
           <summary>What chemicals does the wristband test for?</summary>
           <div class="answer">
             <p>The Fresh Air wristband can detect over 100 chemicals in our everyday environments, including:</p>
@@ -1232,19 +1234,19 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
             <p>These chemicals come from many sources. Many of them leach out of products and pollute indoor air. In other words, we are exposed to air pollution both indoors and outdoors.</p>
           </div>
         </details>
-        <details>
+        <details name="faq">
           <summary>Why these chemicals?</summary>
           <div class="answer">
             <p>Many of these chemicals are endocrine disruptors that act like or interfere with your hormones. Chemicals that disrupt your hormones could have important impacts on your health. Studies have linked exposure to endocrine disruptors with a range of health effects such as infertility, impaired brain development, diabetes, and certain cancers. About two dozen of the chemicals detected by the wristband have been linked to breast cancer risk.</p>
           </div>
         </details>
-        <details>
+        <details name="faq">
           <summary>Does finding a chemical mean I'll get sick?</summary>
           <div class="answer">
             <p>Detecting these chemicals in your surroundings does not mean you will get sick. While laboratory studies have shown that some of these chemicals may affect health, we don't yet know what levels of exposure cause harm. Some people are more sensitive than others, and chemicals can act together in ways that are hard to predict. Because of this uncertainty, some people choose to reduce their exposures to reduce their risks. Your environment report will show you how.</p>
           </div>
         </details>
-        <details>
+        <details name="faq">
           <summary>Who can join the Detox Me Exposure Project?</summary>
           <div class="answer">
             <p>Anyone curious about chemicals in their home or in their environment. There's no age limit, but participants under 18 need a parent's permission.</p>
@@ -1252,31 +1254,31 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
             <p>By learning about the chemicals in your products and environment, you can take steps to protect your family from harmful exposures and reduce the risk of health problems in the future.</p>
           </div>
         </details>
-        <details>
+        <details name="faq">
           <summary>How does the chemical-sensing wristband work?</summary>
           <div class="answer">
             <p>The Fresh Air wristband, developed by <a href="https://medicine.yale.edu/lab/pollitt/" target="_blank" rel="noopener">Dr. Krystal Pollitt at Yale University</a>, contains a tiny air sampler that absorbs chemicals from the air around you. This is called passive sampling: there are no electronics and nothing is collected from your body. The wristband looks just like a watch and is lightweight and non-invasive. They can be worn by anyone including babies and children.</p>
           </div>
         </details>
-        <details>
+        <details name="faq">
           <summary>Can I take the wristband off during the 7 days?</summary>
           <div class="answer">
             <p>The wristband should be worn as much as possible over the 7 days. Avoid covering the wristband with sleeves or other clothing. The wristband should not be submerged in water so it should be removed while bathing or swimming. If you prefer, the wristband may be removed and placed near you (within a few feet) while sleeping or during other sedentary activities.</p>
           </div>
         </details>
-        <details>
+        <details name="faq">
           <summary>How much does it cost?</summary>
           <div class="answer">
             <p>It costs $449 to participate in the study. This includes a wristband kit, prepaid return shipping, lab analysis, and My Environment Report. You'll also receive 2 months access to My Personal Care Report at no extra charge.</p>
           </div>
         </details>
-        <details>
+        <details name="faq">
           <summary>What will My Environment Report tell me?</summary>
           <div class="answer">
             <p>Your report will tell you which chemicals were measured in the air around you, what we know about these chemicals (the health effects and likely sources), and simple steps you can take at home and in your community to reduce your exposure and create a healthier environment.</p>
           </div>
         </details>
-        <details>
+        <details name="faq">
           <summary>What is Silent Spring known for?</summary>
           <div class="answer">
             <p>Silent Spring Institute is an independent scientific research organization and one of the nation's leading authorities on cancer-causing chemicals in our everyday environments, with a focus on breast cancer prevention. Central to the organization's mission is the translation of its science into action: empowering people to reduce their exposures, helping companies transition to safer products, and informing policies to reduce cancer risks and create healthier communities.</p>
@@ -1284,13 +1286,13 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
             <p>In a previous <a href="https://silentspring.org/project/detox-me-action-kit" target="_blank" rel="noopener">crowdsourced biomonitoring project</a>, Silent Spring collected urine samples from 800 participants across the United States who signed up to join the study. Participants mailed in their samples and researchers analyzed the samples for 10 common endocrine disruptors. The Detox Me Exposure Project builds on that effort by tracking more chemicals with a chemical-sensing wristband and by offering more personalized feedback delivered through the Detox Me app.</p>
           </div>
         </details>
-        <details>
+        <details name="faq">
           <summary>Who are your partners?</summary>
           <div class="answer">
             <p>Dr. Krystal Pollitt's team at Yale University developed the Fresh Air wristband and does the lab analysis. <a href="https://www.clearya.com/" target="_blank" rel="noopener">Clearya</a> powers the product scanning feature in the app and generates the list of ingredients on product labels.</p>
           </div>
         </details>
-        <details>
+        <details name="faq">
           <summary>Is my purchase tax deductible?</summary>
           <div class="answer">
             <p>No. The price covers the wristband kits, chemical analysis, shipping, and data analysis to generate the personalized reports. However, because Silent Spring Institute is a registered 501(c)(3) non-profit organization, any additional contributions above the cost of being in the Detox Me Exposure Project are 100% tax deductible.</p>
