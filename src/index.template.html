@@ -217,6 +217,7 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(40px, 5vw, 88px); } }
 .hero-copy { display: grid; gap: 24px; align-content: center; }
 .hero h1 { font-size: clamp(2.375rem, 0.9rem + 4.1vw, 4.75rem); line-height: 0.98; letter-spacing: -0.045em; }
+.hero-lead { margin-top: -6px; max-width: 34em; font-size: var(--fs-lead); line-height: 1.45; color: var(--ink-2); }
 .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
 .chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px 8px 11px; border: 1px solid var(--line); border-radius: var(--pill); font-size: 0.875rem; font-weight: 600; }
 .chips .icon { width: 18px; height: 18px; color: var(--azure); }
@@ -864,6 +865,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     <div class="hero-copy">
       <p class="label" data-note="Launch date not public yet · confirm with SSI">The new Detox Me · Coming soon</p>
       <h1 id="hero-title" data-anm-scroll-text-reveal data-anm-type="words" data-anm-stagger="0.07" data-anm-duration="0.9" data-note="Draft headline by RADCAT · SSI review">See what you're<br> exposed to.</h1>
+      <p class="hero-lead" data-anm-scroll-text-reveal data-anm-type="words" data-anm-stagger="0.012" data-anm-duration="0.7" data-note="Draft subline by RADCAT · SSI review">Wear a wristband for a week, scan the products you use every day, and get clear steps to lower your exposures. From the scientists at Silent Spring Institute.</p>
       <ul class="chips" data-anm-scroll-reveal="slide" data-anm-distance="12" data-anm-stagger="0.07" data-note="Feature chips by RADCAT · confirm">
         <li><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg>7-day wristband</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>Product scanning</li>
