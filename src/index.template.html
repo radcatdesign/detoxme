@@ -493,13 +493,6 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 .included p { color: var(--ink-2); font-size: 0.9688rem; }
 
 /* Large image band: full-bleed photo with Annnimate parallax, heading on the photo */
-.band-image { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(460px, 86vh, 900px); background: var(--navy-deep); color: var(--on-navy); }
-.band-image .band-bg { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; object-position: 50% 40%; }
-.band-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 33, 72, 0.9) 0%, rgba(10, 33, 72, 0.55) 34%, rgba(10, 33, 72, 0) 64%); }
-.band-image .wrap { position: relative; z-index: 1; padding-bottom: clamp(36px, 5vw, 72px); }
-.band-image .label { color: var(--on-navy); }
-.band-image .label::before { background: #9db6ff; }
-.band-image .display { max-width: 14ch; margin-top: 18px; }
 
 /* Healthy living actions: heading row, then photo + icon list */
 .tips-grid { display: grid; gap: clamp(32px, 5vw, 64px); }
@@ -601,6 +594,33 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 .offer-price span { font-size: var(--fs-small); color: var(--ink-2); }
 .offer-foot .btn { min-height: 46px; padding: 0 22px; }
 @media (prefers-reduced-motion: reduce) { .offer:hover .offer-media img { transform: none; } }
+.offer-msg { margin-top: -4px; font-size: var(--fs-small); font-weight: 700; color: var(--error); }
+.offer-msg a, .gift-error a { color: var(--azure); }
+.btn:disabled { opacity: 0.7; cursor: progress; }
+
+/* Gift dialog */
+.gift-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; background: var(--surface); color: var(--ink); box-shadow: 0 40px 80px -24px rgba(10, 33, 72, 0.55); }
+.gift-dialog::backdrop { background: rgba(10, 33, 72, 0.55); }
+.gift-form { display: grid; gap: 20px; padding: clamp(22px, 4vw, 34px); }
+.gift-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.gift-head h2 { margin-top: 10px; font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.02em; }
+.gift-x { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; }
+.gift-x svg, .pay-notice button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.gift-fields { display: grid; gap: 14px; }
+@media (min-width: 560px) { .gift-fields { grid-template-columns: 1fr 1fr; } .gift-wide { grid-column: 1 / -1; } }
+.gift-field { display: grid; gap: 6px; font-size: var(--fs-small); font-weight: 700; }
+.gift-field span { display: flex; justify-content: space-between; gap: 8px; }
+.gift-count { font-style: normal; font-weight: 600; color: var(--ink-2); }
+.gift-field input, .gift-field textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 10px; background: var(--paper); color: var(--ink); font: 400 1rem/1.4 var(--font); box-shadow: inset 0 0 0 1px var(--line); resize: vertical; }
+.gift-field input:focus, .gift-field textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--azure); }
+.gift-field input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--error); }
+.gift-note { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
+.gift-error { font-size: var(--fs-small); font-weight: 700; color: var(--error); }
+.gift-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
+.pay-mode { padding: 6px 10px; border-radius: var(--pill); background: var(--note-bg); color: var(--note); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.pay-notice { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%; z-index: 33; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 32px); padding: 12px 12px 12px 20px; border-radius: 16px; background: var(--navy); color: var(--on-navy); box-shadow: 0 24px 48px -18px rgba(10, 33, 72, 0.6); font-size: 0.9375rem; line-height: 1.4; transform: translateX(-50%); }
+.pay-notice strong { letter-spacing: 0.04em; }
+.pay-notice button { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: var(--on-navy); cursor: pointer; }
 
 /* FAQ: Stringer sticky head + hairline accordion */
 .faq-grid { display: grid; gap: 40px; }
@@ -1042,13 +1062,6 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     </div>
   </section>
 
-  <section class="band-image" aria-labelledby="tips-title" data-section="tips-band">
-    <img class="band-bg" src="{{IMG_BAND}}" alt="A family cooks together in the kitchen, the parents wearing wristbands." width="1366" height="1024" data-anm-parallax data-anm-speed="0.9" data-anm-trigger=".band-image">
-    <div class="wrap">
-      <p class="label">Healthy living actions</p>
-      <h2 class="display" id="tips-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="SSI copy, Dec 1 · IRB review">Explore science-backed tips to reduce your exposures.</h2>
-    </div>
-  </section>
 
   <section class="band paper" id="healthy-living-actions" data-section="tips" aria-labelledby="tips-sub-title">
     <div class="wrap">
@@ -1132,7 +1145,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
         <p class="lead" data-note="Draft line · SSI review">Start with the air around you, the products on your shelf, or a kit for someone you care about.</p>
       </div>
       <ul class="offers" data-anm-scroll-reveal="slide" data-anm-distance="28" data-anm-stagger="0.1">
-        <li class="offer" data-note="SSI facts (price, 100+ chemicals, Yale, 2 months PCR) · card wording RADCAT draft">
+        <li class="offer" data-note="SSI facts (price, 100+ chemicals, Yale, 2 months PCR) · card wording RADCAT draft · Buy now opens Stripe Checkout (test mode until SSI adds live keys)">
           <div class="offer-media"><img src="{{IMG_READING}}" alt="A woman reads on her couch at home, wearing the Detox Me wristband." width="1100" height="797" loading="lazy"></div>
           <div class="offer-body">
             <p class="offer-tag"><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg>Wristband study</p>
@@ -1141,8 +1154,9 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
             <ul class="offer-list"><li><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span>Wristband kit and prepaid return shipping</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg><span>Lab analysis by our partners at Yale</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span>Your report, with steps to lower your exposures</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg><span>2 free months of My Personal Care Report</span></li></ul>
             <div class="offer-foot">
               <p class="offer-price"><strong>$449</strong><span>Joins the Detox Me Exposure Project</span></p>
-              <a class="btn" href="#notify" data-track="cta_option_environment">Notify me</a>
+              <button class="btn" type="button" data-checkout="self" data-track="cta_buy_environment">Buy now</button>
             </div>
+            <p class="offer-msg" role="alert" hidden></p>
           </div>
         </li>
         <li class="offer" id="personal-care-option" data-note="SSI facts · card wording RADCAT draft · standalone price TBD">
@@ -1158,7 +1172,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
             </div>
           </div>
         </li>
-        <li class="offer" id="gift" data-note="SSI gifting copy, Dec 1 · card wording RADCAT draft · kit photo is an AI placeholder">
+        <li class="offer" id="gift" data-note="SSI gifting copy, Dec 1 · card wording RADCAT draft · kit photo is an AI placeholder · gift price assumed same as the study ($449), SSI to confirm">
           <div class="offer-media"><img src="{{IMG_KIT}}" alt="A Detox Me wristband kit in its open box: the wristband, the sampler jar, a cold pack, and an instruction card." width="1280" height="960" loading="lazy"></div>
           <div class="offer-body">
             <p class="offer-tag"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>Gift</p>
@@ -1166,8 +1180,8 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
             <p class="offer-lead">A wristband kit makes a great gift. Help someone discover what's in their environment and take action.</p>
             <ul class="offer-list"><li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Send a kit to a friend or family member</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-kids"/></svg><span>Get one for everyone at home, babies and kids included</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Take the next step toward a healthier home together</span></li></ul>
             <div class="offer-foot">
-              <p class="offer-price"><strong>Wristband kit</strong><span>Same kit, same reports</span></p>
-              <a class="btn" href="#notify" data-track="cta_option_gift">Notify me</a>
+              <p class="offer-price"><strong>$449</strong><span>Includes your message and their code</span></p>
+              <button class="btn" type="button" data-gift-open aria-haspopup="dialog" data-track="cta_gift_open">Send a gift</button>
             </div>
           </div>
         </li>
@@ -1175,6 +1189,25 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
       <script>/* Reuse the personal care photo instead of embedding it twice. */document.querySelectorAll("img[data-same]").forEach(function (i) { var o = document.getElementById(i.getAttribute("data-same")); if (o) i.src = o.getAttribute("src"); });</script>
     </div>
   </section>
+
+  <dialog class="gift-dialog" id="gift-dialog" aria-labelledby="gift-dialog-title">
+    <form class="gift-form" novalidate>
+      <div class="gift-head">
+        <div><p class="label">Gift it to a friend</p><h2 id="gift-dialog-title">Send a wristband kit</h2></div>
+        <button class="gift-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="gift-fields">
+        <label class="gift-field"><span>Their name</span><input name="recipientName" type="text" autocomplete="off" maxlength="80" required></label>
+        <label class="gift-field"><span>Their email</span><input name="recipientEmail" type="email" inputmode="email" autocomplete="off" maxlength="200" required></label>
+        <label class="gift-field gift-wide"><span>Your message <em class="gift-count">0 / 400</em></span><textarea name="message" rows="4" maxlength="400" placeholder="Thought of you when I heard about this. Can't wait to compare notes."></textarea></label>
+        <label class="gift-field gift-wide"><span>Your name</span><input name="senderName" type="text" autocomplete="name" maxlength="80" required></label>
+      </div>
+      <p class="gift-note" data-note="RADCAT draft · SSI to confirm the gift flow">We'll email them your message and an enrollment code. They join the study in the Detox Me app and tell us where to ship the kit. You pay $449 on Stripe's secure checkout, and we send you a receipt.</p>
+      <p class="gift-error" role="alert" hidden></p>
+      <div class="gift-actions"><span class="pay-mode" hidden>Test mode</span><button class="btn" type="submit">Continue to payment</button></div>
+    </form>
+  </dialog>
+  <div class="pay-notice" id="pay-notice" role="status" hidden><p></p><button type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 
   <section class="band" id="faq" data-section="faq" aria-labelledby="faq-title">
     <div class="wrap faq-grid">
@@ -1896,6 +1929,121 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
       }
     }).finally(function () { busy = false; });
   }, true);
+})();
+</script>
+<script>
+/* Checkout. "Buy now" and the gift form call /api/checkout, which opens Stripe Checkout; Stripe sends
+   people back here with ?checkout=success. A gift link (?gift=DM-XXXX-XXXX) greets the recipient.
+   Inside the Claude viewer, payments point to the live page instead. */
+(function () {
+  var LIVE_URL = "https://detoxme-launchpad.vercel.app/landing/";
+  var inClaude = !!(window.claude && typeof window.claude.use === "function");
+  var canPay = !inClaude && /^https?:$/.test(location.protocol);
+  var dialog = document.getElementById("gift-dialog");
+  var form = dialog && dialog.querySelector("form");
+  var notice = document.getElementById("pay-notice");
+  function push(event, params) { try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: event }, params || {})); } catch (e) {} }
+
+  function say(el, text, withLink) {
+    el.textContent = text;
+    if (withLink) {
+      el.appendChild(document.createTextNode(" "));
+      var a = document.createElement("a");
+      a.href = LIVE_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open the live page";
+      el.appendChild(a);
+    }
+    el.hidden = false;
+  }
+  function why(code) {
+    return ({
+      not_configured: "Checkout is coming soon. Leave your email below and we'll let you know.",
+      bad_email: "Check their email address.",
+      missing_name: "Add both names.",
+      rate_limited: "Too many tries. Wait a minute and try again."
+    })[code] || "Checkout didn't open. Try again in a moment.";
+  }
+  function go(url) { try { window.top.location.href = url; } catch (e) { location.href = url; } }
+  function start(payload, el, btn) {
+    if (!canPay) { say(el, "Payments run on the live page.", true); return; }
+    btn.disabled = true;
+    fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d || {} }; }); })
+      .then(function (x) {
+        if (x.ok && x.d.url) { push("begin_checkout", { type: payload.type, value: 449, currency: "USD" }); go(x.d.url); return; }
+        say(el, why(x.d.error)); btn.disabled = false;
+      })
+      .catch(function () { say(el, why()); btn.disabled = false; });
+  }
+
+  // Show "Test mode" next to the pay buttons while Stripe runs on test keys.
+  if (canPay) {
+    fetch("/api/checkout").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.mode === "test") document.querySelectorAll(".pay-mode").forEach(function (m) { m.hidden = false; });
+    }).catch(function () {});
+  }
+
+  document.querySelectorAll("[data-checkout]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var msg = btn.closest(".offer").querySelector(".offer-msg");
+      msg.hidden = true;
+      start({ type: "self" }, msg, btn);
+    });
+  });
+
+  if (dialog && form) {
+    var err = form.querySelector(".gift-error");
+    var count = form.querySelector(".gift-count");
+    var submit = form.querySelector('button[type="submit"]');
+    form.message.addEventListener("input", function () { count.textContent = form.message.value.length + " / 400"; });
+    function open() {
+      err.hidden = true;
+      if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+      setTimeout(function () { form.recipientName.focus(); }, 30);
+      push("gift_open");
+    }
+    function close() { if (typeof dialog.close === "function") dialog.close(); else dialog.removeAttribute("open"); }
+    document.querySelectorAll("[data-gift-open]").forEach(function (b) { b.addEventListener("click", open); });
+    form.querySelector(".gift-x").addEventListener("click", close);
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) close(); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      var bad = null;
+      ["recipientName", "recipientEmail", "senderName"].forEach(function (n) {
+        var f = form[n], v = f.value.trim();
+        var ok = n === "recipientEmail" ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : v.length > 0;
+        f.setAttribute("aria-invalid", ok ? "false" : "true");
+        if (!ok && !bad) bad = f;
+      });
+      if (bad) { say(err, bad === form.recipientEmail ? "Check their email address." : "Add both names."); bad.focus(); return; }
+      start({ type: "gift", gift: {
+        recipientName: form.recipientName.value.trim(),
+        recipientEmail: form.recipientEmail.value.trim(),
+        message: form.message.value.trim(),
+        senderName: form.senderName.value.trim()
+      } }, err, submit);
+    });
+  }
+
+  // Coming back from Stripe, or opening a gift link.
+  var q = new URLSearchParams(location.search);
+  var text = null;
+  if (q.get("checkout") === "success") {
+    text = q.get("type") === "gift"
+      ? "Your gift is on its way. We emailed them your message and their enrollment code."
+      : "Payment received. Check your email for your enrollment code.";
+    push("purchase", { type: q.get("type") || "self", value: 449, currency: "USD" });
+  }
+  var code = (q.get("gift") || "").toUpperCase();
+  if (/^DM-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
+    text = "You've been given a Detox Me wristband kit. Your enrollment code is " + code + ". Join the study in the Detox Me app and enter it to claim your kit.";
+  }
+  if (text && notice) {
+    notice.querySelector("p").textContent = text;
+    notice.hidden = false;
+    notice.querySelector("button").addEventListener("click", function () { notice.hidden = true; });
+    if (q.get("checkout")) try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+  }
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>

@@ -208,11 +208,11 @@
         "expensive",
         "free"
       ],
-      "answer": "It costs $449 to take part in the study. That covers the wristband kit, prepaid return shipping, lab analysis and My Environment Report, plus 2 months of My Personal Care Report at no extra charge.",
+      "answer": "It costs $449 to take part in the study. That covers the wristband kit, prepaid return shipping, lab analysis and My Environment Report, plus 2 months of My Personal Care Report at no extra charge. You can buy it on this page with Stripe's secure checkout.",
       "links": [
         {
-          "label": "FAQ",
-          "href": "#faq"
+          "label": "Buy My Environment Report",
+          "href": "#options"
         }
       ]
     },
@@ -414,12 +414,17 @@
         "present",
         "household",
         "for someone",
-        "buy for"
+        "buy for",
+        "gift card",
+        "send a kit",
+        "gift code",
+        "personal message",
+        "recipient"
       ],
-      "answer": "Yes, a wristband kit makes a great gift. You can also get one for everyone in your household, babies and kids included.",
+      "answer": "Yes. Choose Gift it to a friend, add their name, email and a personal message, and pay $449 on Stripe's secure checkout. We email them your message and an enrollment code to join the study in the Detox Me app, where they tell us where to ship the kit.",
       "links": [
         {
-          "label": "Gifting",
+          "label": "Send a gift",
           "href": "#gift"
         }
       ]
@@ -439,8 +444,12 @@
         "waitlist",
         "when can i"
       ],
-      "answer": "The new Detox Me is coming soon. Leave your email on this page and Silent Spring Institute will let you know when it's live and enrollment opens.",
+      "answer": "You can buy My Environment Report or send one as a gift on this page now. After you pay, we email an enrollment code to use when you join the study in the new Detox Me app. For everything else, leave your email and Silent Spring Institute will let you know when the app is live.",
       "links": [
+        {
+          "label": "Ways to get started",
+          "href": "#options"
+        },
         {
           "label": "Get notified",
           "href": "#notify"
@@ -486,6 +495,19 @@
           "href": "https://silentspring.org/project/detox-me-action-kit"
         }
       ]
+    },
+    {
+      "id": "enroll-code",
+      "title": "What is an enrollment code?",
+      "keys": [
+        "enrollment code",
+        "code",
+        "redeem",
+        "claim",
+        "dm-"
+      ],
+      "answer": "After a purchase or a gift, we email a code that looks like DM-XXXX-XXXX. Enter it when you join the study in the Detox Me app to claim your paid kit, then tell us where to ship it.",
+      "links": []
     }
   ]
 }

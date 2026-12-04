@@ -36,6 +36,28 @@ python3 tools/sync_launchpad.py . ../detoxme-launchpad
 - `src/assistant-kb.json`: everything the Detox Me assistant knows and says: answers, suggested questions, the rules it follows and the health-question guard.
 - `api/assistant.js`: optional AI backend for the assistant (see below).
 
+## Payments (Stripe) and gift emails (Resend)
+
+"Buy now" on My Environment Report and "Send a gift" open Stripe Checkout for $449 through `api/checkout.js`. When a payment completes, Stripe calls `api/stripe-webhook.js`, which emails an enrollment code (`DM-XXXX-XXXX`) through Resend:
+
+- **Buying for yourself:** the buyer gets the code and next steps.
+- **Gift:** the recipient gets the buyer's personal message, the code and a "Claim your kit" link back to this page, which greets them with their code. The buyer gets a confirmation. The code, names, email and message are also saved on the payment in Stripe, so SSI can match codes to payments.
+
+Inside the Claude viewer the buttons point to the live page instead, since payments only run on the hosted site.
+
+To switch it on, add these in the Vercel project's environment variables, then redeploy:
+
+| Variable | What it is |
+|---|---|
+| `STRIPE_SECRET_KEY` | SSI's Stripe secret key. Use the `sk_test_` key until launch; the page shows "Test mode" while it's set. |
+| `STRIPE_WEBHOOK_SECRET` | From the webhook endpoint you add in Stripe: URL `https://detoxme-launchpad.vercel.app/api/stripe-webhook`, event `checkout.session.completed`. |
+| `RESEND_API_KEY` | From Resend. |
+| `EMAIL_FROM` | Sender on a domain verified in Resend, e.g. `Detox Me <hello@yourdomain.org>`. |
+| `STRIPE_PRICE_ID` | Optional. A price made in the Stripe dashboard, used instead of the built-in $449. |
+| `ENROLL_URL` | Optional. Where the gift link points, once the app has a page for redeeming codes. |
+
+Test card: `4242 4242 4242 4242`, any future date, any CVC. The app still needs to accept these codes at enrollment; that part is SSI's.
+
 ## The Detox Me assistant
 
 The "Ask Detox Me" button opens a chat that answers questions about the app, the study and Silent Spring Institute, and links to resources. It never gives medical advice: questions about symptoms, treatment, test results, pregnancy, children's health or emergencies get a fixed reply pointing to a doctor, 911 or Poison Control, and never reach a model.

@@ -27,4 +27,9 @@ fn = fn.replace(old, 'require("./_kb/assistant-kb.json")')
 fn = fn.replace("Answers come only from src/assistant-kb.json, the same file the page uses.",
                 "Answers come only from _kb/assistant-kb.json, copied from the detoxme repo by tools/sync_launchpad.py.")
 open(os.path.join(launchpad, "api", "assistant.js"), "w").write(fn)
-print("synced landing/index.html, api/assistant.js, api/_kb/assistant-kb.json")
+
+# Checkout and the Stripe webhook, plus their shared helpers.
+os.makedirs(os.path.join(launchpad, "api", "_lib"), exist_ok=True)
+for rel in ("checkout.js", "stripe-webhook.js", os.path.join("_lib", "stripe.js")):
+    shutil.copyfile(os.path.join(root, "api", rel), os.path.join(launchpad, "api", rel))
+print("synced landing/index.html and api/ (assistant, checkout, stripe-webhook)")
