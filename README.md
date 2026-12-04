@@ -70,6 +70,15 @@ How it answers depends on where the page runs:
 
 To change what it says, edit `src/assistant-kb.json` and rebuild.
 
+## Review comments
+
+Press C (or tap the Comment pill, bottom left) to comment on any part of the page.
+
+- In the Claude viewer, comments go into the artifact's own comment threads.
+- On https://detoxme.vercel.app/ (this repo), comments are saved by `api/comments.js` in a Vercel Blob store connected to the `detoxme` project, and show as numbered pins while comment mode is on. Anyone with the link can comment, reply and resolve. Names are remembered in the browser.
+- The pill only appears once the store is connected (Vercel sets `BLOB_READ_WRITE_TOKEN`). Set `COMMENTS_OFF=1` to switch commenting off, for example before the page goes public. If the store was made public instead of private, also set `COMMENTS_BLOB_ACCESS=public`.
+- `GET /api/comments` returns every open thread as JSON.
+
 ## Before launch
 
 Open items are marked with `data-note` attributes in `src/index.template.html` (stripped from the built page). The main ones:
@@ -78,5 +87,5 @@ Open items are marked with `data-note` attributes in `src/index.template.html` (
 - The hero film needs `sizzleSrc` and captions in the same block. Until then the play button says the film is coming soon, and the poster is the hero photo.
 - The kit photo in the gifting section is an AI placeholder render. Replace `src/img/kit.jpg` with a real photo of the kit.
 - Copy marked as RADCAT drafts needs SSI and IRB sign-off.
-- Researcher headshots still need to be pulled from silentspring.org.
 - Fill in the IRB name and protocol number in the footer.
+- Turn review comments off (`COMMENTS_OFF=1`) on any public deployment.

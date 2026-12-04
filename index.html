@@ -59,6 +59,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
+/* Nothing on the page scrolls sideways */
+html, body { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--surface);
@@ -244,7 +246,7 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 @media (max-width: 599px) { .hero-float { position: relative; left: auto; bottom: auto; max-width: none; margin: -28px 14px 0; } }
 
 /* Notify form: boxed field with the button inside */
-.notify { display: grid; gap: 10px; max-width: 600px; }
+.notify { display: grid; gap: 10px; max-width: 440px; }
 .notify-row { display: flex; gap: 6px; padding: 6px; border-radius: var(--pill); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(10, 33, 72, 0.06); transition: box-shadow 200ms var(--ease); }
 .notify-row:focus-within { box-shadow: 0 0 0 2px var(--azure); }
 .notify input[type="email"] {
@@ -268,7 +270,7 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 .notify-row[data-invalid] { box-shadow: 0 0 0 2px var(--error); }
 .on-navy .notify-row[data-invalid] { box-shadow: 0 0 0 2px var(--error-on-navy); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.notify-done { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; max-width: 600px; padding: 18px 0; border-top: 1px solid var(--on-navy-line); border-bottom: 1px solid var(--on-navy-line); }
+.notify-done { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; max-width: 440px; padding: 18px 0; border-top: 1px solid var(--on-navy-line); border-bottom: 1px solid var(--on-navy-line); }
 .notify-done svg { width: 40px; height: 40px; }
 .notify-done strong { display: block; font-size: 1.0625rem; font-weight: 700; }
 .notify-done span { color: var(--on-navy-2); font-size: var(--fs-small); }
@@ -385,7 +387,6 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 @media (min-width: 900px) { .cell-a .display { font-size: clamp(2.25rem, -0.05rem + 3.9vw, 3.75rem); } }
 .study-note { font-size: var(--fs-small); font-weight: 700; color: var(--on-navy); }
 .study-form { margin-top: 4px; }
-.study-form .notify { max-width: 440px; }
 .cell-media { grid-column: 8 / 13; grid-row: 1 / 3; position: relative; overflow: hidden; min-height: 420px; }
 .cell-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .bento-sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding-top: clamp(28px, 4vw, 48px); }
@@ -527,8 +528,7 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
   gap: 16px;
   margin: 0 calc(-1 * var(--tips-edge));
   padding: 4px var(--tips-edge) 12px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
+  overflow-x: hidden;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--tips-edge);
   scrollbar-width: none;
@@ -809,8 +809,59 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
 .cm-bar kbd { background: rgba(255, 255, 255, 0.14); box-shadow: none; color: var(--on-navy); }
 .cm-bar button { min-height: 32px; padding: 0 14px; border: 0; border-radius: var(--pill); background: rgba(255, 255, 255, 0.14); color: var(--on-navy); font: 700 0.8125rem/1 var(--font); }
 .cm-bar button:hover { background: rgba(255, 255, 255, 0.24); }
-@media (max-width: 599px) { .cm-bar .cm-esc { display: none; } }
+.cm-bar button { white-space: nowrap; }
+@media (max-width: 599px) {
+  .cm-bar { gap: 8px; padding-left: 14px; font-size: 0.8125rem; white-space: nowrap; }
+  .cm-bar .cm-esc { display: none; }
+  .cm-bar .cm-long { display: none; }
+}
+@media (min-width: 600px) { .cm-bar .cm-short { display: none; } }
 .cm-toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 32; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 12px; background: var(--ink); color: var(--on-navy); font: 600 0.8125rem/1.35 var(--font); text-align: center; transform: translateX(-50%); }
+/* Review comments on the hosted page: numbered pins, composer and thread cards */
+.wc-layer { position: fixed; inset: 0; z-index: 28; pointer-events: none; }
+.wc-pin { position: absolute; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 2px solid var(--surface); border-radius: 50% 50% 50% 4px; background: var(--azure); color: var(--on-navy); font: 800 0.8125rem/1 var(--font); box-shadow: 0 8px 18px -8px rgba(10, 33, 72, 0.7); pointer-events: auto; cursor: pointer !important; transform: translateY(-100%); }
+.wc-pin[aria-expanded="true"] { background: var(--ink); }
+.wc-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--pill); background: var(--azure); color: var(--on-navy); font: 800 0.6875rem/1 var(--font); }
+.cm-hint[aria-pressed="true"] .wc-badge { background: var(--surface); color: var(--azure); }
+@media (max-width: 719px) { .cm-hint .wc-badge { position: absolute; top: -6px; right: -6px; } }
+.wc-pop { position: fixed; z-index: 33; width: min(330px, calc(100vw - 24px)); padding: 14px; border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -18px rgba(10, 33, 72, 0.5); font: 500 0.875rem/1.45 var(--font); }
+.wc-pop, .wc-pop * { cursor: auto !important; }
+.wc-pop button, .wc-pop button * { cursor: pointer !important; }
+.wc-pop textarea, .wc-pop input { cursor: text !important; }
+.wc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; color: var(--ink-2); font-size: 0.75rem; }
+.wc-head span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.wc-x { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); font-size: 1.25rem; line-height: 1; }
+.wc-x:hover { background: var(--paper); color: var(--ink); }
+.wc-msgs { max-height: min(40vh, 320px); overflow-y: auto; margin: 0 -2px 10px; padding: 0 2px; }
+.wc-msg { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.wc-msg:first-child { padding-top: 0; }
+.wc-who { font-weight: 700; }
+.wc-when { margin-left: 6px; color: var(--ink-2); font-size: 0.75rem; font-weight: 500; }
+.wc-body { margin-top: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wc-pop input, .wc-pop textarea { display: block; width: 100%; margin-top: 8px; padding: 10px 12px; border: 0; border-radius: 10px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: 500 0.9375rem/1.4 var(--font); resize: vertical; }
+.wc-pop input:first-child, .wc-pop textarea:first-child { margin-top: 0; }
+.wc-pop input:focus, .wc-pop textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--azure); }
+.wc-pop .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.wc-as { margin-top: 8px; color: var(--ink-2); font-size: 0.75rem; }
+.wc-as button { padding: 0; border: 0; background: none; color: var(--azure); font: inherit; font-weight: 700; }
+.wc-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.wc-actions .wc-left { margin-right: auto; }
+.wc-btn { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--pill); background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); font: 700 0.8125rem/1 var(--font); }
+.wc-btn:hover { background: var(--paper); }
+.wc-btn.wc-primary { background: var(--azure); color: var(--on-navy); box-shadow: none; }
+.wc-btn.wc-primary:hover { background: #1f4fe0; }
+.wc-btn:disabled { opacity: 0.5; }
+.wc-list { position: fixed; z-index: 31; top: calc(70px + env(safe-area-inset-top, 0px)); left: 50%; width: min(380px, calc(100vw - 24px)); max-height: min(60vh, 520px); overflow-y: auto; padding: 6px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -18px rgba(10, 33, 72, 0.5); transform: translateX(-50%); }
+.wc-list, .wc-list * { cursor: pointer !important; }
+.wc-item { display: grid; grid-template-columns: auto 1fr; gap: 10px; width: 100%; padding: 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); text-align: left; font: 500 0.8125rem/1.4 var(--font); }
+.wc-item:hover { background: var(--paper); }
+.wc-item b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50% 50% 50% 4px; background: var(--azure); color: var(--on-navy); font-size: 0.75rem; }
+.wc-item strong { display: block; font-weight: 700; }
+.wc-item span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink-2); }
+.wc-empty { padding: 14px; color: var(--ink-2); font-size: 0.8125rem; }
+@media (max-width: 599px) {
+  .wc-pop { left: 12px !important; right: 12px; top: auto !important; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1374,7 +1425,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
   </section>
 </div>
 <button class="cm-hint" id="cm-hint" type="button" aria-pressed="false" aria-keyshortcuts="C" hidden><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Comment</span><kbd>C</kbd></button>
-<div class="cm-bar" id="cm-bar" role="status" hidden><span>Click anything to leave a comment</span><span class="cm-esc"><kbd>Esc</kbd></span><button type="button">Done</button></div>
+<div class="cm-bar" id="cm-bar" role="status" hidden><span><span class="cm-long">Click anything to leave a comment</span><span class="cm-short">Tap to comment</span></span><span class="cm-esc"><kbd>Esc</kbd></span><button type="button">Done</button></div>
 <div class="cm-outline" id="cm-outline" aria-hidden="true" hidden></div>
 <div class="cm-toast" id="cm-toast" role="status" hidden></div>
 <script type="application/json" id="assist-kb">{
@@ -1999,6 +2050,11 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     prev.addEventListener("click", function () { rail.scrollBy({ left: -step(), behavior: "smooth" }); track("tips_carousel", { direction: "prev" }); });
     next.addEventListener("click", function () { rail.scrollBy({ left: step(), behavior: "smooth" }); track("tips_carousel", { direction: "next" }); });
     rail.addEventListener("scroll", update, { passive: true });
+    // The row only moves with the arrows (or the arrow keys), never by sideways scrolling.
+    rail.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); next.click(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); prev.click(); }
+    });
     window.addEventListener("resize", update);
     update();
     box.querySelectorAll(".tip-do").forEach(function (btn) {
@@ -2445,6 +2501,410 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
         say("That comment didn't open. Try again.");
       }
     }).finally(function () { busy = false; });
+  }, true);
+})();
+</script>
+<script>
+/* Review comments on the hosted page (Vercel). Same C shortcut and Comment pill as in the Claude viewer,
+   but threads are saved by /api/comments and shown here as numbered pins while comment mode is on.
+   Stays hidden unless /api/comments says commenting is on. */
+(function () {
+  if (window.claude && typeof window.claude.use === "function") return;
+  if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+  var API = "/api/comments";
+  var hint = document.getElementById("cm-hint");
+  var bar = document.getElementById("cm-bar");
+  var outline = document.getElementById("cm-outline");
+  var toast = document.getElementById("cm-toast");
+  var done = bar.querySelector("button");
+  var PICK = "h1,h2,h3,h4,p,li,figure,img,video,button,a,summary,blockquote,label,.tip,.cell,.player,.notify-row,.hero-float,.mark";
+  var OWN = "#cm-hint,#cm-bar,#cm-outline,#cm-toast,.wc-layer,.wc-pop,.wc-list,.assist";
+  var threads = [], on = false, last = null, pop = null, list = null, ready = false, raf = 0;
+
+  var layer = document.createElement("div");
+  layer.className = "wc-layer";
+  layer.hidden = true;
+  document.body.appendChild(layer);
+  var badge = document.createElement("b");
+  badge.className = "wc-badge";
+  badge.hidden = true;
+  hint.appendChild(badge);
+  var count = document.createElement("button");
+  count.type = "button";
+  count.className = "wc-count";
+  bar.insertBefore(count, done);
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function say(msg) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(say.t);
+    say.t = setTimeout(function () { toast.hidden = true; }, 3600);
+  }
+  function getName() { try { return localStorage.getItem("dm-review-name") || ""; } catch (e) { return ""; } }
+  function setName(v) { try { localStorage.setItem("dm-review-name", v); } catch (e) {} }
+  function ago(t) {
+    var s = (Date.now() - t) / 1000;
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.floor(s / 60) + "m ago";
+    if (s < 86400) return Math.floor(s / 3600) + "h ago";
+    return new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  }
+  function typing(e) {
+    var t = e.target;
+    return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  }
+  function pick(node) {
+    if (!(node instanceof Element) || node.closest(OWN)) return null;
+    return node.closest(PICK) || node;
+  }
+  function pathFor(node) {
+    var parts = [];
+    while (node && node.nodeType === 1 && node !== document.body && node !== document.documentElement) {
+      if (node.id && /^[A-Za-z][\w-]*$/.test(node.id)) { parts.unshift("#" + node.id); return parts.join(" > "); }
+      var i = 1, s = node;
+      while ((s = s.previousElementSibling)) if (s.tagName === node.tagName) i++;
+      parts.unshift(node.tagName.toLowerCase() + ":nth-of-type(" + i + ")");
+      node = node.parentElement;
+    }
+    parts.unshift("body");
+    return parts.join(" > ");
+  }
+  function labelFor(node) {
+    var t = node.getAttribute("aria-label") || node.getAttribute("alt") || node.textContent || "";
+    t = t.replace(/\s+/g, " ").trim();
+    return (t.length > 80 ? t.slice(0, 79) + "…" : t) || node.tagName.toLowerCase();
+  }
+  function find(t) {
+    try { return document.querySelector(t.anchor.path); } catch (e) { return null; }
+  }
+  function api(body) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw j; return j; }); });
+  }
+
+  function counts() {
+    var n = threads.length;
+    badge.textContent = n;
+    badge.hidden = !n;
+    count.textContent = n === 1 ? "1 comment" : n + " comments";
+  }
+  function place() {
+    raf = 0;
+    if (!on) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    layer.querySelectorAll(".wc-pin").forEach(function (pin) {
+      var t = threads[+pin.dataset.i];
+      var node = t && find(t);
+      var r = node && node.getBoundingClientRect();
+      if (!r || (!r.width && !r.height)) { pin.hidden = true; return; }
+      var x = r.left + r.width * t.anchor.fx, y = r.top + r.height * t.anchor.fy;
+      pin.hidden = y < -40 || y > vh + 40 || x < -40 || x > vw + 40;
+      pin.style.left = Math.round(x) + "px";
+      pin.style.top = Math.round(y) + "px";
+    });
+  }
+  function schedule() { if (on && !raf) raf = requestAnimationFrame(place); }
+  function drawPins() {
+    layer.textContent = "";
+    threads.forEach(function (t, i) {
+      var pin = el("button", "wc-pin", String(i + 1));
+      pin.type = "button";
+      pin.dataset.i = i;
+      pin.setAttribute("aria-label", "Comment " + (i + 1) + " by " + t.comments[0].name);
+      pin.setAttribute("aria-expanded", "false");
+      pin.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openThread(i, pin.getBoundingClientRect());
+      });
+      layer.appendChild(pin);
+    });
+    counts();
+    place();
+  }
+  function load() {
+    return fetch(API, { headers: { Accept: "application/json" }, cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || d.mode !== "on") return false;
+        threads = (d.threads || []).filter(function (t) { return t && t.anchor && t.comments && t.comments.length; });
+        drawPins();
+        return true;
+      })
+      .catch(function () { return false; });
+  }
+
+  function closePop() {
+    if (!pop) return;
+    pop.remove();
+    pop = null;
+    layer.querySelectorAll('.wc-pin[aria-expanded="true"]').forEach(function (p) { p.setAttribute("aria-expanded", "false"); });
+  }
+  function closeList() {
+    if (!list) return;
+    list.remove();
+    list = null;
+  }
+  function position(box, x, y) {
+    var w = box.offsetWidth, h = box.offsetHeight;
+    var left = Math.min(Math.max(12, x + 12), window.innerWidth - w - 12);
+    var top = y + 12 + h > window.innerHeight - 12 ? Math.max(12, y - h - 12) : y + 12;
+    box.style.left = left + "px";
+    box.style.top = top + "px";
+  }
+  function nameField(box) {
+    var saved = getName();
+    var input = el("input");
+    input.type = "text";
+    input.maxLength = 60;
+    input.placeholder = "Your name";
+    input.autocomplete = "name";
+    input.setAttribute("aria-label", "Your name");
+    if (saved) {
+      input.value = saved;
+      input.hidden = true;
+      var as = el("p", "wc-as", "Commenting as " + saved + " · ");
+      var change = el("button", null, "Change");
+      change.type = "button";
+      change.addEventListener("click", function () { as.remove(); input.hidden = false; input.focus(); });
+      as.appendChild(change);
+      box.appendChild(as);
+    }
+    return input;
+  }
+  function form(box, label, onSend) {
+    var text = el("textarea");
+    text.rows = 3;
+    text.maxLength = 1000;
+    text.placeholder = label === "Reply" ? "Reply" : "Add a comment";
+    text.setAttribute("aria-label", text.placeholder);
+    var name = nameField(box);
+    var hp = el("input", "hp");
+    hp.tabIndex = -1;
+    hp.setAttribute("aria-hidden", "true");
+    hp.autocomplete = "off";
+    box.appendChild(text);
+    box.appendChild(name);
+    box.appendChild(hp);
+    var row = el("div", "wc-actions");
+    var send = el("button", "wc-btn wc-primary", label);
+    send.type = "button";
+    function go() {
+      var v = text.value.trim();
+      var who = name.value.trim();
+      if (!v) { text.focus(); return; }
+      if (!who) { name.hidden = false; name.focus(); say("Add your name so people know who commented."); return; }
+      setName(who);
+      send.disabled = true;
+      onSend({ text: v, name: who, website: hp.value }).then(function () { send.disabled = false; }, function (err) {
+        send.disabled = false;
+        say(err && err.error === "rate_limited" ? "That's a lot of comments at once. Try again in a few minutes." : "That comment didn't save. Try again.");
+      });
+    }
+    send.addEventListener("click", go);
+    text.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); go(); } });
+    return { row: row, send: send, text: text };
+  }
+
+  function openComposer(node, x, y) {
+    closePop();
+    closeList();
+    var r = node.getBoundingClientRect();
+    var anchor = {
+      path: pathFor(node),
+      fx: r.width ? (x - r.left) / r.width : 0.5,
+      fy: r.height ? (y - r.top) / r.height : 0.5,
+      label: labelFor(node),
+      page: location.pathname
+    };
+    pop = el("div", "wc-pop");
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", "New comment");
+    var head = el("div", "wc-head");
+    head.appendChild(el("span", null, "On: " + anchor.label));
+    var x1 = el("button", "wc-x", "×");
+    x1.type = "button";
+    x1.setAttribute("aria-label", "Close");
+    x1.addEventListener("click", closePop);
+    head.appendChild(x1);
+    pop.appendChild(head);
+    var f = form(pop, "Post", function (v) {
+      return api({ action: "create", anchor: anchor, name: v.name, text: v.text, website: v.website }).then(function (res) {
+        if (res.thread && res.comment) threads.push({ id: res.thread, anchor: res.anchor || anchor, comments: [res.comment] });
+        closePop();
+        drawPins();
+        say("Comment posted.");
+      });
+    });
+    var cancel = el("button", "wc-btn", "Cancel");
+    cancel.type = "button";
+    cancel.addEventListener("click", closePop);
+    f.row.appendChild(cancel);
+    f.row.appendChild(f.send);
+    pop.appendChild(f.row);
+    document.body.appendChild(pop);
+    position(pop, x, y);
+    f.text.focus({ preventScroll: true });
+  }
+
+  function openThread(i, rect) {
+    closePop();
+    closeList();
+    var t = threads[i];
+    if (!t) return;
+    var pin = layer.querySelector('.wc-pin[data-i="' + i + '"]');
+    if (pin) pin.setAttribute("aria-expanded", "true");
+    pop = el("div", "wc-pop");
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", "Comment " + (i + 1));
+    var head = el("div", "wc-head");
+    head.appendChild(el("span", null, "#" + (i + 1) + " · " + (t.anchor.label || "Comment")));
+    var x1 = el("button", "wc-x", "×");
+    x1.type = "button";
+    x1.setAttribute("aria-label", "Close");
+    x1.addEventListener("click", closePop);
+    head.appendChild(x1);
+    pop.appendChild(head);
+    var msgs = el("div", "wc-msgs");
+    function msg(c) {
+      var m = el("div", "wc-msg");
+      var top = el("div");
+      top.appendChild(el("span", "wc-who", c.name));
+      top.appendChild(el("span", "wc-when", ago(c.at)));
+      m.appendChild(top);
+      m.appendChild(el("div", "wc-body", c.text));
+      msgs.appendChild(m);
+    }
+    t.comments.forEach(msg);
+    pop.appendChild(msgs);
+    var f = form(pop, "Reply", function (v) {
+      return api({ action: "reply", thread: t.id, name: v.name, text: v.text, website: v.website }).then(function (res) {
+        if (res.comment) { t.comments.push(res.comment); msg(res.comment); msgs.scrollTop = msgs.scrollHeight; }
+        f.text.value = "";
+      });
+    });
+    var resolve = el("button", "wc-btn wc-left", "Resolve");
+    resolve.type = "button";
+    resolve.addEventListener("click", function () {
+      resolve.disabled = true;
+      api({ action: "resolve", thread: t.id, name: getName() }).then(function () {
+        threads.splice(threads.indexOf(t), 1);
+        closePop();
+        drawPins();
+        say("Resolved.");
+      }, function () { resolve.disabled = false; say("That didn't save. Try again."); });
+    });
+    f.row.appendChild(resolve);
+    f.row.appendChild(f.send);
+    pop.appendChild(f.row);
+    document.body.appendChild(pop);
+    position(pop, rect.right - 6, rect.top + 6);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function openList() {
+    closePop();
+    if (list) { closeList(); return; }
+    list = el("div", "wc-list");
+    list.setAttribute("role", "dialog");
+    list.setAttribute("aria-label", "All comments");
+    if (!threads.length) list.appendChild(el("p", "wc-empty", "No open comments yet. Click anything on the page to leave one."));
+    threads.forEach(function (t, i) {
+      var b = el("button", "wc-item");
+      b.type = "button";
+      b.appendChild(el("b", null, String(i + 1)));
+      var txt = el("div");
+      var first = t.comments[0];
+      txt.appendChild(el("strong", null, first.name + (t.comments.length > 1 ? " · " + (t.comments.length - 1) + (t.comments.length === 2 ? " reply" : " replies") : "")));
+      txt.appendChild(el("span", null, first.text));
+      if (!find(t)) txt.appendChild(el("span", null, "That part of the page has changed since."));
+      b.appendChild(txt);
+      b.addEventListener("click", function () {
+        closeList();
+        var node = find(t);
+        if (node) node.scrollIntoView({ block: "center", behavior: "smooth" });
+        setTimeout(function () {
+          place();
+          var pin = layer.querySelector('.wc-pin[data-i="' + i + '"]');
+          var r = pin && !pin.hidden ? pin.getBoundingClientRect() : { right: window.innerWidth / 2, top: window.innerHeight / 3 };
+          openThread(i, r);
+        }, node ? 500 : 0);
+      });
+      list.appendChild(b);
+    });
+    document.body.appendChild(list);
+  }
+
+  function set(v) {
+    on = v;
+    document.documentElement.classList.toggle("cmode", v);
+    bar.hidden = !v;
+    layer.hidden = !v;
+    hint.setAttribute("aria-pressed", v ? "true" : "false");
+    if (v) { load().then(schedule); place(); }
+    else { outline.hidden = true; last = null; closePop(); closeList(); }
+  }
+
+  load().then(function (ok) {
+    if (!ok) return;
+    ready = true;
+    hint.hidden = false;
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!ready) return;
+    if (e.key === "Escape") {
+      if (pop) { closePop(); return; }
+      if (list) { closeList(); return; }
+      if (on) { set(false); return; }
+    }
+    if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey && !e.altKey && !e.repeat && !typing(e)) {
+      e.preventDefault();
+      set(!on);
+    }
+  });
+  hint.addEventListener("click", function () { if (ready) set(!on); });
+  done.addEventListener("click", function () { set(false); });
+  count.addEventListener("click", openList);
+
+  document.addEventListener("mousemove", function (e) {
+    if (!on || pop) return;
+    var node = pick(e.target);
+    if (node === last) return;
+    last = node;
+    if (!node) { outline.hidden = true; return; }
+    var r = node.getBoundingClientRect();
+    outline.style.top = r.top - 4 + "px";
+    outline.style.left = r.left - 4 + "px";
+    outline.style.width = r.width + 8 + "px";
+    outline.style.height = r.height + 8 + "px";
+    outline.hidden = false;
+  }, { passive: true });
+  window.addEventListener("scroll", function () { if (on) { last = null; outline.hidden = true; schedule(); } }, { passive: true });
+  window.addEventListener("resize", schedule);
+  document.addEventListener("toggle", schedule, true);
+
+  // In comment mode a click comments; it doesn't follow links, open toggles or press buttons.
+  function swallow(e) { if (on && pick(e.target)) { e.preventDefault(); e.stopPropagation(); } }
+  ["pointerdown", "mousedown", "mouseup", "touchstart"].forEach(function (type) {
+    document.addEventListener(type, swallow, { capture: true, passive: false });
+  });
+  document.addEventListener("click", function (e) {
+    if (!on) return;
+    var node = pick(e.target);
+    if (!node) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (pop) { closePop(); return; }
+    closeList();
+    outline.hidden = true;
+    openComposer(node, e.clientX, e.clientY);
   }, true);
 })();
 </script>

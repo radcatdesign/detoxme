@@ -1,0 +1,8 @@
+{
+  "name": "detoxme-soft-launch",
+  "private": true,
+  "description": "Detox Me soft-launch page. The api/ functions run on Vercel; comments need @vercel/blob.",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
