@@ -580,19 +580,27 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 .person h3 a { text-decoration: none; }
 .person p { color: var(--ink-2); font-size: var(--fs-small); line-height: 1.4; }
 
-/* Gifting */
-.gift-grid { display: grid; gap: clamp(32px, 5vw, 72px); }
-@media (min-width: 960px) { .gift-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } }
-.gift-media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #dfe6ee; }
-.gift-media img { width: 100%; height: 100%; object-fit: cover; }
-.gift-side { display: grid; gap: 28px; }
-.gift-side .display { font-size: clamp(2.25rem, 1.2rem + 2.4vw, 3.5rem); }
-.gift-copy { display: grid; gap: 16px; color: var(--ink-2); font-size: 1.0625rem; }
-.gift-head { display: grid; gap: 18px; }
-.gift-head .mark { width: 56px; height: 56px; }
-.gift-head .mark .icon { width: 26px; height: 26px; }
-.gift-copy .btn { justify-self: start; margin-top: 12px; }
-.gift-copy .more { border-bottom: 1px solid var(--line); }
+/* Ways to get started: the two reports and a gift */
+.offers { list-style: none; padding: 0; display: grid; gap: var(--gap); }
+@media (min-width: 900px) { .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.offer { display: flex; flex-direction: column; min-width: 0; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.offer-media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #dfe6ee; }
+.offer-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
+.offer:hover .offer-media img { transform: scale(1.03); }
+.offer-body { display: flex; flex: 1; flex-direction: column; gap: 14px; padding: clamp(22px, 2.2vw, 30px); }
+.offer-tag { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--azure); }
+.offer-tag .icon { width: 18px; height: 18px; }
+.offer h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+.offer-lead { color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+.offer-list { list-style: none; padding: 4px 0 0; display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
+.offer-list li { display: grid; grid-template-columns: 20px 1fr; align-items: start; gap: 10px; font-size: 0.9375rem; line-height: 1.4; }
+.offer-list .icon { width: 20px; height: 20px; color: var(--azure); }
+.offer-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 16px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
+.offer-price { display: grid; gap: 2px; }
+.offer-price strong { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.offer-price span { font-size: var(--fs-small); color: var(--ink-2); }
+.offer-foot .btn { min-height: 46px; padding: 0 22px; }
+@media (prefers-reduced-motion: reduce) { .offer:hover .offer-media img { transform: none; } }
 
 /* FAQ: Stringer sticky head + hairline accordion */
 .faq-grid { display: grid; gap: 40px; }
@@ -1007,7 +1015,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
 
   <section class="band" id="personal-care-report" data-section="pcr" aria-labelledby="pcr-title">
     <div class="wrap split">
-      <div class="split-media" data-anm-scroll-reveal="clip" data-anm-duration="1.2" data-anm-ease="expo.inOut"><img src="{{IMG_PCR}}" alt="A woman in her kitchen scans a product bottle with her phone." width="1024" height="1024"></div>
+      <div class="split-media" data-anm-scroll-reveal="clip" data-anm-duration="1.2" data-anm-ease="expo.inOut"><img id="pcr-photo" src="{{IMG_PCR}}" alt="A woman in her kitchen scans a product bottle with her phone." width="1024" height="1024"></div>
       <div class="split-copy" data-note="SSI copy, Dec 1 · IRB review">
         <p class="label">My Personal Care Report</p>
         <h2 class="display" id="pcr-title" data-anm-scroll-text-reveal data-anm-type="words">Scan your personal care products. Get a report.</h2>
@@ -1114,24 +1122,57 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     </div>
   </section>
 
-  <section class="band paper" id="gift" data-section="gift" aria-labelledby="gift-title">
-    <div class="wrap gift-grid" data-note="SSI copy, Dec 1 · IRB review">
-      <figure class="gift-media" data-anm-scroll-reveal="clip" data-anm-duration="1.2" data-anm-ease="expo.inOut" data-note="AI-generated placeholder render · replace with a photo of the real kit"><img src="{{IMG_KIT}}" alt="A Detox Me wristband kit in its open box: the wristband, the sampler jar, a cold pack, and an instruction card." width="1280" height="960" loading="lazy"></figure>
-      <div class="gift-side">
-      <div class="sec-head gift-head">
-        <span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></span>
-        <p class="label">Gifting</p>
-        <h2 class="display" id="gift-title" data-anm-scroll-text-reveal data-anm-type="words">Share it with people you care about</h2>
+  <section class="band paper" id="options" data-section="options" aria-labelledby="options-title">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="sec-head">
+          <p class="label">Ways to get started</p>
+          <h2 class="h2" id="options-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="Draft heading · SSI review">Pick your report, or give one.</h2>
+        </div>
+        <p class="lead" data-note="Draft line · SSI review">Start with the air around you, the products on your shelf, or a kit for someone you care about.</p>
       </div>
-      <div class="gift-copy" data-anm-scroll-reveal="slide" data-anm-distance="20" data-anm-stagger="0.1">
-        <p>A wristband kit makes a great gift.</p>
-        <details class="more">
-          <summary>Gifting for your household</summary>
-          <div class="more-body"><p>Help someone discover what's in their environment and take action. Or get one for everyone in your household, babies and kids included, and take the next step toward a healthier home together.</p></div>
-        </details>
-        <a class="btn" href="#notify" data-track="cta_gift_notify" data-anm-magnetic-button data-anm-strength="16" data-anm-text-strength="24"><span data-anm-magnetic-text>Notify me</span></a>
-      </div>
-      </div>
+      <ul class="offers" data-anm-scroll-reveal="slide" data-anm-distance="28" data-anm-stagger="0.1">
+        <li class="offer" data-note="SSI facts (price, 100+ chemicals, Yale, 2 months PCR) · card wording RADCAT draft">
+          <div class="offer-media"><img src="{{IMG_READING}}" alt="A woman reads on her couch at home, wearing the Detox Me wristband." width="1100" height="797" loading="lazy"></div>
+          <div class="offer-body">
+            <p class="offer-tag"><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg>Wristband study</p>
+            <h3>My Environment Report</h3>
+            <p class="offer-lead">Wear a chemical-sensing wristband for 7 days and get a report on 100+ chemicals in the air around you.</p>
+            <ul class="offer-list"><li><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span>Wristband kit and prepaid return shipping</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg><span>Lab analysis by our partners at Yale</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span>Your report, with steps to lower your exposures</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg><span>2 free months of My Personal Care Report</span></li></ul>
+            <div class="offer-foot">
+              <p class="offer-price"><strong>$449</strong><span>Joins the Detox Me Exposure Project</span></p>
+              <a class="btn" href="#notify" data-track="cta_option_environment">Notify me</a>
+            </div>
+          </div>
+        </li>
+        <li class="offer" id="personal-care-option" data-note="SSI facts · card wording RADCAT draft · standalone price TBD">
+          <div class="offer-media"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-same="pcr-photo" alt="A woman scans a bottle with her phone in her kitchen." width="1024" height="1024" loading="lazy" style="object-position: 50% 42%"></div>
+          <div class="offer-body">
+            <p class="offer-tag"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>Product scanning</p>
+            <h3>My Personal Care Report</h3>
+            <p class="offer-lead">Scan your personal care products and see which ones are worth swapping first.</p>
+            <ul class="offer-list"><li><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg><span>Snap a photo or scan the barcode</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-rank"/></svg><span>Ranked by ingredients and how you use each product</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg><span>Clear swaps, no need to toss everything</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Ready in the app right away</span></li></ul>
+            <div class="offer-foot">
+              <p class="offer-price"><strong>On its own</strong><span>Or included with the wristband study</span></p>
+              <a class="btn" href="#notify" data-track="cta_option_personal_care">Notify me</a>
+            </div>
+          </div>
+        </li>
+        <li class="offer" id="gift" data-note="SSI gifting copy, Dec 1 · card wording RADCAT draft · kit photo is an AI placeholder">
+          <div class="offer-media"><img src="{{IMG_KIT}}" alt="A Detox Me wristband kit in its open box: the wristband, the sampler jar, a cold pack, and an instruction card." width="1280" height="960" loading="lazy"></div>
+          <div class="offer-body">
+            <p class="offer-tag"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>Gift</p>
+            <h3>Gift it to a friend</h3>
+            <p class="offer-lead">A wristband kit makes a great gift. Help someone discover what's in their environment and take action.</p>
+            <ul class="offer-list"><li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Send a kit to a friend or family member</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-kids"/></svg><span>Get one for everyone at home, babies and kids included</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Take the next step toward a healthier home together</span></li></ul>
+            <div class="offer-foot">
+              <p class="offer-price"><strong>Wristband kit</strong><span>Same kit, same reports</span></p>
+              <a class="btn" href="#notify" data-track="cta_option_gift">Notify me</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <script>/* Reuse the personal care photo instead of embedding it twice. */document.querySelectorAll("img[data-same]").forEach(function (i) { var o = document.getElementById(i.getAttribute("data-same")); if (o) i.src = o.getAttribute("src"); });</script>
     </div>
   </section>
 
