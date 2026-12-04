@@ -17,6 +17,14 @@ That writes two files:
 - `index.html`: the standalone page (commit this one)
 - `dist/index.html`: the same page in the Claude artifact viewer's base document, for publishing as an artifact (ignored by git)
 
+## Hosting
+
+The page is hosted at https://detoxme-launchpad.vercel.app/landing/ from the [detoxme-launchpad](https://github.com/radcatdesign/detoxme-launchpad) repo. After a rebuild, copy it over and push that repo:
+
+```
+python3 tools/sync_launchpad.py . ../detoxme-launchpad
+```
+
 ## What's where
 
 - `src/index.template.html`: markup, styles and page scripts. Placeholders like `{{IMG_HERO}}`, `{{PRESS:cnn|CNN}}` and `{{TEAM:slug|XX}}` are filled in at build time.
