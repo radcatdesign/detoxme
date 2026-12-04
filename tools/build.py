@@ -48,7 +48,13 @@ assert "{{" not in s
 # Review notes live in the source only.
 s = re.sub(r'\s+data-note="[^"]*"', "", s)
 os.makedirs(f"{root}/dist", exist_ok=True)
-open(f"{root}/dist/index.html", "w").write(s)
+# Claude artifact copy: the page inside the viewer's own base document, in the exact shape the
+# artifact host uses, so a republish replaces it instead of nesting a second <html>.
+ARTIFACT_SHELL = ('<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">'
+    '<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
+    'html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}'
+    'img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n')
+open(f"{root}/dist/index.html", "w").write(ARTIFACT_SHELL + s + "\n</body></html>\n")
 # Standalone page at the repo root: opens directly in a browser and works on GitHub Pages.
 open(f"{root}/index.html", "w").write(
     '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>' + s + "</body></html>")

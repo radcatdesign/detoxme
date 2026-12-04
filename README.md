@@ -15,7 +15,7 @@ python3 tools/build.py .
 That writes two files:
 
 - `index.html`: the standalone page (commit this one)
-- `dist/index.html`: the same page without the `<html>`/`<head>` wrapper, for publishing as a Claude artifact (ignored by git)
+- `dist/index.html`: the same page in the Claude artifact viewer's base document, for publishing as an artifact (ignored by git)
 
 ## What's where
 
