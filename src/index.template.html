@@ -571,10 +571,6 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 /* Researchers: hairline register */
 .team { padding-top: 0; }
 .team-list { list-style: none; padding: 0; display: grid; border-top: 1px solid var(--line); }
-.team-more { border-top: 0; }
-.team-more summary { justify-content: flex-start; gap: 10px; }
-.team-more .team-list { border-top: 0; }
-.team-more[open] summary { color: var(--ink-2); }
 @media (min-width: 720px) { .team-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); } }
 @media (min-width: 1100px) { .team-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .person { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); min-width: 0; }
@@ -1104,22 +1100,17 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
           <h2 class="h2" id="team-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="Draft heading · SSI review">The scientists at Silent Spring Institute</h2>
         </div>
       </div>
-      <ul class="team-list" data-anm-scroll-reveal="fade" data-anm-stagger="0.05" data-note="List and titles from SSI's PFAS study page · headshots from SSI · confirm who belongs here">
+      <ul class="team-list" data-anm-scroll-reveal="fade" data-anm-stagger="0.05" data-note="List and titles from SSI's PFAS study page · headshots from silentspring.org staff pages, Dec 4 · confirm who belongs here">
         <li class="person">{{TEAM:laurel-schaider-phd|LS}}<div><h3><a href="https://silentspring.org/staff/laurel-schaider-phd" data-track="team_profile" data-anm-text-underline>Laurel Schaider, PhD</a></h3><p>Senior Scientist, Environmental Chemistry and Engineering</p></div></li>
         <li class="person">{{TEAM:emily-heckel-mph|EH}}<div><h3><a href="https://silentspring.org/index%2ephp/staff/emily-heckel-mph" data-track="team_profile" data-anm-text-underline>Emily Heckel, MPH</a></h3><p>Staff Scientist</p></div></li>
         <li class="person">{{TEAM:kristin-knox-phd|KK}}<div><h3><a href="https://silentspring.org/staff/kristin-knox-phd" data-track="team_profile" data-anm-text-underline>Kristin Knox, PhD</a></h3><p>Research Scientist, Data Science and Policy Analysis</p></div></li>
         <li class="person">{{TEAM:aaron-maruzzo-mph|AM}}<div><h3><a href="https://silentspring.org/staff/aaron-maruzzo-mph" data-track="team_profile" data-anm-text-underline>Aaron Maruzzo, MPH</a></h3><p>Staff Scientist</p></div></li>
         <li class="person">{{TEAM:cheryl-osimo|CO}}<div><h3><a href="https://silentspring.org/staff/cheryl-osimo" data-track="team_profile" data-anm-text-underline>Cheryl Osimo</a></h3><p>Cape Cod Coordinator</p></div></li>
         <li class="person">{{TEAM:ruthann-rudel-ms|RR}}<div><h3><a href="https://silentspring.org/staff/ruthann-rudel-ms" data-track="team_profile" data-anm-text-underline>Ruthann Rudel, MS</a></h3><p>Dr. Jack K. Erban Director of Research</p></div></li>
+        <li class="person">{{TEAM:emma-ryan-mph|ER}}<div><h3><a href="https://silentspring.org/staff/emma-ryan-mph" data-track="team_profile" data-anm-text-underline>Emma Ryan, MPH</a></h3><p>Research Associate</p></div></li>
+        <li class="person">{{TEAM:mary-beth-terry-phd|MT}}<div><h3><a href="https://silentspring.org/staff/mary-beth-terry-phd" data-track="team_profile" data-anm-text-underline>Mary Beth Terry, PhD</a></h3><p>Executive Director</p></div></li>
+        <li class="person">{{TEAM:yuting-wang-phd|YW}}<div><h3><a href="https://silentspring.org/index%2ephp/staff/yuting-wang-phd" data-track="team_profile" data-anm-text-underline>Yuting Wang, PhD</a></h3><p>Postdoctoral Research Fellow</p></div></li>
       </ul>
-      <details class="more team-more">
-        <summary>Show all 9 researchers</summary>
-        <ul class="team-list">
-          <li class="person">{{TEAM:emma-ryan-mph|ER}}<div><h3><a href="https://silentspring.org/staff/emma-ryan-mph" data-track="team_profile" data-anm-text-underline>Emma Ryan, MPH</a></h3><p>Research Associate</p></div></li>
-          <li class="person">{{TEAM:mary-beth-terry-phd|MT}}<div><h3><a href="https://silentspring.org/staff/mary-beth-terry-phd" data-track="team_profile" data-anm-text-underline>Mary Beth Terry, PhD</a></h3><p>Executive Director</p></div></li>
-          <li class="person">{{TEAM:yuting-wang-phd|YW}}<div><h3><a href="https://silentspring.org/index%2ephp/staff/yuting-wang-phd" data-track="team_profile" data-anm-text-underline>Yuting Wang, PhD</a></h3><p>Postdoctoral Research Fellow</p></div></li>
-        </ul>
-      </details>
     </div>
   </section>
 
