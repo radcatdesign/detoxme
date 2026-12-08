@@ -1,0 +1,11 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "c", "value": "(?<code>[A-Za-z0-9-]{1,24})" }],
+      "destination": "/api/scan?c=:code",
+      "permanent": false
+    }
+  ],
+  "rewrites": [{ "source": "/scans", "destination": "/api/scans" }]
+}

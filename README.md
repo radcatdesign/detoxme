@@ -79,6 +79,22 @@ Press C (or tap the Comment pill, bottom left) to comment on any part of the pag
 - The pill only appears once the store is connected (Vercel sets `BLOB_READ_WRITE_TOKEN`). Set `COMMENTS_OFF=1` to switch commenting off, for example before the page goes public. If the store was made public instead of private, also set `COMMENTS_BLOB_ACCESS=public`.
 - `GET /api/comments` returns every open thread as JSON.
 
+## QR scan tracking
+
+The printed rack cards carry QR codes that point at `https://detoxmeapp.org/?c=<code>`:
+
+| Code | Printed piece |
+|---|---|
+| `rc-a` | Rack card A (app) |
+| `rc-d` | Rack card D (Exposure Project) |
+
+- `vercel.json` sends any visit to `/?c=<code>` to `api/scan.js`. That saves one small file per scan in the project's Blob store (`scans/<code>/<day>/...`) and sends the visitor on to the page with UTM tags (`utm_source=rack_card&utm_medium=qr&utm_content=option_a`), so sign-ups and analytics carry the same source.
+- See the counts at `/scans` (a table, by piece and by day in Eastern time) or `/scans?format=json`.
+- Nothing about the visitor is kept: no IP address, no location, no cookie. Only the code, the time and iOS / Android / other.
+- To track a new printed piece, add a line to `PIECES` in `api/scan.js` and make its QR code point at `/?c=<new-code>`. Codes not in the list are still counted.
+- Counting only works on the domain that serves this project. The QR codes use `detoxmeapp.org`, so that domain has to point here.
+- Codes starting with `test` are counted apart and left out of the total.
+
 ## Before launch
 
 Open items are marked with `data-note` attributes in `src/index.template.html` (stripped from the built page). The main ones:
