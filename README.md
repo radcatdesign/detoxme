@@ -36,27 +36,13 @@ python3 tools/sync_launchpad.py . ../detoxme-launchpad
 - `src/assistant-kb.json`: everything the Detox Me assistant knows and says: answers, suggested questions, the rules it follows and the health-question guard.
 - `api/assistant.js`: optional AI backend for the assistant (see below).
 
-## Payments (Stripe) and gift emails (Resend)
+## Payments
 
-"Buy now" on My Environment Report and "Send a gift" open Stripe Checkout for $449 through `api/checkout.js`. When a payment completes, Stripe calls `api/stripe-webhook.js`, which emails an enrollment code (`DM-XXXX-XXXX`) through Resend:
+Per SSI (Dec 9), nothing is bought on the website: the kit, the Personal Care Report and gifts are all handled in the Detox Me app, so every card points to the App Store and Google Play. The Stripe checkout and gift emails were taken off the page. `api/checkout.js`, `api/stripe-webhook.js` and `api/_lib/stripe.js` are still in the repo, unused, in case web checkout comes back.
 
-- **Buying for yourself:** the buyer gets the code and next steps.
-- **Gift:** the recipient gets the buyer's personal message, the code and a "Claim your kit" link back to this page, which greets them with their code. The buyer gets a confirmation. The code, names, email and message are also saved on the payment in Stripe, so SSI can match codes to payments.
+## Newsletter
 
-Inside the Claude viewer the buttons point to the live page instead, since payments only run on the hosted site.
-
-To switch it on, add these in the Vercel project's environment variables, then redeploy:
-
-| Variable | What it is |
-|---|---|
-| `STRIPE_SECRET_KEY` | SSI's Stripe secret key. Use the `sk_test_` key until launch; the page shows "Test mode" while it's set. |
-| `STRIPE_WEBHOOK_SECRET` | From the webhook endpoint you add in Stripe: URL `https://detoxme-launchpad.vercel.app/api/stripe-webhook`, event `checkout.session.completed`. |
-| `RESEND_API_KEY` | From Resend. |
-| `EMAIL_FROM` | Sender on a domain verified in Resend, e.g. `Detox Me <hello@yourdomain.org>`. |
-| `STRIPE_PRICE_ID` | Optional. A price made in the Stripe dashboard, used instead of the built-in $449. |
-| `ENROLL_URL` | Optional. Where the gift link points, once the app has a page for redeeming codes. |
-
-Test card: `4242 4242 4242 4242`, any future date, any CVC. The app still needs to accept these codes at enrollment; that part is SSI's.
+The "Stay connected" form at the bottom (and the header button that jumps to it) signs people up for Silent Spring's newsletter. Until SSI shares a form endpoint from its email platform, Sign up opens https://silentspring.org/sign-up in a new tab. To post emails straight to SSI's list, set `notifyEndpoint` in the `CONFIG` block near the bottom of `src/index.template.html`.
 
 ## The Detox Me assistant
 
@@ -99,9 +85,9 @@ The printed rack cards carry QR codes that point at `https://detoxmeapp.org/?c=<
 
 Open items are marked with `data-note` attributes in `src/index.template.html` (stripped from the built page). The main ones:
 
-- The notify form posts nowhere yet. Set `notifyEndpoint` in the `CONFIG` block near the bottom of `src/index.template.html`.
+- The newsletter form hands off to silentspring.org/sign-up until `notifyEndpoint` is set (see Newsletter).
+- The footer Terms link needs the app's terms text or a URL from SSI.
+- The gift card photo is still the AI kit render. Swap in a photo of the real mailer and insert.
 - The hero film needs `sizzleSrc` and captions in the same block. Until then the play button says the film is coming soon, and the poster is the hero photo.
-- The kit photo in the gifting section is an AI placeholder render. Replace `src/img/kit.jpg` with a real photo of the kit.
 - Copy marked as RADCAT drafts needs SSI and IRB sign-off.
-- Fill in the IRB name and protocol number in the footer.
 - Turn review comments off (`COMMENTS_OFF=1`) on any public deployment.

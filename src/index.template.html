@@ -1,6 +1,6 @@
 <title>Detox Me Soft Launch</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="The new Detox Me from Silent Spring Institute is coming soon. Wear a chemical-sensing wristband, scan your personal care products, and get clear steps to reduce your exposures.">
+<meta name="description" content="The new Detox Me from Silent Spring Institute. Wear a chemical-sensing wristband, scan your personal care products, and get simple steps to limit your exposure to harmful chemicals. Free on iPhone and Android.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap">
@@ -204,28 +204,59 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 
 /* Top bar */
 .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
-.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
-.topbar .lockup { color: var(--navy); width: 172px; }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; }
+.topbar .lockup { color: var(--azure); width: clamp(184px, 17vw, 236px); }
 .topnav { display: none; align-items: center; gap: 28px; }
-@media (min-width: 1040px) { .topnav { display: flex; } }
+@media (min-width: 1180px) { .topnav { display: flex; } }
+.topnav a { white-space: nowrap; }
+@media (min-width: 1180px) and (max-width: 1299px) { .topnav { gap: 22px; } }
 .topnav a { color: var(--ink); }
 .topbar-actions { display: flex; align-items: center; gap: 12px; }
 .topbar-actions .btn { min-height: 42px; padding: 0 20px; font-size: 0.875rem; }
 @media (max-width: 599px) { .topbar-actions .btn { display: none; } }
 /* Hero: BYQ email-signup hero (nimbus-hero-17). Short on purpose, so the logos and
    the next section show above the fold. */
-.hero { background: var(--surface); padding-block: clamp(32px, 4vw, 56px) clamp(36px, 4vw, 56px); }
+/* Warm paper instead of white, and the Detox Me mark turning slowly behind the film.
+   The mark is clipped to the hero so it never runs into the logos below. */
+.hero { position: relative; overflow: clip; background: linear-gradient(180deg, #fbf8f2 0%, #f5eee3 100%); padding-block: clamp(36px, 4.5vw, 64px) clamp(40px, 4.5vw, 64px); }
 .hero-grid { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(40px, 5vw, 88px); } }
 .hero-copy { display: grid; gap: 24px; align-content: center; }
 .hero h1 { font-size: clamp(2.375rem, 0.9rem + 4.1vw, 4.75rem); line-height: 0.98; letter-spacing: -0.045em; }
 .hero-lead { margin-top: -6px; max-width: 34em; font-size: var(--fs-lead); line-height: 1.45; color: var(--ink-2); }
-.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
-.chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px 8px 11px; border: 1px solid var(--line); border-radius: var(--pill); font-size: 0.875rem; font-weight: 600; }
-.chips .icon { width: 18px; height: 18px; color: var(--azure); }
+/* Feature labels read as plain facts, not buttons: no outline, dot separators */
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.chips li { position: relative; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-2); }
+.chips li + li::before { content: ""; position: absolute; left: -15px; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: rgba(11, 26, 54, 0.28); translate: 0 -50%; }
+.chips .icon { width: 20px; height: 20px; color: var(--azure); }
+.hero-get { display: grid; gap: 12px; margin-top: 4px; }
+/* App store buttons */
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.store { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 22px 0 16px; border-radius: 14px; background: #0b0d12; color: #fff; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); transition: background-color 200ms var(--ease), transform 200ms var(--ease); }
+.store:hover { background: #222631; transform: translateY(-1px); }
+.store:focus-visible { outline: 2px solid var(--azure); outline-offset: 3px; }
+.store svg { width: 26px; height: 26px; flex: none; }
+.store span { display: grid; gap: 1px; font-size: 1.1875rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; }
+.store small { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.01em; opacity: 0.82; }
+.stores-note { font-size: var(--fs-small); color: var(--ink-2); }
+@media (max-width: 599px) {
+  .stores { gap: 10px; }
+  .store { min-height: 52px; gap: 8px; padding: 0 14px 0 11px; border-radius: 12px; }
+  .store svg { width: 22px; height: 22px; }
+  .store span { font-size: 1rem; }
+  .store small { font-size: 0.625rem; }
+  .chips { gap: 8px 18px; }
+  .chips li + li::before { display: none; }
+}
+.on-navy .stores-note { color: var(--on-navy-2); }
+.hero-lead strong { color: var(--ink); font-weight: 700; }
 .hero-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
 .hero-caption p { font-size: var(--fs-small); color: var(--ink-2); }
-.hero-media { position: relative; }
+.hero-media { position: relative; isolation: isolate; }
+.hero-swirl { position: absolute; z-index: -1; top: 50%; right: -18%; width: 96%; aspect-ratio: 41.4 / 44; color: var(--azure); translate: 0 -50%; animation: swirl-spin 90s linear infinite; pointer-events: none; }
+@keyframes swirl-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .hero-swirl { animation: none; } }
+@media (max-width: 959px) { .hero-swirl { width: 78%; right: -22%; top: 42%; } }
 .hero-player { aspect-ratio: 16 / 10; }
 .player-img { position: absolute; left: 0; top: -40px; width: 100%; height: calc(100% + 40px); object-fit: cover; object-position: 56% 60%; }
 .hero-player .player-poster { background: linear-gradient(180deg, rgba(10, 33, 72, 0.08) 0%, rgba(10, 33, 72, 0.5) 100%); }
@@ -235,12 +266,13 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 @keyframes play-ring { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.55); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-player .player-play::before { animation: none; opacity: 0; } }
 .hero-media.is-playing .hero-float { opacity: 0; visibility: hidden; transition: opacity 300ms var(--ease), visibility 0s 300ms; }
-.hero-float { position: absolute; left: -28px; bottom: 28px; display: flex; align-items: center; gap: 14px; max-width: 300px; padding: 16px 20px 16px 16px; background: var(--navy); color: var(--on-navy); box-shadow: 0 24px 48px -24px rgba(10, 33, 72, 0.55); }
+.hero-float { position: absolute; left: -28px; bottom: 28px; display: flex; align-items: center; gap: 14px; max-width: 330px; padding: 16px 20px 16px 16px; background: var(--navy); color: var(--on-navy); box-shadow: 0 24px 48px -24px rgba(10, 33, 72, 0.55); }
 .hero-float .mark { border-color: var(--on-navy-line); background: transparent; color: #9db6ff; }
 .hero-float strong { display: block; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; }
 .hero-float div > span { display: block; font-size: 0.8125rem; line-height: 1.35; color: var(--on-navy-2); }
 .hero-float .app-mark { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #e9efff; color: var(--azure); }
 .hero-float .app-mark .glyph { width: 16px; height: 20px; }
+.hero-float .swirl-glyph { width: 24px; height: 25px; color: var(--azure); }
 @media (min-width: 600px) { .hero-float { bottom: -32px; } }
 @media (min-width: 600px) and (max-width: 1099px) { .hero-float { left: 14px; bottom: -48px; } }
 @media (max-width: 599px) { .hero-float { position: relative; left: auto; bottom: auto; max-width: none; margin: -28px 14px 0; } }
@@ -385,11 +417,18 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 .cell-a-body { display: grid; gap: 22px; }
 .cell-a .display { font-size: clamp(1.75rem, 0.55rem + 3.9vw, 3.75rem); line-height: 1.02; }
 @media (min-width: 900px) { .cell-a .display { font-size: clamp(2.25rem, -0.05rem + 3.9vw, 3.75rem); } }
-.study-note { font-size: var(--fs-small); font-weight: 700; color: var(--on-navy); }
+/* The join line is the point of this card, so it gets its own panel */
+.study-note { display: flex; align-items: center; gap: 14px; max-width: 34em; padding: 16px 18px; border-radius: 14px; background: rgba(41, 98, 255, 0.22); box-shadow: inset 0 0 0 1px rgba(157, 182, 255, 0.35); font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--on-navy); }
+.study-note strong { font-weight: 800; color: #fff; }
+.study-note .mark { flex: none; border: 0; background: var(--azure); color: #fff; }
+.study-get { display: grid; gap: 10px; }
+.band-inset { position: absolute; right: 16px; bottom: 16px; display: grid; justify-items: center; gap: 4px; width: clamp(128px, 32%, 176px); padding: 10px 10px 12px; border-radius: 16px; background: #fff; box-shadow: 0 18px 40px -16px rgba(5, 18, 44, 0.55); }
+.cell-media .band-inset img { position: static; width: 100%; height: auto; aspect-ratio: 640 / 720; object-fit: contain; }
+.band-inset span { font-size: 0.75rem; font-weight: 700; color: var(--ink); text-align: center; line-height: 1.2; }
 .study-form { margin-top: 4px; }
 .cell-media { grid-column: 8 / 13; grid-row: 1 / 3; position: relative; overflow: hidden; min-height: 420px; }
 .cell-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.bento-sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding-top: clamp(28px, 4vw, 48px); }
+.bento-sub { grid-column: 1 / -1; display: grid; justify-items: start; gap: 10px; padding-top: clamp(28px, 4vw, 48px); }
 .bento-sub h3 { font-size: var(--fs-h3); }
 .cell-tabs { grid-column: 1 / -1; display: grid; gap: 0; padding: 0; }
 @media (min-width: 900px) { .cell-tabs { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
@@ -466,7 +505,6 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
   font-variant-numeric: tabular-nums;
   transition: background-color 450ms var(--ease), border-color 450ms var(--ease), color 450ms var(--ease), transform 450ms var(--ease);
 }
-.prl_step.is-reached .prl_circle { border-color: var(--azure); }
 .prl_step.is-active .prl_circle { background: var(--azure); border-color: var(--azure); color: var(--on-navy); transform: scale(1.08); }
 .prl_step_title { font-size: 1.125rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
 .prl_step_text { max-width: 19em; font-size: 0.9375rem; line-height: 1.45; color: var(--prl-grey); text-wrap: pretty; }
@@ -512,7 +550,7 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 /* Tip carousel, styled after the app's tip cards */
 .tips-carousel { margin: 0 0 clamp(44px, 6vw, 72px); }
 .tips-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
-.tips-caption { font-size: 0.9688rem; color: var(--ink-2); }
+.tips-caption { flex: 1 1 32em; max-width: 50em; font-size: 0.9688rem; line-height: 1.5; color: var(--ink-2); }
 .tips-caption strong { color: var(--ink); font-weight: 700; }
 .tips-nav { display: flex; gap: 8px; }
 .tips-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: background-color 250ms var(--ease), color 250ms var(--ease), opacity 250ms var(--ease); }
@@ -539,6 +577,7 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 .tip-top { position: relative; height: 96px; background: var(--cat); }
 .tip-ico { position: absolute; left: 16px; bottom: -22px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); color: var(--cat); box-shadow: 0 2px 8px rgba(10, 33, 72, 0.12); }
 .tip-ico .icon { width: 22px; height: 22px; }
+.tip-ico .cat-ico { width: 26px; height: 26px; }
 .tip-num { position: absolute; top: 14px; right: 16px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; color: rgba(11, 26, 54, 0.55); font-variant-numeric: tabular-nums; }
 .tip-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 34px 18px 18px; }
 .tip-cat { align-self: flex-start; padding: 4px 10px; border-radius: var(--pill); background: var(--cat-tint); font-size: 0.75rem; font-weight: 700; color: var(--ink); }
@@ -597,33 +636,11 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 .offer-price span { font-size: var(--fs-small); color: var(--ink-2); }
 .offer-foot .btn { min-height: 46px; padding: 0 22px; }
 @media (prefers-reduced-motion: reduce) { .offer:hover .offer-media img { transform: none; } }
-.offer-msg { margin-top: -4px; font-size: var(--fs-small); font-weight: 700; color: var(--error); }
-.offer-msg a, .gift-error a { color: var(--azure); }
-.btn:disabled { opacity: 0.7; cursor: progress; }
-
-/* Gift dialog */
-.gift-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; background: var(--surface); color: var(--ink); box-shadow: 0 40px 80px -24px rgba(10, 33, 72, 0.55); }
-.gift-dialog::backdrop { background: rgba(10, 33, 72, 0.55); }
-.gift-form { display: grid; gap: 20px; padding: clamp(22px, 4vw, 34px); }
-.gift-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.gift-head h2 { margin-top: 10px; font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.02em; }
-.gift-x { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; }
-.gift-x svg, .pay-notice button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.gift-fields { display: grid; gap: 14px; }
-@media (min-width: 560px) { .gift-fields { grid-template-columns: 1fr 1fr; } .gift-wide { grid-column: 1 / -1; } }
-.gift-field { display: grid; gap: 6px; font-size: var(--fs-small); font-weight: 700; }
-.gift-field span { display: flex; justify-content: space-between; gap: 8px; }
-.gift-count { font-style: normal; font-weight: 600; color: var(--ink-2); }
-.gift-field input, .gift-field textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 10px; background: var(--paper); color: var(--ink); font: 400 1rem/1.4 var(--font); box-shadow: inset 0 0 0 1px var(--line); resize: vertical; }
-.gift-field input:focus, .gift-field textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--azure); }
-.gift-field input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--error); }
-.gift-note { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
-.gift-error { font-size: var(--fs-small); font-weight: 700; color: var(--error); }
-.gift-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
-.pay-mode { padding: 6px 10px; border-radius: var(--pill); background: var(--note-bg); color: var(--note); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-.pay-notice { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%; z-index: 33; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 32px); padding: 12px 12px 12px 20px; border-radius: 16px; background: var(--navy); color: var(--on-navy); box-shadow: 0 24px 48px -18px rgba(10, 33, 72, 0.6); font-size: 0.9375rem; line-height: 1.4; transform: translateX(-50%); }
-.pay-notice strong { letter-spacing: 0.04em; }
-.pay-notice button { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: var(--on-navy); cursor: pointer; }
+/* One download row under the three cards */
+.offers-get { display: grid; gap: 20px; align-items: center; margin-top: clamp(28px, 4vw, 44px); padding: clamp(22px, 3vw, 32px); border-radius: 20px; background: var(--navy); color: var(--on-navy); }
+.offers-get h3 { font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.02em; }
+.offers-get p { margin-top: 6px; color: var(--on-navy-2); }
+@media (min-width: 860px) { .offers-get { grid-template-columns: 1fr auto; } }
 
 /* FAQ: Stringer sticky head + hairline accordion */
 .faq-grid { display: grid; gap: 40px; }
@@ -643,7 +660,7 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 /* Final signup: Stringer newsletter split */
 .final-grid { display: grid; gap: 40px; }
 @media (min-width: 960px) { .final-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: calc(var(--gap) * 4); align-items: end; } }
-.final .display { max-width: 10ch; }
+.final .display { max-width: 13ch; }
 
 /* Footer */
 .footer { background: var(--navy-deep); color: var(--on-navy-2); padding-block: 64px calc(108px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-small); }
@@ -653,6 +670,11 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 .footer-brand { display: grid; gap: 16px; }
 .footer nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 .footer nav a { color: var(--on-navy); }
+.ilink { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ilink:hover { color: var(--azure); }
+.on-navy .ilink:hover, .footer .ilink:hover { color: #9db6ff; }
+.footer nav a[href^="mailto"] { text-transform: none; letter-spacing: 0.01em; }
+.footer-donate { justify-self: start; min-height: 44px; padding: 0 22px; }
 .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--on-navy-line); }
 
 /* Mobile sticky CTA */
@@ -875,6 +897,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.75v.01"/></symbol>
   <symbol id="i-watch" viewBox="0 0 24 24"><rect x="6.5" y="7" width="11" height="10" rx="3"/><path d="M9 7l.7-4h4.6l.7 4M9 17l.7 4h4.6l.7-4M12 10v2.2l1.4 1.2"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></symbol>
   <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 19.5h16M5.5 15.5l4.2-4.2 3.2 3.2 5.6-6.3M14.5 8.2h4v4"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.4 5.3 8.2 4.8 4.5 5v13c3.7-.2 5.9.3 7.5 1.5 1.6-1.2 3.8-1.7 7.5-1.5V5c-3.7-.2-5.9.3-7.5 1.5zM12 6.5v13"/></symbol>
@@ -896,6 +919,15 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5.5h4V20"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-7.5L7 20.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8 10h8M8 13h5"/></symbol>
   <symbol id="i-news" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 9h8M8 12h8M8 15h5"/></symbol>
+  <symbol id="c-personal" viewBox="0 0 32 32"><path fill="#8E24AA" d="M22.3589 10.8974C21.8714 10.8974 21.4566 10.7273 21.1146 10.387C20.7728 10.0466 20.6019 9.63338 20.6019 9.14738C20.6019 8.81672 20.7651 8.37661 21.0916 7.82705C21.418 7.27749 21.8403 6.71983 22.3582 6.15405C22.8762 6.71983 23.2985 7.27749 23.6249 7.82705C23.9514 8.37661 24.1146 8.81672 24.1146 9.14738C24.1146 9.63338 23.9439 10.0466 23.6026 10.387C23.2612 10.7273 22.8467 10.8974 22.3589 10.8974ZM25.5019 19.5127C24.695 19.5127 24.012 19.2337 23.4529 18.6757C22.894 18.1175 22.6146 17.4342 22.6146 16.6257C22.6146 15.9522 22.9099 15.1202 23.5006 14.1297C24.091 13.1391 24.7572 12.2198 25.4993 11.372C26.241 12.2198 26.9073 13.1389 27.4979 14.1294C28.0886 15.1196 28.3839 15.9513 28.3839 16.6244C28.3839 17.4322 28.1052 18.1155 27.5479 18.6744C26.9908 19.2333 26.3088 19.5127 25.5019 19.5127ZM8.68725 28.3077C8.01658 28.3077 7.44792 28.0744 6.98125 27.6077C6.51458 27.1411 6.28125 26.5709 6.28125 25.8974V16C6.28125 14.156 6.87825 12.5578 8.07225 11.2054C9.26625 9.85316 10.7633 9.05138 12.5633 8.80005V5.69238H10.0506V3.69238H17.3326C17.9644 3.69238 18.559 3.7856 19.1166 3.97205C19.6741 4.15827 20.1991 4.41549 20.6916 4.74372L19.2326 6.20272C18.9466 6.05138 18.6452 5.92849 18.3286 5.83405C18.0119 5.73961 17.6799 5.69238 17.3326 5.69238H14.5633V8.80005C16.3633 9.05138 17.8603 9.85316 19.0543 11.2054C20.2483 12.5578 20.8452 14.156 20.8452 16V25.8974C20.8452 26.5709 20.6119 27.1411 20.1453 27.6077C19.6786 28.0744 19.11 28.3077 18.4396 28.3077H8.68725Z"/></symbol>
+  <symbol id="c-food" viewBox="-3 -1 24 26"><path fill="#F7931D" d="M2.58474 21.4153C0.861579 19.6921 0 17.5957 0 15.126C0 13.1184 0.598656 11.3239 1.79597 9.74248C2.99306 8.16108 4.55864 7.10519 6.49273 6.57479C5.79441 6.41916 5.1796 6.13211 4.64829 5.71367C4.11722 5.29545 3.68535 4.78269 3.35268 4.17539C3.02025 3.56785 2.77917 2.91015 2.62945 2.20228C2.47973 1.49417 2.43285 0.768208 2.48883 0.024381C3.34301 -0.0457012 4.15613 0.0353028 4.92817 0.267393C5.69998 0.499256 6.39659 0.856722 7.018 1.33979C7.63919 1.82286 8.14979 2.39523 8.5498 3.05692C8.94981 3.71837 9.18657 4.4622 9.26007 5.2884C9.54699 4.60054 9.89444 3.95035 10.3024 3.33781C10.7102 2.72505 11.1757 2.157 11.6991 1.63366C11.8881 1.4448 12.1279 1.35037 12.4182 1.35037C12.7088 1.35037 12.9486 1.4448 13.1377 1.63366C13.3268 1.82274 13.4213 2.06257 13.4213 2.35314C13.4213 2.6437 13.3268 2.88353 13.1377 3.07261C12.646 3.56433 12.211 4.10075 11.8329 4.68189C11.4549 5.26303 11.1617 5.88182 10.9533 6.53827C12.9556 7.00905 14.5887 8.04344 15.8525 9.64146C17.1162 11.2395 17.7481 13.0676 17.7481 15.126C17.7481 17.5957 16.8865 19.6921 15.1634 21.4153C13.4402 23.1384 11.3438 24 8.87404 24C6.40433 24 4.30789 23.1384 2.58474 21.4153Z"/></symbol>
+  <symbol id="c-children" viewBox="0 0 32 32"><path fill="#FF5252" d="M10.5007 8.99492L14.1057 4.26392C14.345 3.9437 14.6292 3.70859 14.9583 3.55859C15.2874 3.40836 15.6349 3.33325 16.0007 3.33325C16.3664 3.33325 16.7139 3.40836 17.043 3.55859C17.3721 3.70859 17.6563 3.9437 17.8957 4.26392L21.5007 8.99492L27.0133 10.8563C27.54 11.0256 27.9507 11.3241 28.2453 11.7519C28.5402 12.1799 28.6877 12.6526 28.6877 13.1699C28.6877 13.4088 28.6528 13.6469 28.583 13.8843C28.5132 14.1216 28.3985 14.349 28.239 14.5666L24.6493 19.5486L24.7827 24.8359C24.8049 25.5379 24.5734 26.1296 24.0883 26.6109C23.6034 27.0925 23.0383 27.3333 22.393 27.3333C22.3741 27.3333 22.151 27.3041 21.7237 27.2459L16.0007 25.6049L10.2777 27.2459C10.1665 27.2904 10.0519 27.316 9.93365 27.3229C9.81543 27.3298 9.70698 27.3333 9.60832 27.3333C8.95698 27.3333 8.39032 27.0925 7.90832 26.6109C7.42632 26.1296 7.19643 25.5379 7.21865 24.8359L7.35198 19.5153L3.78265 14.5666C3.6231 14.3481 3.50843 14.1198 3.43865 13.8816C3.36887 13.6431 3.33398 13.4048 3.33398 13.1666C3.33398 12.6637 3.48043 12.196 3.77332 11.7636C4.06621 11.3311 4.47532 11.0245 5.00065 10.8436L10.5007 8.99492Z"/></symbol>
+  <symbol id="c-clothing" viewBox="0 0 32 32"><path fill="#A1BD41" d="M8.66648 13.4846L6.80748 14.5126C6.52215 14.6733 6.22726 14.7156 5.92281 14.6396C5.61859 14.5636 5.38615 14.3828 5.22548 14.0973L3.07181 10.3283C2.91115 10.0427 2.86881 9.74574 2.94481 9.43729C3.02081 9.12863 3.20159 8.89396 3.48715 8.73329L10.4871 4.66663H12.4615C12.687 4.66663 12.8674 4.73418 13.0025 4.86929C13.1374 5.0044 13.2048 5.18474 13.2048 5.41029V5.87196C13.2048 6.63085 13.4809 7.2864 14.0331 7.83863C14.5854 8.39062 15.2409 8.66663 15.9998 8.66663C16.7587 8.66663 17.4143 8.39062 17.9665 7.83863C18.5187 7.2864 18.7948 6.63085 18.7948 5.87196V5.41029C18.7948 5.18474 18.8623 5.0044 18.9971 4.86929C19.1323 4.73418 19.3126 4.66663 19.5381 4.66663H21.5125L28.5125 8.73329C28.798 8.89396 28.9788 9.12863 29.0548 9.43729C29.1308 9.74574 29.0885 10.0427 28.9278 10.3283L26.7741 14.0973C26.6135 14.3828 26.3844 14.5602 26.0868 14.6293C25.7895 14.6986 25.4913 14.653 25.1921 14.4923L23.3331 13.505V26.1536C23.3331 26.4887 23.2203 26.7691 22.9945 26.9946C22.7689 27.2204 22.4886 27.3333 22.1535 27.3333H9.84615C9.51103 27.3333 9.2307 27.2204 9.00515 26.9946C8.77937 26.7691 8.66648 26.4887 8.66648 26.1536V13.4846Z"/></symbol>
+  <symbol id="c-home" viewBox="0 0 32 32"><path fill="#F50157" d="M15.0775 28.5383C13.0433 28.5383 11.3125 27.8246 9.88514 26.3973C8.45781 24.97 7.74414 23.2392 7.74414 21.205V19.282C9.23636 19.3795 10.6227 19.7936 11.9031 20.5243C13.1834 21.2552 14.2158 22.1915 15.0005 23.3333V16.9896C13.2347 16.7554 11.759 15.9657 10.5735 14.6206C9.38814 13.2753 8.79547 11.6838 8.79547 9.84629V6.10762C8.79547 5.58117 9.02959 5.21417 9.49781 5.00662C9.96625 4.79884 10.397 4.86673 10.7901 5.21028L12.8721 7.01028L15.0568 4.24862C15.2979 3.95462 15.6125 3.80762 16.0005 3.80762C16.3885 3.80762 16.703 3.95462 16.9441 4.24862L19.1288 7.01028L21.2108 5.21028C21.6039 4.86673 22.0347 4.79884 22.5031 5.00662C22.9714 5.21417 23.2055 5.58117 23.2055 6.10762V9.84629C23.2055 11.6838 22.6128 13.2753 21.4275 14.6206C20.2419 15.9657 18.7663 16.7554 17.0005 16.9896V23.3206C17.7851 22.1873 18.8155 21.2552 20.0915 20.5243C21.3675 19.7936 22.7474 19.3795 24.2311 19.282V21.205C24.2311 23.2392 23.5196 24.97 22.0965 26.3973C20.6734 27.8246 18.9448 28.5383 16.9108 28.5383H15.0775Z"/></symbol>
+  <symbol id="c-cleaning" viewBox="0 0 32 32"><path fill="#16AF89" d="M19.5656 9.23648L18.0409 6.27035V4.9954H19.7598V2.66675H11.9425C11.5896 2.66675 11.2889 2.79107 11.0405 3.03972C10.7919 3.28837 10.6675 3.58915 10.6675 3.94206V5.16152L12.0257 7.87828H15.5739V6.40909L18.3461 9.23648H19.5656ZM21.0625 29.3334V20.208C21.0625 19.9992 21.0274 19.7701 20.9573 19.5204C20.8869 19.2711 20.8056 19.0493 20.7133 18.8552L15.5739 9.15323H12.0257C11.7543 9.42495 11.5108 9.76681 11.2953 10.1788C11.08 10.5911 10.9724 10.9837 10.9724 11.3568V29.3334H21.0625Z"/><g fill="#44C0A1"><circle cx="22.1" cy="3.33" r=".76"/><circle cx="27.24" cy="3.33" r=".76"/><circle cx="24.66" cy="1.97" r=".76"/><circle cx="27.24" cy=".61" r=".61"/><circle cx="24.66" cy="4.7" r=".76"/><circle cx="27.24" cy="6.06" r=".76"/></g></symbol>
+  <symbol id="swirl" viewBox="0 0 41.4 44"><path fill="currentColor" d="M25.3686 4.16698C25.3686 4.06819 25.3642 3.96941 25.3552 3.87511C25.198 1.78715 23.4244 0.386188 21.2915 0.094322C13.2944 -1.00579 9.07802 7.88041 9.07802 7.88041C9.09149 7.87143 9.10496 7.86245 9.11843 7.84898C9.09598 7.87143 9.07802 7.88939 9.07802 7.88939C9.19476 7.7951 9.31151 7.71427 9.42826 7.62447C9.57644 7.5167 9.72012 7.41343 9.86381 7.31015C16.2759 2.83337 19.9489 7.03625 22.5039 7.03625C24.0575 7.03625 25.3193 5.80143 25.3686 4.25678C25.3686 4.22984 25.3731 4.2029 25.3731 4.17147L25.3686 4.16698Z"/><path fill="currentColor" d="M16.1322 39.8333C16.1322 39.932 16.1367 40.0308 16.1457 40.1251C16.3028 42.2131 18.0765 43.614 20.2093 43.9059C28.2065 45.006 32.4228 36.1198 32.4228 36.1198C32.4093 36.1288 32.3959 36.1378 32.3824 36.1513C32.4049 36.1288 32.4228 36.1108 32.4228 36.1108C32.3061 36.2051 32.1893 36.286 32.0726 36.3758C31.9244 36.4835 31.7807 36.5868 31.637 36.6901C25.2249 41.1669 21.5519 36.964 18.997 36.964C17.4433 36.964 16.1816 38.1988 16.1322 39.7434C16.1322 39.7704 16.1277 39.7973 16.1277 39.8288L16.1322 39.8333Z"/><path fill="currentColor" d="M7.61419 9.0837C7.52887 9.03431 7.43907 8.98941 7.35376 8.94899C5.46785 8.04196 3.36642 8.87715 2.04628 10.579C-2.90197 16.9551 2.67941 25.051 2.67941 25.051C2.67941 25.0331 2.67941 25.0196 2.67492 25.0016C2.6839 25.0331 2.68839 25.0555 2.68839 25.0555C2.66594 24.9073 2.65247 24.7637 2.63451 24.62C2.61654 24.4404 2.59858 24.2607 2.58062 24.0856C1.90708 16.295 7.38519 15.2129 8.66491 12.9992C9.44172 11.6521 9.00168 9.94134 7.69053 9.1286C7.66808 9.11513 7.64562 9.09717 7.61868 9.0837H7.61419Z"/><path fill="currentColor" d="M33.8866 34.9161C33.972 34.9655 34.0618 35.0104 34.1471 35.0509C36.033 35.9579 38.1344 35.1227 39.4545 33.4209C44.4028 27.0447 38.8214 18.9488 38.8214 18.9488C38.8214 18.9668 38.8214 18.9803 38.8259 18.9982C38.8169 18.9668 38.8124 18.9443 38.8124 18.9443C38.8349 19.0925 38.8484 19.2362 38.8663 19.3799C38.8843 19.5595 38.9022 19.7391 38.9202 19.9142C39.5937 27.7048 34.1156 28.787 32.8359 31.0007C32.0591 32.3477 32.4991 34.0585 33.8103 34.8712C33.8327 34.8847 33.8552 34.9027 33.8821 34.9161H33.8866Z"/><path fill="currentColor" d="M2.99821 26.9148C2.9129 26.9641 2.82759 27.018 2.75125 27.0764C1.02251 28.2573 0.699208 30.4935 1.50745 32.4872C4.55184 39.9589 14.3585 39.1731 14.3585 39.1731C14.3406 39.1642 14.3271 39.1597 14.3136 39.1507C14.3451 39.1597 14.3675 39.1686 14.3675 39.1686C14.2283 39.1103 14.0981 39.0519 13.9634 38.998C13.7973 38.9217 13.6311 38.8498 13.474 38.778C6.38835 35.4642 8.19343 30.1792 6.9182 27.9655C6.14139 26.6184 4.43958 26.1469 3.07904 26.8743C3.0521 26.8878 3.02965 26.8968 3.00271 26.9103L2.99821 26.9148Z"/><path fill="currentColor" d="M38.5026 17.0809C38.5879 17.0315 38.6732 16.9777 38.7496 16.9193C40.4783 15.7384 40.8016 13.5022 39.9934 11.5085C36.949 4.03677 27.1423 4.82256 27.1423 4.82256C27.1602 4.83154 27.1737 4.83603 27.1872 4.84501C27.1557 4.83603 27.1333 4.82705 27.1333 4.82705C27.2725 4.88542 27.4027 4.9438 27.5374 4.99768C27.7036 5.07401 27.8697 5.14586 28.0269 5.2177C35.1125 8.53151 33.3074 13.8165 34.5826 16.0302C35.3594 17.3773 37.0612 17.8488 38.4218 17.1214C38.4487 17.1079 38.4712 17.0989 38.4981 17.0854L38.5026 17.0809Z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="#00a0ff" d="M3.6 2.3 13.4 12l-9.8 9.7c-.2-.2-.3-.5-.3-.9V3.2c0-.4.1-.7.3-.9z"/><path fill="#00e676" d="M3.6 2.3c.3-.3.8-.3 1.4 0l11.6 6.6-3.2 3.1z"/><path fill="#ffd400" d="m16.6 8.9 3.5 2c1 .6 1 1.6 0 2.2l-3.5 2-3.2-3.1z"/><path fill="#ff3d44" d="m13.4 12 3.2 3.1L5 21.7c-.6.3-1.1.3-1.4 0z"/></symbol>
 </svg>
 
 <header class="topbar" data-section="topbar">
@@ -904,11 +936,11 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     <nav class="topnav" aria-label="Sections">
       <a class="tlink" href="#study" data-anm-text-underline data-track="nav_environment">Environment report</a>
       <a class="tlink" href="#personal-care-report" data-anm-text-underline data-track="nav_pcr">Personal care report</a>
-      <a class="tlink" href="#healthy-living-actions" data-anm-text-underline data-track="nav_tips">Tips</a>
+      <a class="tlink" href="#healthy-living-actions" data-anm-text-underline data-track="nav_tips">Healthy Living Actions</a>
       <a class="tlink" href="#faq" data-anm-text-underline data-track="nav_faq">FAQ</a>
     </nav>
     <div class="topbar-actions">
-      <a class="btn" href="#notify" data-track="cta_nav_notify">Notify me</a>
+      <a class="btn" href="#stay-connected" data-track="cta_nav_newsletter">Get our newsletter</a>
     </div>
   </div>
 </header>
@@ -916,37 +948,24 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
 <section class="hero" data-section="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="label" data-note="Launch date not public yet · confirm with SSI">The new Detox Me · Coming soon</p>
-      <h1 id="hero-title" data-anm-scroll-text-reveal data-anm-type="words" data-anm-stagger="0.07" data-anm-duration="0.9" data-note="Draft headline by RADCAT · SSI review">See what you're<br> exposed to.</h1>
-      <p class="hero-lead" data-anm-scroll-text-reveal data-anm-type="words" data-anm-stagger="0.012" data-anm-duration="0.7" data-note="Draft subline by RADCAT · SSI review">Wear a wristband for a week, scan the products you use every day, and get clear steps to lower your exposures. From the scientists at Silent Spring Institute.</p>
+      <p class="label">The new Detox Me</p>
+      <h1 id="hero-title" data-anm-scroll-text-reveal data-anm-type="words" data-anm-stagger="0.07" data-anm-duration="0.9" data-note="Draft headline by RADCAT · SSI review">See what you're<br> exposed to</h1>
+      <p class="hero-lead" data-note="SSI edit, Dec 9">Wear a wristband for a week, scan the products you use every day, and get simple steps for limiting your exposure to harmful chemicals. From the scientists at <strong>Silent Spring Institute</strong>.</p>
       <ul class="chips" data-anm-scroll-reveal="slide" data-anm-distance="12" data-anm-stagger="0.07" data-note="Feature chips by RADCAT · confirm">
         <li><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg>7-day wristband</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>Product scanning</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Science-backed tips</li>
       </ul>
-      <div data-notify-wrap>
-        <form class="notify" data-notify="hero" novalidate>
-          <label class="sr-only" for="email-hero">Email address</label>
-          <div class="notify-row">
-            <input type="email" id="email-hero" name="email" autocomplete="email" inputmode="email" placeholder="Your email address" required>
-            <button class="btn" type="submit" data-anm-magnetic-button data-anm-strength="14" data-anm-text-strength="20"><span data-anm-magnetic-text>Notify me</span></button>
-          </div>
-          <div class="hp" aria-hidden="true"><label for="company-hero">Company</label><input type="text" id="company-hero" name="company" tabindex="-1" autocomplete="off"></div>
-          <p class="notify-error" role="alert" hidden></p>
-        </form>
-        <div class="notify-done" role="status" hidden>
-          <svg aria-hidden="true"><use href="#check"/></svg>
-          <div><strong>You're on the list.</strong><span>We'll email you when the new Detox Me is ready to download.</span></div>
-        </div>
-      </div>
-      <div class="hero-caption">
-        <p data-note="Consent + privacy line from SSI">Sign-ups go directly to Silent Spring Institute. Unsubscribe anytime.</p>
+      <div class="hero-get">
+        <div class="stores" data-note="Links go to the current Detox Me listings · the new app ships as an update"><a class="store" href="https://apps.apple.com/us/app/detox-me/id1056195091" target="_blank" rel="noopener" data-track="store_ios_hero" aria-label="Download Detox Me on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=org.silentspring.myapplication" target="_blank" rel="noopener" data-track="store_android_hero" aria-label="Get Detox Me on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+        <p class="stores-note">Free on iPhone and Android.</p>
       </div>
     </div>
     <div class="hero-media">
+      <svg class="hero-swirl" aria-hidden="true" data-note="The Detox Me mark, turning slowly"><use href="#swirl"/></svg>
       <div data-anm-scroll-reveal="clip" data-anm-duration="1.2" data-anm-ease="expo.inOut">
-        <div class="player hero-player" id="player" data-note="Sizzle film · poster is the hero photo until the final cut">
-          <img class="player-img" src="{{IMG_HERO}}" alt="" width="1280" height="960" data-anm-parallax data-anm-speed="0.4" data-anm-start="top top" data-anm-end="bottom top" data-anm-scrub="1" data-anm-trigger=".hero">
+        <div class="player hero-player" id="player" data-note="Sizzle film · poster is a warm still from the photo library until the final cut">
+          <img class="player-img" src="{{IMG_WARM}}" alt="" width="1024" height="768" data-anm-parallax data-anm-speed="0.4" data-anm-start="top top" data-anm-end="bottom top" data-anm-scrub="1" data-anm-trigger=".hero">
           <div class="player-poster">
             <button class="player-play" type="button" id="play" aria-label="Play the 60-second film about the new Detox Me" data-anm-magnetic-button data-anm-strength="30" data-anm-text-strength="40">
               <svg viewBox="0 0 24 28" aria-hidden="true" data-anm-magnetic-text><path d="M0 2.3v23.4c0 1.8 2 2.9 3.5 1.9l18.6-11.7c1.4-.9 1.4-2.9 0-3.8L3.5.4C2-.6 0 .5 0 2.3z" fill="currentColor"/></svg>
@@ -955,9 +974,9 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
           </div>
         </div>
       </div>
-      <div class="hero-float" data-note="Float card by RADCAT, from SSI copy">
-        <span class="mark app-mark" data-note="Environment Report product icon from the app (Figma)"><svg class="glyph" viewBox="12.6 9.8 13 16.4" aria-hidden="true"><path fill="currentColor" d="M23.4034 13.5071L22.6637 10.3636C22.6166 10.1628 22.438 10.0215 22.2323 10.0215H16.0269C15.8212 10.0215 15.6425 10.1628 15.5954 10.3636L14.8557 13.5078C13.6673 14.6381 12.9241 16.2338 12.9241 17.9998C12.9241 19.7659 13.6672 21.3615 14.8557 22.4925L15.5954 25.6367C15.6425 25.8369 15.8212 25.9782 16.0269 25.9782H22.2323C22.438 25.9782 22.6167 25.8369 22.6637 25.636L23.4034 22.4918C24.5919 21.3616 25.3351 19.7659 25.3351 17.9998C25.3351 16.2338 24.5919 14.6381 23.4034 13.5071ZM16.378 10.9079H21.8811L22.2946 12.665C21.3672 12.113 20.2855 11.7944 19.1295 11.7944C17.9735 11.7944 16.8918 12.113 15.9644 12.665L16.378 10.9079ZM21.8811 25.0917H16.378L15.9645 23.3347C16.8919 23.8866 17.9737 24.2052 19.1297 24.2052C20.2856 24.2052 21.3673 23.8866 22.2948 23.3347L21.8811 25.0917ZM19.1295 23.3187C16.1964 23.3187 13.8106 20.9328 13.8106 17.9998C13.8106 15.0668 16.1964 12.6809 19.1295 12.6809C22.0625 12.6809 24.4484 15.0668 24.4484 17.9998C24.4484 20.9328 22.0625 23.3187 19.1295 23.3187Z"/><path fill="none" stroke="currentColor" stroke-width="1.32973" stroke-linecap="round" stroke-linejoin="round" d="M23.2075 18.0368C23.2075 18.0392 23.2075 18.0416 23.2075 18.044C23.2075 18.0464 23.2075 18.0488 23.2075 18.0512M22.6594 15.9888C22.657 15.9847 22.6546 15.9806 22.6522 15.9764M21.1529 14.4771C21.1488 14.4747 21.1446 14.4723 21.1405 14.47M19.0925 13.9219C19.0901 13.9219 19.0877 13.9219 19.0853 13.9219C19.0829 13.9219 19.0805 13.9219 19.0781 13.9219M17.0301 14.47C17.0259 14.4723 17.0218 14.4747 17.0177 14.4771M15.5184 15.9764C15.516 15.9806 15.5136 15.9847 15.5112 15.9888M14.9631 18.0368C14.9631 18.0392 14.9631 18.0416 14.9631 18.044C14.9631 18.0464 14.9631 18.0488 14.9631 18.0512M15.5112 20.0993C15.5136 20.1034 15.516 20.1075 15.5184 20.1116M17.0177 21.611C17.0218 21.6133 17.0259 21.6157 17.0301 21.6181M19.0781 22.1662C19.0805 22.1662 19.0829 22.1662 19.0853 22.1662C19.0877 22.1662 19.0901 22.1662 19.0925 22.1662M21.1405 21.6181C21.1446 21.6157 21.1488 21.6133 21.1529 21.611M22.6522 20.1116C22.6546 20.1075 22.657 20.1034 22.6594 20.0993"/><path fill="none" stroke="currentColor" stroke-width="0.930811" stroke-linecap="round" stroke-linejoin="round" d="M21.1751 17.1835C21.1757 17.1849 21.1763 17.1863 21.1769 17.1877C21.1774 17.1891 21.178 17.1905 21.1786 17.1919M19.9622 15.9615C19.9594 15.9603 19.9566 15.9591 19.9538 15.958M18.2321 15.9515C18.2307 15.9521 18.2293 15.9527 18.2279 15.9533C18.2265 15.9539 18.2251 15.9544 18.2237 15.955M17.0017 17.1679C17.0005 17.1707 16.9994 17.1735 16.9982 17.1763M16.9918 18.898C16.9923 18.8994 16.9929 18.9008 16.9935 18.9022C16.9941 18.9036 16.9947 18.905 16.9952 18.9065M18.2081 20.1284C18.2109 20.1296 18.2137 20.1308 18.2165 20.1319M19.9382 20.1384C19.9396 20.1378 19.941 20.1372 19.9425 20.1366C19.9439 20.1361 19.9453 20.1355 19.9467 20.1349M21.1686 18.922C21.1698 18.9192 21.171 18.9164 21.1722 18.9136"/><circle fill="currentColor" cx="19.0852" cy="18.0439" r="0.797838"/></svg></span>
-        <div><strong>100+ chemicals</strong><span>The Fresh Air wristband detects them in indoor and outdoor air.</span></div>
+      <div class="hero-float" data-note="SSI direction, Dec 9 · RADCAT draft line">
+        <span class="mark app-mark"><svg class="glyph swirl-glyph" aria-hidden="true"><use href="#swirl"/></svg></span>
+        <div><strong>Start your journey to healthier living</strong><span>Tips, product scans and a wristband study, all in one app.</span></div>
       </div>
     </div>
   </div>
@@ -1007,39 +1026,27 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
             <p class="label">My Environment Report</p>
           </div>
           <div class="cell-a-body">
-            <h2 class="display" id="study-title">Wear a wristband.<br> Track your exposures.</h2>
+            <h2 class="display" id="study-title">Wear a wristband.<br> Track your exposures</h2>
             <p class="lead">Wear a chemical-sensing wristband for 7 days and get a report on 100+ chemicals, plus actions you can take to protect your health.</p>
             <p class="bonus"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg><span>Sign up and you'll also get 2 free months of access to our personal care product report.</span></p>
-            <p class="study-note">By wearing a wristband, you will join the Detox Me Exposure Project.</p>
-            <div class="study-form" data-notify-wrap>
-              <form class="notify" data-notify="study" novalidate>
-                <label class="sr-only" for="email-study">Email address</label>
-                <div class="notify-row">
-                  <input type="email" id="email-study" name="email" autocomplete="email" inputmode="email" placeholder="Your email address" required>
-                  <button class="btn" type="submit" data-track="cta_study_notify">Notify me</button>
-                </div>
-                <div class="hp" aria-hidden="true"><label for="company-study">Company</label><input type="text" id="company-study" name="company" tabindex="-1" autocomplete="off"></div>
-                <p class="notify-error" role="alert" hidden></p>
-                <p class="notify-fine" data-note="Consent + privacy line from SSI">Sign-ups go directly to Silent Spring Institute. Unsubscribe anytime.</p>
-              </form>
-              <div class="notify-done" role="status" hidden>
-                <svg aria-hidden="true"><use href="#check"/></svg>
-                <div><strong>You're on the list.</strong><span>We'll email you when enrollment opens.</span></div>
-              </div>
+            <p class="study-note"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span><span>By wearing a wristband, you will join the <strong>Detox Me Exposure Project</strong>.</span></p>
+            <div class="study-get">
+              <div class="stores" data-note="Links go to the current Detox Me listings · the new app ships as an update"><a class="store" href="https://apps.apple.com/us/app/detox-me/id1056195091" target="_blank" rel="noopener" data-track="store_ios_study" aria-label="Download Detox Me on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=org.silentspring.myapplication" target="_blank" rel="noopener" data-track="store_android_study" aria-label="Get Detox Me on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+              <p class="stores-note">Join the study in the Detox Me app.</p>
             </div>
           </div>
         </div>
-        <figure class="cell-media"><img src="{{IMG_FAMILY}}" alt="A mother plays with her two young children in a park, wearing a wristband." width="1100" height="825"></figure>
+        <figure class="cell-media"><img src="{{IMG_FAMILY}}" alt="A mother plays with her two young children in a park, wearing a wristband." width="1100" height="825"><figcaption class="band-inset" data-note="Product render of the Fresh Air wristband from the Figma photo library"><img src="{{IMG_WRISTBAND}}" alt="The Fresh Air wristband: a navy silicone strap with a round air sampler." width="640" height="720" loading="lazy"><span>The Fresh Air wristband</span></figcaption></figure>
         <div class="bento-sub" data-note="SSI copy, Dec 1 · IRB review">
           <h3>The Detox Me Exposure Project</h3>
           <p class="label">A research study by Silent Spring Institute</p>
         </div>
         <div class="cell cell-tabs" data-tabs data-note="SSI copy, Dec 1 · IRB review">
           <div class="tablist" role="tablist" aria-label="About the Exposure Project">
-            <button class="tab" role="tab" type="button" id="tab-what" aria-controls="panel-what" aria-selected="true"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>What is it?</button>
+            <button class="tab" role="tab" type="button" id="tab-what" aria-controls="panel-what" aria-selected="true"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>What is it</button>
             <button class="tab" role="tab" type="button" id="tab-how" aria-controls="panel-how" aria-selected="false" tabindex="-1"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg></span>How it works</button>
-            <button class="tab" role="tab" type="button" id="tab-ssi" aria-controls="panel-ssi" aria-selected="false" tabindex="-1"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>Why Silent Spring</button>
             <button class="tab" role="tab" type="button" id="tab-why" aria-controls="panel-why" aria-selected="false" tabindex="-1"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>Why join</button>
+            <button class="tab" role="tab" type="button" id="tab-ssi" aria-controls="panel-ssi" aria-selected="false" tabindex="-1"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>Why Silent Spring</button>
           </div>
           <div class="tabpanels">
             <div class="tabpanel" role="tabpanel" id="panel-what" aria-labelledby="tab-what" tabindex="0">
@@ -1047,7 +1054,8 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
               <p>The Fresh Air wristband, developed by our research partners at Yale University, detects more than 100 of these chemicals in indoor and outdoor air. It's easy and non-invasive, and anyone can wear one, even babies.</p>
             </div>
             <div class="tabpanel" role="tabpanel" id="panel-how" aria-labelledby="tab-how" tabindex="0">
-              <p>Wear the wristband for one week and log your daily routines. We'll analyze the results and send you a personalized report that highlights likely sources of harmful chemicals and simple steps to reduce your exposures.</p>
+              <p>Wear the wristband for one week and log your daily routines. We'll analyze the results and send you a comprehensive report that highlights likely sources of harmful chemicals and simple steps to reduce your exposures.</p>
+              <p>Your sign-up includes a personal care report. Start building your inventory by scanning your products. Then, while wearing the wristband, log each time you use them. We'll build a prioritized roadmap showing which products pose the greatest risk and should be swapped out first.</p>
             </div>
             <div class="tabpanel" role="tabpanel" id="panel-ssi" aria-labelledby="tab-ssi" tabindex="0">
               <p>Silent Spring Institute is an independent, nonprofit scientific research organization and a leading authority on the links between chemicals in our environment and cancer, with a focus on prevention. We've spent 30+ years uncovering people's exposures to harmful chemicals in their everyday lives, empowering communities to make informed decisions about their health.</p>
@@ -1062,7 +1070,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     </div>
   </section>
 
-  <section class="prl_wrap" data-section="steps" aria-labelledby="steps-title" data-anm-process-rail data-anm-scrub="0.6" data-anm-bead-size="10" data-anm-sticky="false" data-anm-stagger="0.08">
+  <section class="prl_wrap" data-section="steps" aria-labelledby="steps-title" data-anm-process-rail data-anm-scrub="1.2" data-anm-bead-size="10" data-anm-sticky="false" data-anm-stagger="0.08">
     <div class="prl_stage">
       <div class="wrap">
         <div class="sec-row">
@@ -1077,8 +1085,8 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
           <span class="prl_bead" data-anm-prl-bead></span>
           <ol class="prl_steps">
             <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">1</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 1: </span>Sign up</h3><p class="prl_step_text" data-anm-prl-fade>Join the study in the Detox Me app and tell us where to ship your wristband.</p></li>
-            <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">2</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 2: </span>Scan your products</h3><p class="prl_step_text" data-anm-prl-fade>While your kit ships, scan your personal care products and take a quick survey.</p></li>
-            <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">3</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 3: </span>Unpack your kit</h3><p class="prl_step_text" data-anm-prl-fade>Inside: the air sampler in its jar, a silicone wristband, a cold pack, and a prepaid return label.</p></li>
+            <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">2</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 2: </span>Scan your products</h3><p class="prl_step_text" data-anm-prl-fade>While your kit ships, scan your personal care products and learn about chemicals in them.</p></li>
+            <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">3</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 3: </span>Unpack your kit</h3><p class="prl_step_text" data-anm-prl-fade>Inside: a wristband, an air sampler, a cold pack, and simple instructions.</p></li>
             <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">4</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 4: </span>Wear it and log</h3><p class="prl_step_text" data-anm-prl-fade>Wear the wristband for 7 days and log your products and daily routines in the app.</p></li>
             <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">5</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 5: </span>Ship it back</h3><p class="prl_step_text" data-anm-prl-fade>Pack the wristband with the cold pack and send it to our partners at Yale for analysis.</p></li>
             <li class="prl_step" data-anm-prl-step><span class="prl_circle" data-anm-prl-num data-anm-prl-static aria-hidden="true">6</span><h3 class="prl_step_title" data-anm-prl-fade><span class="sr-only">Step 6: </span>Get your reports</h3><p class="prl_step_text" data-anm-prl-fade>Your personal care report is ready right away, and your environment report arrives in about 8–12 weeks.</p></li>
@@ -1090,10 +1098,10 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
 
   <section class="band" id="personal-care-report" data-section="pcr" aria-labelledby="pcr-title">
     <div class="wrap split">
-      <div class="split-media" data-anm-scroll-reveal="clip" data-anm-duration="1.2" data-anm-ease="expo.inOut"><img id="pcr-photo" src="{{IMG_PCR}}" alt="A woman in her kitchen scans a product bottle with her phone." width="1024" height="1024"></div>
+      <div class="split-media" data-anm-scroll-reveal="clip" data-anm-duration="1.2" data-anm-ease="expo.inOut"><img id="pcr-photo" src="{{IMG_PCR}}" alt="A woman in her bathroom scans a lotion bottle with her phone." width="1280" height="960"></div>
       <div class="split-copy" data-note="SSI copy, Dec 1 · IRB review">
         <p class="label">My Personal Care Report</p>
-        <h2 class="display" id="pcr-title" data-anm-scroll-text-reveal data-anm-type="words">Scan your personal care products. Get a report.</h2>
+        <h2 class="display" id="pcr-title" data-anm-scroll-text-reveal data-anm-type="words">Scan your personal care products. Get a report</h2>
         <ul class="features" data-anm-scroll-reveal="slide" data-anm-distance="16" data-anm-stagger="0.08" data-note="Feature labels by RADCAT · confirm with SSI">
           <li><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>Scan the products you use</li>
           <li><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-rank"/></svg></span>See which ones carry the most risk</li>
@@ -1102,15 +1110,15 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
         <div class="mores">
           <details class="more" name="pcr-more">
             <summary>How the report works</summary>
-            <div class="more-body"><p>We analyze the ingredients in your products and how you use them, then show you which ones are the riskiest and worth swapping for safer alternatives. No overwhelm, no need to toss everything out. Your personalized report shows you where to start.</p></div>
+            <div class="more-body"><p>Snap photos of your personal care products. We analyze the ingredients in all your products, then show you which ones are the riskiest and should be swapped out for safer alternatives. No overwhelm, no need to toss everything out. Your personalized report shows you where to start.</p><p>Product scanning powered by <a class="ilink" href="https://www.clearya.com/" target="_blank" rel="noopener">Clearya</a>.</p></div>
           </details>
           <details class="more" name="pcr-more">
             <summary>How it's different</summary>
-            <div class="more-body"><p>Unlike other apps, our product report tool looks at both hazardous ingredients in your products and how much you're exposed in your daily life. You'll get clear steps for reducing your exposure, backed by the latest science.</p></div>
+            <div class="more-body"><p>Unlike other apps, which look at products one at a time, we analyze your whole personal care routine: the hazardous ingredients in all your products and how much you're exposed based on how you use each product. Then we prioritize what to replace and give you clear steps to reduce your exposure, backed by the latest science.</p></div>
           </details>
           <details class="more" name="pcr-more">
-            <summary>Included with the Exposure Project</summary>
-            <div class="more-body"><p>Your sign-up includes a personal care product report, available in the Detox Me app. (You can also sign up for the product report on its own.) Start building your inventory right away by snapping photos of your products and answering a few questions about how you use them. Then, while wearing the wristband, log each time you use each product for 7 days. We'll build a prioritized roadmap showing which products pose the greatest risk and should be swapped out first.</p></div>
+            <summary>For a deeper dive</summary>
+            <div class="more-body"><p>Join the Detox Me Exposure Project and wear a chemical-sensing wristband to see what chemicals you're exposed to in the air around you. When you join, you get 2 free months of access to the Personal Care Report.</p></div>
           </details>
         </div>
       </div>
@@ -1122,36 +1130,39 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     <div class="wrap">
       <div class="sec-row">
         <div class="sec-head">
-          <p class="label">What you'll get</p>
-          <h2 class="display" id="tips-sub-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="Draft headline by RADCAT, from SSI's tip copy · SSI review">Simple steps for where you live, work, and play.</h2>
+          <p class="label">Healthy Living Actions</p>
+          <h2 class="display" id="tips-sub-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="Draft headline by RADCAT, from SSI's tip copy · SSI review">Simple steps for where you live, work, and play</h2>
         </div>
         <p class="returning" data-note="RADCAT line for current users · confirm with SSI"><strong>Already use Detox Me?</strong> The tips you know are still here, and still free.</p>
       </div>
-      <div class="tips-carousel" data-carousel data-note="Tip text from the app designs in Figma · categories by RADCAT · confirm with SSI">
+      <div class="tips-carousel" data-carousel data-shuffle data-note="Ten tips chosen by SSI, Dec 9 · shown in a random order on each visit · icons from the app">
         <div class="tips-bar">
-          <p class="tips-caption"><strong>Top tips</strong> from the app. Check them off as you go.</p>
+          <p class="tips-caption">Explore Detox Me's library of simple, research-based tips for avoiding harmful chemicals where you live, work, and play. Because we believe knowledge isn't just power, it's a prescription for prevention.</p>
           <div class="tips-nav">
             <button class="tips-btn" type="button" data-carousel-prev aria-label="Previous tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
             <button class="tips-btn" type="button" data-carousel-next aria-label="Next tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
         <ul class="tips-track" data-carousel-track tabindex="0" aria-label="Tips from the Detox Me app" data-anm-scroll-reveal="slide" data-anm-distance="24" data-anm-stagger="0.06">
-          <li class="tip" style="--cat:#a650bb;--cat-tint:#f6edf8"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></span><span class="tip-num">01</span></div><div class="tip-body"><p class="tip-cat">Personal Care</p><p class="tip-text">Avoid toothpaste, deodorant, and other products containing triclosan and triclocarban.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
-          <li class="tip" style="--cat:#fabe78;--cat-tint:#fef4e8"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-food"/></svg></span><span class="tip-num">02</span></div><div class="tip-body"><p class="tip-cat">Food &amp; Drink</p><p class="tip-text">Choose fish low in mercury.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
-          <li class="tip" style="--cat:#44bfa0;--cat-tint:#e6f6f1"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-spray"/></svg></span><span class="tip-num">03</span></div><div class="tip-body"><p class="tip-cat">Cleaning</p><p class="tip-text">Switch to a detergent free of fragrances and dyes.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
-          <li class="tip" style="--cat:#ff9796;--cat-tint:#fff0ef"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-kids"/></svg></span><span class="tip-num">04</span></div><div class="tip-body"><p class="tip-cat">Children</p><p class="tip-text">Keep cribs and toddler beds away from walls and window sills with peeling paint.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
-          <li class="tip" style="--cat:#f9669a;--cat-tint:#feecf2"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span><span class="tip-num">05</span></div><div class="tip-body"><p class="tip-cat">Home</p><p class="tip-text">Vacuum rugs and carpets often.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
-          <li class="tip" style="--cat:#fabe78;--cat-tint:#fef4e8"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-food"/></svg></span><span class="tip-num">06</span></div><div class="tip-body"><p class="tip-cat">Food &amp; Drink</p><p class="tip-text">Swap plastic containers for glass to reduce microplastic exposure.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
-          <li class="tip" style="--cat:#ff9796;--cat-tint:#fff0ef"><div class="tip-top"><span class="tip-ico"><svg class="icon" aria-hidden="true"><use href="#i-kids"/></svg></span><span class="tip-num">07</span></div><div class="tip-body"><p class="tip-cat">Children</p><p class="tip-text">Look for kids' furniture without flame retardants.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+          <li class="tip" style="--cat:#a650bb;--cat-tint:#f6edf8"><div class="tip-top"><span class="tip-ico"><svg class="cat-ico" aria-hidden="true"><use href="#c-personal"/></svg></span><span class="tip-num">01</span></div><div class="tip-body"><p class="tip-cat">Personal Care</p><p class="tip-text">Avoid moisturizers with &quot;fragrance&quot; or &quot;parfum&quot; on the label.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+          <li class="tip" style="--cat:#a650bb;--cat-tint:#f6edf8"><div class="tip-top"><span class="tip-ico"><svg class="cat-ico" aria-hidden="true"><use href="#c-personal"/></svg></span><span class="tip-num">02</span></div><div class="tip-body"><p class="tip-cat">Personal Care</p><p class="tip-text">Look for uncoated or wax coated nylon dental floss.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_want"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>I want to do this</span></button></div></li>
+          <li class="tip" style="--cat:#fabe78;--cat-tint:#fef4e8"><div class="tip-top"><span class="tip-ico"><svg class="cat-ico" aria-hidden="true"><use href="#c-food"/></svg></span><span class="tip-num">03</span></div><div class="tip-body"><p class="tip-cat">Food &amp; Drink</p><p class="tip-text">Consider getting a carbon filter for your kitchen faucet.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_want"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>I want to do this</span></button></div></li>
+          <li class="tip" style="--cat:#fabe78;--cat-tint:#fef4e8"><div class="tip-top"><span class="tip-ico"><svg class="cat-ico" aria-hidden="true"><use href="#c-food"/></svg></span><span class="tip-num">04</span></div><div class="tip-body"><p class="tip-cat">Food &amp; Drink</p><p class="tip-text">Replace plastic food storage containers with glass, ceramic, or stainless steel.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+          <li class="tip" style="--cat:#ff9796;--cat-tint:#fff0ef"><div class="tip-top"><span class="tip-ico"><svg class="cat-ico" aria-hidden="true"><use href="#c-children"/></svg></span><span class="tip-num">05</span></div><div class="tip-body"><p class="tip-cat">Children</p><p class="tip-text">Look for kids' furniture without flame retardants.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_want"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>I want to do this</span></button></div></li>
+          <li class="tip" style="--cat:#b5c96a;--cat-tint:#f3f7e4"><div class="tip-top"><span class="tip-ico"><svg class="cat-ico" aria-hidden="true"><use href="#c-clothing"/></svg></span><span class="tip-num">06</span></div><div class="tip-body"><p class="tip-cat">Clothing</p><p class="tip-text">Get rid of your mothballs.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+          <li class="tip" style="--cat:#b5c96a;--cat-tint:#f3f7e4"><div class="tip-top"><span class="tip-ico"><svg class="cat-ico" aria-hidden="true"><use href="#c-clothing"/></svg></span><span class="tip-num">07</span></div><div class="tip-body"><p class="tip-cat">Clothing</p><p class="tip-text">Try using wool dryer balls to soften clothes in the dryer.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_want"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>I want to do this</span></button></div></li>
+          <li class="tip" style="--cat:#f9669a;--cat-tint:#feecf2"><div class="tip-top"><span class="tip-ico"><svg class="cat-ico" aria-hidden="true"><use href="#c-home"/></svg></span><span class="tip-num">08</span></div><div class="tip-body"><p class="tip-cat">Home</p><p class="tip-text">Choose quick drying cloth like nylon instead of vinyl shower curtains.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
+          <li class="tip" style="--cat:#f9669a;--cat-tint:#feecf2"><div class="tip-top"><span class="tip-ico"><svg class="cat-ico" aria-hidden="true"><use href="#c-home"/></svg></span><span class="tip-num">09</span></div><div class="tip-body"><p class="tip-cat">Home</p><p class="tip-text">Control household pests with borax, diatomaceous earth, or sticky traps.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_want"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>I want to do this</span></button></div></li>
+          <li class="tip" style="--cat:#44bfa0;--cat-tint:#e6f6f1"><div class="tip-top"><span class="tip-ico"><svg class="cat-ico" aria-hidden="true"><use href="#c-cleaning"/></svg></span><span class="tip-num">10</span></div><div class="tip-body"><p class="tip-cat">Cleaning</p><p class="tip-text">Vacuum with a strong vacuum with a motorized brush and HEPA filter.</p><button class="tip-do" type="button" aria-pressed="false" data-track="tip_card_doing"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>I'm doing this</span></button></div></li>
         </ul>
       </div>
-      <ul class="toggles two" data-anm-scroll-reveal="slide" data-anm-distance="16" data-anm-stagger="0.06" data-note="First line of each: SSI copy, Dec 1 · the rest: RADCAT draft, SSI review">
-        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Tips you can act on.</span></summary><div class="more-body"><p>Check them off as you go. Each tip is one specific change, like switching to a fragrance-free detergent or vacuuming rugs more often, sorted by where it happens: home, cleaning, food and drink, personal care, clothing and kids. Mark the ones you already do, and the app shows you what's left.</p></div></details></li>
-        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>Progress tracking and reminders.</span></summary><div class="more-body"><p>Build healthy habits that stick. See how many tips you've taken on in each part of your life, and get a friendly reminder to come back to the ones still on your list. Small changes, made steadily, are what lower your exposures over time.</p></div></details></li>
-        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Guides and how-tos.</span></summary><div class="more-body"><p>Decode product labels, make DIY swaps, and find non-toxic alternatives. Learn what common ingredient names really mean, follow simple recipes for cleaners and personal care products you can make at home, and know what to look for the next time you shop.</p></div></details></li>
-        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span>Easy sharing.</span></summary><div class="more-body"><p>Send tips to friends and family. Share any tip, guide or article in a couple of taps, so the people you live with can make the same changes alongside you. Healthier homes are easier when everyone's in on it.</p></div></details></li>
-        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg></span>Fresh news.</span></summary><div class="more-body"><p>Stay current on toxics, with tips for protecting yourself. Read the latest research and news on chemicals in everyday life, explained in plain language, with steps you can take right away.</p></div></details></li>
-        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>Why it matters</span></summary><div class="more-body"><p>The Detox Me app walks you through simple, research-based tips for limiting your exposure to toxic chemicals where you live, work, and play. Because we believe knowledge isn't just power, it's a prescription for prevention.</p><p>Many everyday products contain chemicals linked to health problems, and most of us are exposed without knowing it. Every tip in Detox Me is grounded in Silent Spring Institute's research on where those exposures come from, so you can focus on the changes that count.</p></div></details></li>
+      <ul class="toggles two" data-anm-scroll-reveal="slide" data-anm-distance="16" data-anm-stagger="0.06" data-note="SSI copy, Dec 9">
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Tips you can act on</span></summary><div class="more-body"><p>Check them off as you go. Each tip is one specific change, like switching to a fragrance-free moisturizer or vacuuming more often. Tips are sorted by where they happen: home, cleaning, food and drink, personal care, clothing, and children. Mark the ones you already do and pick a few new ones to try.</p></div></details></li>
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>Progress tracking and reminders</span></summary><div class="more-body"><p>Keep your good habits going. See how many actions you've taken, and get friendly reminders to come back to the ones still on your list. Over time, small changes add up, with lasting impacts on your health.</p></div></details></li>
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Guides and how-tos</span></summary><div class="more-body"><p>Decode product labels, make DIY swaps, and find non-toxic alternatives. Get simple recipes for cleaners and personal care products you can make at home, and know what to look for the next time you shop.</p></div></details></li>
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span>Easy sharing</span></summary><div class="more-body"><p>Send tips to friends and family. Share any tip, guide or article with a couple of taps, so the people you live with can make the same changes alongside you. Healthier homes are easier when everyone's in on it.</p></div></details></li>
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg></span>Fresh news</span></summary><div class="more-body"><p>Stay current on toxics, with tips for protecting yourself. Read the latest developments on everyday chemicals, curated by Environmental Health News, covering research, policy, and community activism from news sources around the world.</p></div></details></li>
+        <li><details class="more" name="app-more"><summary><span class="sum"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>Why it matters</span></summary><div class="more-body"><p>Many everyday products contain chemicals that can impact our health, and most of us are exposed without even knowing it. Every tip in Detox Me is grounded in science (by Silent Spring and others) on where those exposures come from, so you can focus on the changes that count.</p></div></details></li>
       </ul>
     </div>
   </section>
@@ -1176,16 +1187,27 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
           <h2 class="h2" id="team-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="Draft heading · SSI review">The scientists at Silent Spring Institute</h2>
         </div>
       </div>
-      <ul class="team-list" data-anm-scroll-reveal="fade" data-anm-stagger="0.05" data-note="List and titles from SSI's PFAS study page · headshots from silentspring.org staff pages, Dec 4 · confirm who belongs here">
-        <li class="person">{{TEAM:laurel-schaider-phd|LS}}<div><h3><a href="https://silentspring.org/staff/laurel-schaider-phd" data-track="team_profile" data-anm-text-underline>Laurel Schaider, PhD</a></h3><p>Senior Scientist, Environmental Chemistry and Engineering</p></div></li>
-        <li class="person">{{TEAM:emily-heckel-mph|EH}}<div><h3><a href="https://silentspring.org/index%2ephp/staff/emily-heckel-mph" data-track="team_profile" data-anm-text-underline>Emily Heckel, MPH</a></h3><p>Staff Scientist</p></div></li>
-        <li class="person">{{TEAM:kristin-knox-phd|KK}}<div><h3><a href="https://silentspring.org/staff/kristin-knox-phd" data-track="team_profile" data-anm-text-underline>Kristin Knox, PhD</a></h3><p>Research Scientist, Data Science and Policy Analysis</p></div></li>
-        <li class="person">{{TEAM:aaron-maruzzo-mph|AM}}<div><h3><a href="https://silentspring.org/staff/aaron-maruzzo-mph" data-track="team_profile" data-anm-text-underline>Aaron Maruzzo, MPH</a></h3><p>Staff Scientist</p></div></li>
-        <li class="person">{{TEAM:cheryl-osimo|CO}}<div><h3><a href="https://silentspring.org/staff/cheryl-osimo" data-track="team_profile" data-anm-text-underline>Cheryl Osimo</a></h3><p>Cape Cod Coordinator</p></div></li>
-        <li class="person">{{TEAM:ruthann-rudel-ms|RR}}<div><h3><a href="https://silentspring.org/staff/ruthann-rudel-ms" data-track="team_profile" data-anm-text-underline>Ruthann Rudel, MS</a></h3><p>Dr. Jack K. Erban Director of Research</p></div></li>
-        <li class="person">{{TEAM:emma-ryan-mph|ER}}<div><h3><a href="https://silentspring.org/staff/emma-ryan-mph" data-track="team_profile" data-anm-text-underline>Emma Ryan, MPH</a></h3><p>Research Associate</p></div></li>
-        <li class="person">{{TEAM:mary-beth-terry-phd|MT}}<div><h3><a href="https://silentspring.org/staff/mary-beth-terry-phd" data-track="team_profile" data-anm-text-underline>Mary Beth Terry, PhD</a></h3><p>Executive Director</p></div></li>
-        <li class="person">{{TEAM:yuting-wang-phd|YW}}<div><h3><a href="https://silentspring.org/index%2ephp/staff/yuting-wang-phd" data-track="team_profile" data-anm-text-underline>Yuting Wang, PhD</a></h3><p>Postdoctoral Research Fellow</p></div></li>
+      <ul class="team-list" data-anm-scroll-reveal="fade" data-anm-stagger="0.05" data-note="Research staff from silentspring.org/about-us/staff, plus Mary Beth Terry and Ruthann Rudel (SSI, Dec 9) · 12 headshots load from silentspring.org">
+        <li class="person">{{TEAM:mary-beth-terry-phd|MT}}<div><h3><a href="https://silentspring.org/staff/mary-beth-terry-phd" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Mary Beth Terry, PhD</a></h3><p>Executive Director</p></div></li>
+        <li class="person">{{TEAM:ruthann-rudel-ms|RR}}<div><h3><a href="https://silentspring.org/staff/ruthann-rudel-ms" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Ruthann Rudel, MS</a></h3><p>Dr. Jack K. Erban Director of Research</p></div></li>
+        <li class="person">{{TEAM:jamie-berrier|JB|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2023-01/Jamie%20Berrier.jpg?h=6f612da3&amp;itok=RoCkTUns}}<div><h3><a href="https://silentspring.org/staff/jamie-berrier" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Jamie Berrier</a></h3><p>Software Engineer</p></div></li>
+        <li class="person">{{TEAM:katie-boronow-ma|KB|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2022-04/Katie%20Boronow-2.jpg?h=60005d2e&amp;itok=KYgakDoc}}<div><h3><a href="https://silentspring.org/staff/katie-boronow-ma" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Katie Boronow, MA</a></h3><p>Research Scientist, Environmental Health Communications and Environmental Health Science</p></div></li>
+        <li class="person">{{TEAM:julia-brody-phd|JB|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2022-04/Julia%20Brody%202022.jpg?h=132cfdb2&amp;itok=EXkZPJ-Z}}<div><h3><a href="https://silentspring.org/staff/julia-brody-phd" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Julia Brody, PhD</a></h3><p>Senior Scientist and Executive Director Emeritus</p></div></li>
+        <li class="person">{{TEAM:robin-dodson-scd|RD|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2019-01/Robin008-LowRes.jpg?h=72cd7031&amp;itok=1hwunkoM}}<div><h3><a href="https://silentspring.org/staff/robin-dodson-scd" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Robin Dodson, ScD</a></h3><p>Associate Director of Research Operations, Senior Scientist, Chemical Exposure and Risk Assessment</p></div></li>
+        <li class="person">{{TEAM:elissia-franklin-phd|EF|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2021-02/Elissia%20Franklin.jpeg?h=1e401e0f&amp;itok=hhZUb4JK}}<div><h3><a href="https://silentspring.org/staff/elissia-franklin-phd" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Elissia Franklin, PhD</a></h3><p>Research Scientist, Analytical Chemistry and Exposure Science</p></div></li>
+        <li class="person">{{TEAM:katherine-franz|KF|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2023-02/KFranz.JPEG?h=62c05b22&amp;itok=pXnbo3He}}<div><h3><a href="https://silentspring.org/staff/katherine-franz" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Katherine Franz</a></h3><p>Research Associate</p></div></li>
+        <li class="person">{{TEAM:erik-haugsjaa-ms|EH|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2019-01/photo587-300x300.jpg?itok=8dqD4ABA}}<div><h3><a href="https://silentspring.org/staff/erik-haugsjaa-ms" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Erik Haugsjaa, MS</a></h3><p>Software Engineer</p></div></li>
+        <li class="person">{{TEAM:emily-heckel-mph|EH}}<div><h3><a href="https://silentspring.org/staff/emily-heckel-mph" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Emily Heckel, MPH</a></h3><p>Staff Scientist</p></div></li>
+        <li class="person">{{TEAM:jennifer-kay-phd|JK|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2024-01/Jenny%20Kay-22-Edited.jpg?h=f3ffe306&amp;itok=z0S_6fsC}}<div><h3><a href="https://silentspring.org/staff/jennifer-kay-phd" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Jennifer Kay, PhD</a></h3><p>Research Scientist, Toxicology and Carcinogenicity</p></div></li>
+        <li class="person">{{TEAM:kristin-knox-phd|KK}}<div><h3><a href="https://silentspring.org/staff/kristin-knox-phd" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Kristin Knox, PhD</a></h3><p>Research Scientist, Data Science and Policy Analysis</p></div></li>
+        <li class="person">{{TEAM:aaron-maruzzo-mph|AM}}<div><h3><a href="https://silentspring.org/staff/aaron-maruzzo-mph" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Aaron Maruzzo, MPH</a></h3><p>Staff Scientist</p></div></li>
+        <li class="person">{{TEAM:vy-kim-nguyen-phd|VN|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2026-04/VN-portrait_1_0.jpg?h=09a69f34&amp;itok=vZsJW1YH}}<div><h3><a href="https://silentspring.org/staff/vy-kim-nguyen-phd" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Vy Kim Nguyen, PhD</a></h3><p>Environmental Justice Fellow</p></div></li>
+        <li class="person">{{TEAM:jennifer-liss-ohayon-phd|JO|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2018-12/Jennie_Ohayon_003.JPG?h=662655aa&amp;itok=KyxxS8JF}}<div><h3><a href="https://silentspring.org/staff/jennifer-liss-ohayon-phd" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Jennifer Liss Ohayon, PhD</a></h3><p>Research Scientist, Environmental Policy and Community-Engaged Research</p></div></li>
+        <li class="person">{{TEAM:emma-ryan-mph|ER}}<div><h3><a href="https://silentspring.org/staff/emma-ryan-mph" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Emma Ryan, MPH</a></h3><p>Research Associate</p></div></li>
+        <li class="person">{{TEAM:laurel-schaider-phd|LS}}<div><h3><a href="https://silentspring.org/staff/laurel-schaider-phd" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Laurel Schaider, PhD</a></h3><p>Senior Scientist, Environmental Chemistry and Engineering</p></div></li>
+        <li class="person">{{TEAM:jacinth-thamadapalle|JT|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2026-07/Jessy%20Thamadapalle.jpg?h=d611ccb2&amp;itok=wZjYB7XW}}<div><h3><a href="https://silentspring.org/staff/jacinth-thamadapalle" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Jacinth Thamadapalle</a></h3><p>Research Associate</p></div></li>
+        <li class="person">{{TEAM:julia-udesky-ms|JU|https://silentspring.org/sites/default/files/styles/staff_photo_medium/public/bio/2019-01/Julia%20Udesky.jpg?h=12f76945&amp;itok=q_lGiBUL}}<div><h3><a href="https://silentspring.org/staff/julia-udesky-ms" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Julia Udesky, MS</a></h3><p>Staff Scientist</p></div></li>
+        <li class="person">{{TEAM:yuting-wang-phd|YW}}<div><h3><a href="https://silentspring.org/staff/yuting-wang-phd" target="_blank" rel="noopener" data-track="team_profile" data-anm-text-underline>Yuting Wang, PhD</a></h3><p>Postdoctoral Research Fellow</p></div></li>
       </ul>
     </div>
   </section>
@@ -1195,12 +1217,12 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
       <div class="sec-row">
         <div class="sec-head">
           <p class="label">Ways to get started</p>
-          <h2 class="h2" id="options-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="Draft heading · SSI review">Pick your report, or give one.</h2>
+          <h2 class="h2" id="options-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="Draft heading · SSI review">Pick your report, or give one</h2>
+          <p class="lead" data-note="Draft line · SSI review">Start with the air around you, the products on your shelf, or a kit for someone you care about.</p>
         </div>
-        <p class="lead" data-note="Draft line · SSI review">Start with the air around you, the products on your shelf, or a kit for someone you care about.</p>
       </div>
       <ul class="offers" data-anm-scroll-reveal="slide" data-anm-distance="28" data-anm-stagger="0.1">
-        <li class="offer" data-note="SSI facts (price, 100+ chemicals, Yale, 2 months PCR) · card wording RADCAT draft · Buy now opens Stripe Checkout (test mode until SSI adds live keys)">
+        <li class="offer" data-note="SSI facts (price, 100+ chemicals, Yale, 2 months PCR) · card wording RADCAT draft · sign-up happens in the app">
           <div class="offer-media"><img src="{{IMG_READING}}" alt="A woman reads on her couch at home, wearing the Detox Me wristband." width="1100" height="797" loading="lazy"></div>
           <div class="offer-body">
             <p class="offer-tag"><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg>Wristband study</p>
@@ -1208,26 +1230,22 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
             <p class="offer-lead">Wear a chemical-sensing wristband for 7 days and get a report on 100+ chemicals in the air around you.</p>
             <ul class="offer-list"><li><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span>Wristband kit and prepaid return shipping</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg><span>Lab analysis by our partners at Yale</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span>Your report, with steps to lower your exposures</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg><span>2 free months of My Personal Care Report</span></li></ul>
             <div class="offer-foot">
-              <p class="offer-price"><strong>$449</strong><span>Joins the Detox Me Exposure Project</span></p>
-              <button class="btn" type="button" data-checkout="self" data-track="cta_buy_environment">Buy now</button>
-            </div>
-            <p class="offer-msg" role="alert" hidden></p>
+              <p class="offer-price"><strong>$449</strong><span>Joins the Detox Me Exposure Project</span></p>            </div>
           </div>
         </li>
-        <li class="offer" id="personal-care-option" data-note="SSI facts · card wording RADCAT draft · standalone price TBD">
-          <div class="offer-media"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-same="pcr-photo" alt="A woman scans a bottle with her phone in her kitchen." width="1024" height="1024" loading="lazy" style="object-position: 50% 42%"></div>
+        <li class="offer" id="personal-care-option" data-note="SSI facts and price, Dec 9 · card wording RADCAT draft">
+          <div class="offer-media"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-same="pcr-photo" alt="A woman scans a lotion bottle with her phone in her bathroom." width="1280" height="960" loading="lazy" style="object-position: 40% 40%"></div>
           <div class="offer-body">
             <p class="offer-tag"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>Product scanning</p>
             <h3>My Personal Care Report</h3>
             <p class="offer-lead">Scan your personal care products and see which ones are worth swapping first.</p>
-            <ul class="offer-list"><li><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg><span>Snap a photo or scan the barcode</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-rank"/></svg><span>Ranked by ingredients and how you use each product</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg><span>Clear swaps, no need to toss everything</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Ready in the app right away</span></li></ul>
+            <ul class="offer-list"><li><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg><span>Product scans powered by Clearya</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-rank"/></svg><span>Analysis based on hazardous ingredients and product use</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg><span>Prioritized swaps, no need to toss everything</span></li></ul>
             <div class="offer-foot">
-              <p class="offer-price"><strong>On its own</strong><span>Or included with the wristband study</span></p>
-              <a class="btn" href="#notify" data-track="cta_option_personal_care">Notify me</a>
+              <p class="offer-price"><strong>Starting at $29.99</strong><span>Or 2 months free with the wristband study</span></p>
             </div>
           </div>
         </li>
-        <li class="offer" id="gift" data-note="SSI gifting copy, Dec 1 · card wording RADCAT draft · kit photo is an AI placeholder · gift price assumed same as the study ($449), SSI to confirm">
+        <li class="offer" id="gift" data-note="SSI gifting copy, Dec 1 · card wording RADCAT draft · kit photo is an AI placeholder until there is a photo of the real mailer and insert">
           <div class="offer-media"><img src="{{IMG_KIT}}" alt="A Detox Me wristband kit in its open box: the wristband, the sampler jar, a cold pack, and an instruction card." width="1280" height="960" loading="lazy"></div>
           <div class="offer-body">
             <p class="offer-tag"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>Gift</p>
@@ -1235,34 +1253,18 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
             <p class="offer-lead">A wristband kit makes a great gift. Help someone discover what's in their environment and take action.</p>
             <ul class="offer-list"><li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Send a kit to a friend or family member</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-kids"/></svg><span>Get one for everyone at home, babies and kids included</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Take the next step toward a healthier home together</span></li></ul>
             <div class="offer-foot">
-              <p class="offer-price"><strong>$449</strong><span>Includes your message and their code</span></p>
-              <button class="btn" type="button" data-gift-open aria-haspopup="dialog" data-track="cta_gift_open">Send a gift</button>
+              <p class="offer-price"><strong>$449</strong><span>Includes your message</span></p>
             </div>
           </div>
         </li>
       </ul>
+      <div class="offers-get" data-anm-scroll-reveal="slide" data-anm-distance="16">
+        <div><h3>Get started in the Detox Me app</h3><p>Sign up for the study, start your product report or send a gift, all from the app. It's free to download.</p></div>
+        <div class="stores" data-note="Links go to the current Detox Me listings · the new app ships as an update"><a class="store" href="https://apps.apple.com/us/app/detox-me/id1056195091" target="_blank" rel="noopener" data-track="store_ios_options" aria-label="Download Detox Me on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=org.silentspring.myapplication" target="_blank" rel="noopener" data-track="store_android_options" aria-label="Get Detox Me on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+      </div>
       <script>/* Reuse the personal care photo instead of embedding it twice. */document.querySelectorAll("img[data-same]").forEach(function (i) { var o = document.getElementById(i.getAttribute("data-same")); if (o) i.src = o.getAttribute("src"); });</script>
     </div>
   </section>
-
-  <dialog class="gift-dialog" id="gift-dialog" aria-labelledby="gift-dialog-title">
-    <form class="gift-form" novalidate>
-      <div class="gift-head">
-        <div><p class="label">Gift it to a friend</p><h2 id="gift-dialog-title">Send a wristband kit</h2></div>
-        <button class="gift-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>
-      <div class="gift-fields">
-        <label class="gift-field"><span>Their name</span><input name="recipientName" type="text" autocomplete="off" maxlength="80" required></label>
-        <label class="gift-field"><span>Their email</span><input name="recipientEmail" type="email" inputmode="email" autocomplete="off" maxlength="200" required></label>
-        <label class="gift-field gift-wide"><span>Your message <em class="gift-count">0 / 400</em></span><textarea name="message" rows="4" maxlength="400" placeholder="Thought of you when I heard about this. Can't wait to compare notes."></textarea></label>
-        <label class="gift-field gift-wide"><span>Your name</span><input name="senderName" type="text" autocomplete="name" maxlength="80" required></label>
-      </div>
-      <p class="gift-note" data-note="RADCAT draft · SSI to confirm the gift flow">We'll email them your message and an enrollment code. They join the study in the Detox Me app and tell us where to ship the kit. You pay $449 on Stripe's secure checkout, and we send you a receipt.</p>
-      <p class="gift-error" role="alert" hidden></p>
-      <div class="gift-actions"><span class="pay-mode" hidden>Test mode</span><button class="btn" type="submit">Continue to payment</button></div>
-    </form>
-  </dialog>
-  <div class="pay-notice" id="pay-notice" role="status" hidden><p></p><button type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 
   <section class="band" id="faq" data-section="faq" aria-labelledby="faq-title">
     <div class="wrap faq-grid">
@@ -1355,26 +1357,27 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     </div>
   </section>
 
-  <section class="band on-navy final" id="notify" data-section="notify" aria-labelledby="notify-title">
+  <section class="band on-navy final" id="stay-connected" data-section="newsletter" aria-labelledby="newsletter-title">
     <div class="wrap final-grid">
       <div class="sec-head">
-        <p class="label">Coming soon</p>
-        <h2 class="display" id="notify-title" data-anm-scroll-text-reveal data-anm-type="words">Get an email when it's live.</h2>
+        <p class="label">Stay connected</p>
+        <h2 class="display" id="newsletter-title" data-anm-scroll-text-reveal data-anm-type="words" data-note="SSI direction, Dec 9 · RADCAT draft">Get the latest from Silent Spring</h2>
+        <p class="lead" data-note="RADCAT draft · SSI review">Sign up for our newsletter for new research, Detox Me updates, and simple ways to lower your exposures.</p>
       </div>
       <div data-notify-wrap>
-        <form class="notify" data-notify="final" novalidate>
+        <form class="notify" data-notify="newsletter" novalidate>
           <label class="sr-only" for="email-final">Email address</label>
           <div class="notify-row">
             <input type="email" id="email-final" name="email" autocomplete="email" inputmode="email" placeholder="Your email address" required>
-            <button class="btn" type="submit" data-anm-magnetic-button data-anm-strength="16" data-anm-text-strength="24"><span data-anm-magnetic-text>Notify me</span></button>
+            <button class="btn" type="submit" data-anm-magnetic-button data-anm-strength="16" data-anm-text-strength="24"><span data-anm-magnetic-text>Sign up</span></button>
           </div>
           <div class="hp" aria-hidden="true"><label for="company-final">Company</label><input type="text" id="company-final" name="company" tabindex="-1" autocomplete="off"></div>
           <p class="notify-error" role="alert" hidden></p>
-          <p class="notify-fine" data-note="Consent + privacy line from SSI">Sign-ups go directly to Silent Spring Institute. Unsubscribe anytime.</p>
+          <p class="notify-fine" data-note="Until SSI shares its newsletter form endpoint, Sign up opens silentspring.org/sign-up">Sign-ups go to Silent Spring Institute. Unsubscribe anytime.</p>
         </form>
         <div class="notify-done" role="status" hidden>
           <svg aria-hidden="true"><use href="#check"/></svg>
-          <div><strong>You're on the list.</strong><span>We'll email you when the new Detox Me is ready to download.</span></div>
+          <div><strong>Thanks for signing up.</strong><span class="done-text">You'll hear from us soon.</span></div>
         </div>
       </div>
     </div>
@@ -1386,24 +1389,25 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     <div class="footer-grid">
       <div class="footer-brand">
         <span class="lockup"></span>
-        <p>Detox Me is a project of Silent Spring Institute.</p>
+        <p>Detox Me is a project of <a class="ilink" href="https://silentspring.org/" target="_blank" rel="noopener" data-track="footer_ssi">Silent Spring Institute</a>.</p>
+        <a class="btn footer-donate" href="https://silentspring.org/donate" target="_blank" rel="noopener" data-track="footer_donate">Donate</a>
       </div>
-      <nav aria-label="Footer">
-        <a class="tlink" href="#privacy" data-track="footer_privacy" data-anm-text-underline>Privacy policy</a>
+      <nav aria-label="Footer" data-note="Terms still needs the app's terms text (or a URL for it) from SSI">
+        <a class="tlink" href="https://silentspring.org/" target="_blank" rel="noopener" data-track="footer_ssi_site" data-anm-text-underline>silentspring.org</a>
+        <a class="tlink" href="mailto:detoxme@silentspring.org" data-track="footer_contact" data-anm-text-underline>detoxme@silentspring.org</a>
+        <a class="tlink" href="https://silentspring.org/detox-me-app-tips-healthier-living/detox-me-app-privacy-policy" target="_blank" rel="noopener" data-track="footer_privacy" data-anm-text-underline>Privacy policy</a>
         <a class="tlink" href="#terms" data-track="footer_terms" data-anm-text-underline>Terms</a>
-        <a class="tlink" href="#contact" data-track="footer_contact" data-anm-text-underline>Contact</a>
       </nav>
     </div>
     <div class="footer-legal">
-      <p data-note="IRB name + protocol number from SSI">Study recruitment materials reviewed by <span class="slot-text">IRB name</span> · Protocol <span class="slot-text">#</span></p>
       <p>© 2026 Silent Spring Institute</p>
     </div>
   </div>
 </footer>
 
 <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
-  <p>The new Detox Me<span>Coming soon</span></p>
-  <a class="btn" href="#notify" data-track="cta_sticky_notify" tabindex="-1">Notify me</a>
+  <p>The new Detox Me<span>Free on iPhone and Android</span></p>
+  <a class="btn" href="https://apps.apple.com/us/app/detox-me/id1056195091" target="_blank" rel="noopener" data-track="cta_sticky_app" data-store tabindex="-1">Get the app</a>
 </div>
 
 <div class="assist" id="assist" data-note="Detox Me assistant · answers from SSI's FAQ · never gives medical advice">
@@ -1433,7 +1437,10 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
 <script>
 (function () {
   var CONFIG = {
+    // POST target for newsletter sign-ups from SSI's email platform. Until it's set,
+    // Sign up opens Silent Spring's own sign-up page in a new tab.
     notifyEndpoint: "",
+    newsletterPage: "https://silentspring.org/sign-up",
     sizzleSrc: "",
     sizzleCaptions: "",
     sizzlePoster: ""
@@ -1459,7 +1466,15 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
 
   function send(email, source) {
     if (!CONFIG.notifyEndpoint) {
-      return new Promise(function (resolve) { setTimeout(resolve, 650); });
+      window.open(CONFIG.newsletterPage, "_blank", "noopener");
+      document.querySelectorAll("[data-notify-wrap] .notify-done").forEach(function (d) {
+        d.querySelector("strong").textContent = "Almost there.";
+        var t = d.querySelector(".done-text");
+        t.textContent = "Finish on Silent Spring's sign-up page, which just opened in a new tab. ";
+        var a = document.createElement("a"); a.href = CONFIG.newsletterPage; a.target = "_blank"; a.rel = "noopener"; a.className = "ilink"; a.textContent = "Open it again";
+        t.appendChild(a);
+      });
+      return Promise.resolve();
     }
     return fetch(CONFIG.notifyEndpoint, {
       method: "POST",
@@ -1526,6 +1541,15 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
 
   document.querySelectorAll("[data-carousel]").forEach(function (box) {
     var rail = box.querySelector("[data-carousel-track]");
+    // A fresh order on every visit, numbered in the order shown.
+    if (box.hasAttribute("data-shuffle")) {
+      var cards = Array.prototype.slice.call(rail.children);
+      for (var k = cards.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)); var tmp = cards[k]; cards[k] = cards[r]; cards[r] = tmp; }
+      cards.forEach(function (c, n) { rail.appendChild(c); var num = c.querySelector(".tip-num"); if (num) num.textContent = (n < 9 ? "0" : "") + (n + 1); });
+      // Scroll snap would follow the old first card to its new spot, so start at the beginning again.
+      rail.scrollLeft = 0;
+      requestAnimationFrame(function () { rail.scrollLeft = 0; update(); });
+    }
     var prev = box.querySelector("[data-carousel-prev]");
     var next = box.querySelector("[data-carousel-next]");
     function step() { var card = rail.querySelector("li"); return card ? card.getBoundingClientRect().width + 16 : 300; }
@@ -1548,7 +1572,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
       btn.addEventListener("click", function () {
         var on = btn.getAttribute("aria-pressed") !== "true";
         btn.setAttribute("aria-pressed", on ? "true" : "false");
-        if (on) track("tip_card_doing", { tip: btn.closest(".tip").querySelector(".tip-text").textContent.slice(0, 60) });
+        if (on) track(btn.getAttribute("data-track") || "tip_card_doing", { tip: btn.closest(".tip").querySelector(".tip-text").textContent.slice(0, 60) });
       });
     });
   });
@@ -1600,7 +1624,10 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     if (el) track("cta_click", { cta: el.getAttribute("data-track") });
   });
 
-  document.querySelectorAll('a[href="#notify"]').forEach(function (a) {
+  // Phones get the right store from the sticky bar.
+  if (/android/i.test(navigator.userAgent)) document.querySelectorAll("[data-store]").forEach(function (a) { a.href = "https://play.google.com/store/apps/details?id=org.silentspring.myapplication"; });
+
+  document.querySelectorAll('a[href="#stay-connected"]').forEach(function (a) {
     a.addEventListener("click", function () {
       setTimeout(function () {
         var i = document.getElementById("email-final");
@@ -1609,8 +1636,8 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     });
   });
 
-  var heroForm = document.querySelector('[data-notify="hero"]');
-  var finalBand = document.getElementById("notify");
+  var heroForm = document.querySelector(".hero-get");
+  var finalBand = document.getElementById("stay-connected");
   var heroVisible = true, finalVisible = false;
   function updateSticky() {
     var show = !subscribed && !heroVisible && !finalVisible;
@@ -2393,121 +2420,6 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
     outline.hidden = true;
     openComposer(node, e.clientX, e.clientY);
   }, true);
-})();
-</script>
-<script>
-/* Checkout. "Buy now" and the gift form call /api/checkout, which opens Stripe Checkout; Stripe sends
-   people back here with ?checkout=success. A gift link (?gift=DM-XXXX-XXXX) greets the recipient.
-   Inside the Claude viewer, payments point to the live page instead. */
-(function () {
-  var LIVE_URL = "https://detoxme-launchpad.vercel.app/landing/";
-  var inClaude = !!(window.claude && typeof window.claude.use === "function");
-  var canPay = !inClaude && /^https?:$/.test(location.protocol);
-  var dialog = document.getElementById("gift-dialog");
-  var form = dialog && dialog.querySelector("form");
-  var notice = document.getElementById("pay-notice");
-  function push(event, params) { try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: event }, params || {})); } catch (e) {} }
-
-  function say(el, text, withLink) {
-    el.textContent = text;
-    if (withLink) {
-      el.appendChild(document.createTextNode(" "));
-      var a = document.createElement("a");
-      a.href = LIVE_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open the live page";
-      el.appendChild(a);
-    }
-    el.hidden = false;
-  }
-  function why(code) {
-    return ({
-      not_configured: "Checkout is coming soon. Leave your email below and we'll let you know.",
-      bad_email: "Check their email address.",
-      missing_name: "Add both names.",
-      rate_limited: "Too many tries. Wait a minute and try again."
-    })[code] || "Checkout didn't open. Try again in a moment.";
-  }
-  function go(url) { try { window.top.location.href = url; } catch (e) { location.href = url; } }
-  function start(payload, el, btn) {
-    if (!canPay) { say(el, "Payments run on the live page.", true); return; }
-    btn.disabled = true;
-    fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d || {} }; }); })
-      .then(function (x) {
-        if (x.ok && x.d.url) { push("begin_checkout", { type: payload.type, value: 449, currency: "USD" }); go(x.d.url); return; }
-        say(el, why(x.d.error)); btn.disabled = false;
-      })
-      .catch(function () { say(el, why()); btn.disabled = false; });
-  }
-
-  // Show "Test mode" next to the pay buttons while Stripe runs on test keys.
-  if (canPay) {
-    fetch("/api/checkout").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (d && d.mode === "test") document.querySelectorAll(".pay-mode").forEach(function (m) { m.hidden = false; });
-    }).catch(function () {});
-  }
-
-  document.querySelectorAll("[data-checkout]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var msg = btn.closest(".offer").querySelector(".offer-msg");
-      msg.hidden = true;
-      start({ type: "self" }, msg, btn);
-    });
-  });
-
-  if (dialog && form) {
-    var err = form.querySelector(".gift-error");
-    var count = form.querySelector(".gift-count");
-    var submit = form.querySelector('button[type="submit"]');
-    form.message.addEventListener("input", function () { count.textContent = form.message.value.length + " / 400"; });
-    function open() {
-      err.hidden = true;
-      if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
-      setTimeout(function () { form.recipientName.focus(); }, 30);
-      push("gift_open");
-    }
-    function close() { if (typeof dialog.close === "function") dialog.close(); else dialog.removeAttribute("open"); }
-    document.querySelectorAll("[data-gift-open]").forEach(function (b) { b.addEventListener("click", open); });
-    form.querySelector(".gift-x").addEventListener("click", close);
-    dialog.addEventListener("click", function (e) { if (e.target === dialog) close(); });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      err.hidden = true;
-      var bad = null;
-      ["recipientName", "recipientEmail", "senderName"].forEach(function (n) {
-        var f = form[n], v = f.value.trim();
-        var ok = n === "recipientEmail" ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : v.length > 0;
-        f.setAttribute("aria-invalid", ok ? "false" : "true");
-        if (!ok && !bad) bad = f;
-      });
-      if (bad) { say(err, bad === form.recipientEmail ? "Check their email address." : "Add both names."); bad.focus(); return; }
-      start({ type: "gift", gift: {
-        recipientName: form.recipientName.value.trim(),
-        recipientEmail: form.recipientEmail.value.trim(),
-        message: form.message.value.trim(),
-        senderName: form.senderName.value.trim()
-      } }, err, submit);
-    });
-  }
-
-  // Coming back from Stripe, or opening a gift link.
-  var q = new URLSearchParams(location.search);
-  var text = null;
-  if (q.get("checkout") === "success") {
-    text = q.get("type") === "gift"
-      ? "Your gift is on its way. We emailed them your message and their enrollment code."
-      : "Payment received. Check your email for your enrollment code.";
-    push("purchase", { type: q.get("type") || "self", value: 449, currency: "USD" });
-  }
-  var code = (q.get("gift") || "").toUpperCase();
-  if (/^DM-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
-    text = "You've been given a Detox Me wristband kit. Your enrollment code is " + code + ". Join the study in the Detox Me app and enter it to claim your kit.";
-  }
-  if (text && notice) {
-    notice.querySelector("p").textContent = text;
-    notice.hidden = false;
-    notice.querySelector("button").addEventListener("click", function () { notice.hidden = true; });
-    if (q.get("checkout")) try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
-  }
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>

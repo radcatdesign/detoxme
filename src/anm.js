@@ -649,7 +649,7 @@
       if (sticky) return Object.assign(base, { trigger: container, start: 'top top', end: 'bottom bottom' });
       // DM: without the sticky stage, run the bead while the rail itself crosses the
       // middle of the screen, so every step lights up while it is still in view
-      return Object.assign(base, { trigger: rail, start: 'top 78%', end: 'top 34%' });
+      return Object.assign(base, { trigger: rail, start: 'top 82%', end: 'bottom 40%' }); // DM: longer run, calmer steps
     }
 
     function parkRest() {

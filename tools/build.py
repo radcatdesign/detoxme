@@ -36,13 +36,17 @@ def press(m):
     return f'<span class="press-name">{name}</span>'
 s = re.sub(r"\{\{FILE:([\w.-]+)\}\}", lambda m: open(f"{root}/src/{m.group(1)}").read(), s)
 def team(m):
-    slug, initials = m.group(1), m.group(2)
+    slug, initials, remote = m.group(1), m.group(2), m.group(3)
     for ext, mime in (("jpg", "image/jpeg"), ("png", "image/png")):
         f = f"{root}/src/img/team/{slug}.{ext}"
         if os.path.exists(f):
             return f'<img class="person-img" src="data:{mime};base64,{base64.b64encode(open(f, "rb").read()).decode()}" alt="" width="56" height="56" loading="lazy">'
+    if remote:
+        # Headshot straight from silentspring.org; falls back to initials if it can't load.
+        return (f'<img class="person-img" src="{remote}" alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" '
+                f'data-initials="{initials}" onerror="var s=document.createElement(\'span\');s.className=\'person-photo\';s.setAttribute(\'aria-hidden\',\'true\');s.textContent=this.dataset.initials;this.replaceWith(s)">')
     return f'<span class="person-photo" aria-hidden="true">{initials}</span>'
-s = re.sub(r"\{\{TEAM:([a-z0-9-]+)\|([A-Z]{2})\}\}", team, s)
+s = re.sub(r"\{\{TEAM:([a-z0-9-]+)\|([A-Z]{2})(?:\|([^}]+))?\}\}", team, s)
 s = re.sub(r"\{\{PRESS:([a-z0-9-]+)\|([^}]+)\}\}", press, s)
 assert "{{" not in s
 # Review notes live in the source only.
