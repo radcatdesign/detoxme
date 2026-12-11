@@ -253,10 +253,10 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 .hero-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
 .hero-caption p { font-size: var(--fs-small); color: var(--ink-2); }
 .hero-media { position: relative; isolation: isolate; }
-.hero-swirl { position: absolute; z-index: -1; top: 50%; right: -18%; width: 96%; aspect-ratio: 41.4 / 44; color: var(--azure); translate: 0 -50%; animation: swirl-spin 90s linear infinite; pointer-events: none; }
+.hero-swirl { position: absolute; z-index: -1; top: 50%; right: -14%; width: 128%; aspect-ratio: 41.4 / 44; color: var(--azure); opacity: 0.16; translate: 0 -50%; animation: swirl-spin 110s linear infinite; pointer-events: none; }
 @keyframes swirl-spin { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .hero-swirl { animation: none; } }
-@media (max-width: 959px) { .hero-swirl { width: 78%; right: -22%; top: 42%; } }
+@media (max-width: 959px) { .hero-swirl { width: 118%; right: -9%; top: 46%; } }
 .hero-player { aspect-ratio: 16 / 10; }
 .player-img { position: absolute; left: 0; top: -40px; width: 100%; height: calc(100% + 40px); object-fit: cover; object-position: 56% 60%; }
 .hero-player .player-poster { background: linear-gradient(180deg, rgba(10, 33, 72, 0.08) 0%, rgba(10, 33, 72, 0.5) 100%); }
