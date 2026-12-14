@@ -187,6 +187,8 @@
       const { from, to } = getAnimationProps(config.type, config);
       // DM: drop the clip-path once open so focus rings and shadows are not cut off
       if (config.type.indexOf('clip') === 0) to.clearProps = 'clipPath';
+      // DM: once a slide/fade has played, drop the leftover transform so text and photos render on the page layer, crisp
+      else if (!config.scrub) to.clearProps = 'transform,translate,rotate,scale';
       // DM: blocks already on screen at load play straight away (a clamped start waits for a scroll)
       if (section.getBoundingClientRect().top + window.scrollY < window.innerHeight * 0.98) {
         gsap.fromTo(targets, from, { ...to, duration: config.duration, ease: config.ease, stagger: config.stagger || 0, delay: 0.45 });
