@@ -422,9 +422,7 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 .study-note strong { font-weight: 800; color: #fff; }
 .study-note .mark { flex: none; border: 0; background: var(--azure); color: #fff; }
 .study-get { display: grid; gap: 10px; }
-.band-inset { position: absolute; right: 16px; bottom: 16px; display: grid; justify-items: center; gap: 4px; width: clamp(128px, 32%, 176px); padding: 10px 10px 12px; border-radius: 16px; background: #fff; box-shadow: 0 18px 40px -16px rgba(5, 18, 44, 0.55); }
-.cell-media .band-inset img { position: static; width: 100%; height: auto; aspect-ratio: 640 / 720; object-fit: contain; }
-.band-inset span { font-size: 0.75rem; font-weight: 700; color: var(--ink); text-align: center; line-height: 1.2; }
+.cell-media img.band-inset { position: absolute; inset: auto 14px 10px auto; width: clamp(112px, 30%, 184px); height: auto; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(5, 18, 44, 0.5)); }
 .study-form { margin-top: 4px; }
 .cell-media { grid-column: 8 / 13; grid-row: 1 / 3; position: relative; overflow: hidden; min-height: 420px; }
 .cell-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
@@ -574,12 +572,12 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 .tips-track::-webkit-scrollbar { display: none; }
 .tips-track:focus-visible { outline-offset: -2px; }
 .tip { scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 18px 32px -28px rgba(10, 33, 72, 0.45); }
-.tip-top { position: relative; height: 96px; background: var(--cat); }
-.tip-ico { position: absolute; left: 16px; bottom: -22px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); color: var(--cat); box-shadow: 0 2px 8px rgba(10, 33, 72, 0.12); }
+.tip-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 0; }
+.tip-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--cat-tint); color: var(--cat); }
 .tip-ico .icon { width: 22px; height: 22px; }
 .tip-ico .cat-ico { width: 26px; height: 26px; }
-.tip-num { position: absolute; top: 14px; right: 16px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; color: rgba(11, 26, 54, 0.55); font-variant-numeric: tabular-nums; }
-.tip-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 34px 18px 18px; }
+.tip-num { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; color: rgba(11, 26, 54, 0.55); font-variant-numeric: tabular-nums; }
+.tip-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 16px 18px 18px; }
 .tip-cat { align-self: flex-start; padding: 4px 10px; border-radius: var(--pill); background: var(--cat-tint); font-size: 0.75rem; font-weight: 700; color: var(--ink); }
 .tip-text { flex: 1; font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
 .tip-do { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; min-height: 34px; padding: 0 14px 0 10px; border: 0; border-radius: var(--pill); background: transparent; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); font: 700 0.8125rem/1 var(--font); cursor: pointer; transition: background-color 250ms var(--ease), color 250ms var(--ease), box-shadow 250ms var(--ease); }
@@ -659,7 +657,7 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 
 /* Final signup: Stringer newsletter split */
 .final-grid { display: grid; gap: 40px; }
-@media (min-width: 960px) { .final-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: calc(var(--gap) * 4); align-items: end; } }
+@media (min-width: 960px) { .final-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: calc(var(--gap) * 4); align-items: center; } }
 .final .display { max-width: 13ch; }
 
 /* Footer */
@@ -974,10 +972,6 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
           </div>
         </div>
       </div>
-      <div class="hero-float" data-note="SSI direction, Dec 9 · RADCAT draft line">
-        <span class="mark app-mark"><svg class="glyph swirl-glyph" aria-hidden="true"><use href="#swirl"/></svg></span>
-        <div><strong>Start your journey to healthier living</strong><span>Tips, product scans and a wristband study, all in one app.</span></div>
-      </div>
     </div>
   </div>
 </section>
@@ -1036,7 +1030,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
             </div>
           </div>
         </div>
-        <figure class="cell-media"><img src="{{IMG_FAMILY}}" alt="A mother plays with her two young children in a park, wearing a wristband." width="1100" height="825"><figcaption class="band-inset" data-note="Product render of the Fresh Air wristband from the Figma photo library"><img src="{{IMG_WRISTBAND}}" alt="The Fresh Air wristband: a navy silicone strap with a round air sampler." width="640" height="720" loading="lazy"><span>The Fresh Air wristband</span></figcaption></figure>
+        <figure class="cell-media"><img src="{{IMG_FAMILY}}" alt="A mother plays with her two young children in a park, wearing a wristband." width="1100" height="825"><img class="band-inset" src="{{IMG_WRISTBANDCUT}}" alt="The Fresh Air wristband: a navy silicone strap with a round air sampler." width="360" height="435" loading="lazy" data-note="Product render of the Fresh Air wristband from the Figma photo library, cut out"></figure>
         <div class="bento-sub" data-note="SSI copy, Dec 1 · IRB review">
           <h3>The Detox Me Exposure Project</h3>
           <p class="label">A research study by Silent Spring Institute</p>

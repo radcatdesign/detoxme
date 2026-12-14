@@ -12,9 +12,10 @@ for k, v in {"LOCKUP": a["lockup"], "LOCKUP_W": str(a["lockup_w"]), "LOCKUP_H": 
              "MARK_PATHS": a["mark_paths"], "MARK_VB": a["mark_vb"]}.items():
     s = s.replace("{{" + k + "}}", v)
 import base64, glob, os
-for f in glob.glob(f"{root}/src/img/*.jpg"):
+for f in glob.glob(f"{root}/src/img/*.jpg") + glob.glob(f"{root}/src/img/*.png"):
     key = "IMG_" + os.path.splitext(os.path.basename(f))[0].upper()
-    s = s.replace("{{" + key + "}}", "data:image/jpeg;base64," + base64.b64encode(open(f, "rb").read()).decode())
+    mime = "image/png" if f.endswith(".png") else "image/jpeg"
+    s = s.replace("{{" + key + "}}", f"data:{mime};base64," + base64.b64encode(open(f, "rb").read()).decode())
 import re, math
 def logo_ratio(f):
     if f.endswith(".svg"):
