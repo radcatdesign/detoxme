@@ -620,6 +620,7 @@ html:not(.anm) .prl_bead, .prl_wrap:not(.prl_ready) .prl_bead { display: none; }
 .offer { display: flex; flex-direction: column; min-width: 0; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
 .offer-media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #dfe6ee; }
 .offer-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.offer-media picture { display: contents; }
 
 .offer-body { display: flex; flex: 1; flex-direction: column; gap: 14px; padding: clamp(22px, 2.2vw, 30px); }
 .offer-tag { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--azure); }
@@ -1229,7 +1230,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
           </div>
         </li>
         <li class="offer" id="personal-care-option" data-note="SSI facts and price, Dec 9 · card wording RADCAT draft">
-          <div class="offer-media"><img src="{{IMG_PRODUCTS}}" alt="A spread of plain, unbranded skincare products on a warm, sunlit surface: cleanser, toner, serums, sunscreen and moisturizer." width="853" height="853" loading="lazy" style="object-position: 50% 52%"></div>
+          <div class="offer-media"><picture><source media="(min-resolution: 1.5dppx)" srcset="{{IMG_PRODUCTS2X}}" width="853" height="640"><img src="{{IMG_PRODUCTS1X}}" alt="A spread of plain, unbranded skincare products on a warm, sunlit surface: cleanser, toner, serums, sunscreen and moisturizer." width="480" height="360" loading="lazy"></picture></div>
           <div class="offer-body">
             <p class="offer-tag"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>Product scanning</p>
             <h3>My Personal Care Report</h3>
@@ -1241,7 +1242,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
           </div>
         </li>
         <li class="offer" id="gift" data-note="SSI gifting copy, Dec 1 · card wording RADCAT draft · kit photo is the box mockup with the real mailer and insert design, Dec 14">
-          <div class="offer-media"><img src="{{IMG_KIT}}" alt="The Detox Me Exposure Project Kit, open: the wristband and sampler jar in the insert, with the nine-step instructions inside the lid." width="1400" height="1400" loading="lazy" style="object-position: 50% 58%"></div>
+          <div class="offer-media"><picture><source media="(min-resolution: 1.5dppx)" srcset="{{IMG_KIT2X}}" width="1280" height="960"><img src="{{IMG_KIT1X}}" alt="The Detox Me Exposure Project Kit, open: the wristband and sampler jar in the insert, with the nine-step instructions inside the lid." width="480" height="360" loading="lazy"></picture></div>
           <div class="offer-body">
             <p class="offer-tag"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>Gift</p>
             <h3>Gift it to a friend</h3>
