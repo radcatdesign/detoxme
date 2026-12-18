@@ -7,7 +7,10 @@
 
    Editing: open /explainer/?edit=<key> once on a device to unlock it (the key is kept in this browser),
    then press E or tap Edit. Changes save on their own a moment after you stop; every save is a version
-   you can bring back from History. Undo and redo cover text, moves, adds and deletes. */
+   you can bring back from History. Undo and redo cover text, moves, adds and deletes.
+
+   Rewrite: in edit mode every text field gets a ✦ button (on hover, or while you're in the field). It asks
+   /api/rewrite for a few alternatives that fit the story around it; click one to swap it in (Undo takes it back). */
 (function () {
   "use strict";
   var DOC = "explainer";
@@ -88,7 +91,7 @@
   /* ---------- render ---------- */
   function ed(field, text, ph, cls) {
     var attrs = ' data-f="' + field + '"';
-    if (editing) attrs += ' contenteditable="' + CE + '" spellcheck="true" data-ph="' + esc(ph || "") + '"';
+    if (editing) attrs += ' contenteditable="' + CE + '" spellcheck="true" data-ai="" data-ph="' + esc(ph || "") + '"';
     return [attrs + (cls ? ' class="' + cls + '"' : ""), esc(text)];
   }
   var CE = (function () { var d = document.createElement("div"); try { d.contentEditable = "plaintext-only"; return d.contentEditable === "plaintext-only" ? "plaintext-only" : "true"; } catch (e) { return "true"; } })();
@@ -453,6 +456,7 @@
       closePanel();
     }
     editing = v;
+    if (!v) { aiClose(); aiHover = aiFocus = null; aiBtn.hidden = true; } else if (aiReady === null) aiCheck();
     document.documentElement.classList.toggle("editing", v);
     ui.hidden = !v;
     pill.hidden = v || !unlocked;
@@ -761,6 +765,237 @@
     if (!e.target.isConnected) return;
     if (panel && !panel.contains(e.target) && !e.target.closest("[data-bar='history'], [data-act='frames']")) closePanel();
   });
+
+
+  /* ---------- AI rewrite ideas ---------- */
+  var AI_LABELS = { vo: "Voiceover line", onscreen: "On-screen text", name: "Shot name", shot: "Shot description", note: "Note", secname: "Section name", title: "Title", eyebrow: "Label", summary: "Summary", footer: "Footer", status: "Status" };
+  var AI_CHIPS = {
+    vo: ["Shorter", "Warmer", "Punchier", "Plainer", "More story"],
+    onscreen: ["Shorter", "Punchier", "Plainer", "Match the voiceover"],
+    shot: ["More visual", "Simpler", "More motion", "Calmer"],
+    _: ["Shorter", "Clearer", "Warmer", "Punchier"]
+  };
+  var aiReady = null, aiHover = null, aiFocus = null, aiRaf = 0, aiHideT = 0, aiPanel = null;
+  var aiBtn = document.createElement("button");
+  aiBtn.type = "button";
+  aiBtn.className = "ai-btn";
+  aiBtn.hidden = true;
+  aiBtn.title = "Rewrite ideas";
+  aiBtn.setAttribute("aria-label", "Rewrite ideas for this text");
+  aiBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>Rewrite</span>';
+  document.body.appendChild(aiBtn);
+
+  function aiRef(el) {
+    var art = el.closest("[data-shot]"), sec = el.closest("[data-sec]");
+    return { f: el.getAttribute("data-f"), shot: art ? art.getAttribute("data-shot") : null, sec: !art && sec ? sec.getAttribute("data-sec") : null };
+  }
+  function aiEl(ref) {
+    var root = ref.shot ? app.querySelector('[data-shot="' + cssId(ref.shot) + '"]') : ref.sec ? app.querySelector('[data-sec="' + cssId(ref.sec) + '"] h2') : app;
+    return root ? root.querySelector('[data-ai][data-f="' + ref.f + '"]') : null;
+  }
+  function aiTarget() { return aiPanel ? null : (aiHover && aiHover.isConnected ? aiHover : aiFocus && aiFocus.isConnected ? aiFocus : null); }
+  function aiPlace() {
+    aiRaf = 0;
+    var el = editing && aiTarget();
+    if (!el) { aiBtn.hidden = true; return; }
+    var r = el.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) { aiBtn.hidden = true; return; }
+    var lh = parseFloat(getComputedStyle(el).lineHeight) || 24;
+    aiBtn.hidden = false;
+    aiBtn.style.top = Math.round(r.top + Math.max(0, (Math.min(r.height, lh) - 28) / 2)) + "px";
+    aiBtn.style.right = Math.round(document.documentElement.clientWidth - r.right + 2) + "px";
+  }
+  function aiSchedule() { if (!aiRaf) aiRaf = requestAnimationFrame(aiPlace); }
+  app.addEventListener("mouseover", function (e) {
+    if (!editing) return;
+    var el = e.target.closest && e.target.closest("[data-ai]");
+    clearTimeout(aiHideT);
+    if (el) { aiHover = el; aiSchedule(); }
+    else aiHideT = setTimeout(function () { aiHover = null; aiSchedule(); }, 220);
+  });
+  aiBtn.addEventListener("mouseenter", function () { clearTimeout(aiHideT); });
+  aiBtn.addEventListener("mouseleave", function () { aiHideT = setTimeout(function () { aiHover = null; aiSchedule(); }, 220); });
+  app.addEventListener("focusin", function (e) { var el = e.target.closest && e.target.closest("[data-ai]"); if (editing && el) { aiFocus = el; aiSchedule(); } });
+  app.addEventListener("focusout", function (e) {
+    var el = e.target.closest && e.target.closest("[data-ai]");
+    if (el && el === aiFocus) setTimeout(function () { if (document.activeElement !== el) { aiFocus = null; aiSchedule(); } }, 0);
+  });
+  window.addEventListener("scroll", function () { aiSchedule(); if (aiPanel) aiPosition(); }, { passive: true });
+  window.addEventListener("resize", function () { aiSchedule(); if (aiPanel) aiPosition(); });
+  aiBtn.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  aiBtn.addEventListener("click", function () {
+    var el = aiTarget();
+    if (el) aiOpen(el);
+  });
+
+  function aiContext(ref) {
+    var L = layout();
+    var withVo = L.shots.filter(function (x) { return words(x.sh.vo); });
+    var ctx = { script: withVo.map(function (x) { return x.num + ": " + x.sh.vo; }).join("\n") };
+    if (ref.shot) {
+      var i = L.shots.findIndex(function (x) { return x.sh.id === ref.shot; });
+      var s = L.shots[i];
+      if (s) {
+        ctx.shot = { num: s.num, name: s.sh.name, dur: s.sh.dur, vo: s.sh.vo, onscreen: s.sh.onscreen, shot: s.sh.shot };
+        ctx.section = s.sec.name;
+        ctx.dur = s.sh.dur;
+        for (var a = i - 1; a >= 0; a--) if (words(L.shots[a].sh.vo)) { ctx.prev = L.shots[a].sh.vo; break; }
+        for (var b = i + 1; b < L.shots.length; b++) if (words(L.shots[b].sh.vo)) { ctx.next = L.shots[b].sh.vo; break; }
+      }
+    } else if (ref.sec) {
+      var g = secById(ref.sec);
+      if (g) {
+        ctx.section = g.sec.name;
+        ctx.sectionShots = L.shots.filter(function (x) { return x.sec === g.sec; }).map(function (x) { return x.num + " " + x.sh.name + (x.sh.vo ? ': "' + x.sh.vo + '"' : ""); }).join("; ");
+      }
+    } else {
+      ctx.sectionShots = model.sections.map(function (x) { return x.name; }).join("; ");
+    }
+    return ctx;
+  }
+  function aiSet(ref, value) {
+    change(function () {
+      if (ref.shot) {
+        var f = find(ref.shot);
+        if (!f) return;
+        f.sh[ref.f] = value;
+        if (ref.f === "vo") keepRate(f.sh);
+      } else if (ref.sec) {
+        var g = secById(ref.sec);
+        if (g) g.sec.name = value;
+      } else {
+        model[ref.f] = value;
+      }
+    });
+  }
+  function aiClose() {
+    if (!aiPanel) return;
+    aiPanel.remove();
+    aiPanel = null;
+    aiSchedule();
+  }
+  function aiPosition() {
+    if (!aiPanel) return;
+    var el = aiEl(aiPanel._ref);
+    var w = aiPanel.offsetWidth, h = aiPanel.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    if (vw < 600) { aiPanel.style.left = "12px"; aiPanel.style.top = ""; aiPanel.classList.add("ai-sheet"); return; }
+    var r = el ? el.getBoundingClientRect() : { left: vw / 2 - w / 2, top: 80, bottom: 80 };
+    var top = r.bottom + 10;
+    if (top + h > vh - 12) top = Math.max(70, r.top - h - 10);
+    aiPanel.style.left = Math.round(Math.min(Math.max(12, r.left), vw - w - 12)) + "px";
+    aiPanel.style.top = Math.round(top) + "px";
+  }
+  function aiOpen(el) {
+    aiClose();
+    closePanel();
+    var ref = aiRef(el);
+    var label = AI_LABELS[ref.f] || "Text";
+    var where = "";
+    if (ref.shot) { var L = layout(), s = L.shots.filter(function (x) { return x.sh.id === ref.shot; })[0]; if (s) where = "Shot " + s.num; }
+    aiPanel = document.createElement("div");
+    aiPanel.className = "ai-panel";
+    aiPanel.setAttribute("role", "dialog");
+    aiPanel.setAttribute("aria-label", "Rewrite ideas");
+    aiPanel._ref = ref;
+    aiPanel._seen = [];
+    aiPanel._dir = "";
+    var chips = (AI_CHIPS[ref.f] || AI_CHIPS._).map(function (c) { return '<button type="button" class="ai-chip" aria-pressed="false">' + esc(c) + "</button>"; }).join("");
+    aiPanel.innerHTML = '<div class="ai-head"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/></svg>Rewrite ideas</b><span>' + esc(label) + (where ? " \u00b7 " + where : "") + '</span><button type="button" class="ai-x" aria-label="Close">\u00d7</button></div>' +
+      '<div class="ai-chips">' + chips + '</div>' +
+      '<form class="ai-ask"><input type="text" maxlength="200" placeholder="Or say what to try, like \u201cmore about home\u201d"><button type="submit">Go</button></form>' +
+      '<div class="ai-list" aria-live="polite"></div>' +
+      '<div class="ai-foot"><button type="button" class="ai-more">More ideas</button><span></span><button type="button" class="ai-keep">Keep mine</button></div>';
+    document.body.appendChild(aiPanel);
+    aiBtn.hidden = true;
+    aiPanel.querySelector(".ai-x").addEventListener("click", aiClose);
+    aiPanel.querySelector(".ai-keep").addEventListener("click", aiClose);
+    aiPanel.querySelector(".ai-more").addEventListener("click", function () { aiRun(true); });
+    aiPanel.querySelectorAll(".ai-chip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var on = b.getAttribute("aria-pressed") !== "true";
+        aiPanel.querySelectorAll(".ai-chip").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", String(on));
+        aiPanel.querySelector(".ai-ask input").value = "";
+        aiPanel._dir = on ? b.textContent : "";
+        aiRun(false);
+      });
+    });
+    aiPanel.querySelector(".ai-ask").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = this.querySelector("input").value.trim();
+      aiPanel.querySelectorAll(".ai-chip").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      aiPanel._dir = v;
+      aiRun(false);
+    });
+    aiPosition();
+    aiRun(false);
+  }
+  function aiMsg(html) {
+    var list = aiPanel.querySelector(".ai-list");
+    list.innerHTML = '<p class="ai-note">' + html + "</p>";
+    aiPosition();
+  }
+  function aiRun(more) {
+    var panelNow = aiPanel;
+    if (!panelNow) return;
+    var ref = panelNow._ref, el = aiEl(ref);
+    var text = el ? oneLine(el.innerText) : "";
+    var list = panelNow.querySelector(".ai-list");
+    if (!more) panelNow._seen = [];
+    list.innerHTML = '<div class="ai-loading"><i></i><i></i><i></i><span>Writing ideas\u2026</span></div>';
+    panelNow.querySelector(".ai-more").disabled = true;
+    aiPosition();
+    if (aiReady === false) { aiSetup(); return; }
+    fetch("/api/rewrite", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: key, field: ref.f, text: text, direction: panelNow._dir, avoid: panelNow._seen.concat(text ? [text] : []), count: 4, context: aiContext(ref) })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); })
+      .then(function (j) {
+        if (aiPanel !== panelNow) return;
+        panelNow.querySelector(".ai-more").disabled = false;
+        if (j.options && j.options.length) { aiShow(j.options); return; }
+        if (j.error === "not_configured" || j.error === "setup") { aiReady = false; aiSetup(); return; }
+        if (j.status === 429) { aiMsg("That\u2019s a lot of requests at once. Try again in a few minutes."); return; }
+        if (j.status === 403) { aiMsg("Your edit key wasn\u2019t accepted. Open the edit link again."); return; }
+        aiMsg('Couldn\u2019t get ideas this time. <button type="button" class="ai-retry">Try again</button>');
+        var b = panelNow.querySelector(".ai-retry"); if (b) b.addEventListener("click", function () { aiRun(more); });
+      })
+      .catch(function () {
+        if (aiPanel !== panelNow) return;
+        panelNow.querySelector(".ai-more").disabled = false;
+        aiMsg("You look to be offline. Try again in a moment.");
+      });
+  }
+  function aiSetup() {
+    if (!aiPanel) return;
+    aiPanel.querySelector(".ai-more").disabled = true;
+    aiMsg("<b>AI rewrites need one setup step in Vercel.</b> Add a payment card under AI Gateway, which switches on its free monthly credit, or add an Anthropic API key to the <i>detoxme</i> project as <code>ANTHROPIC_API_KEY</code> and redeploy. Then try again.");
+  }
+  function aiShow(options) {
+    var p = aiPanel, ref = p._ref, list = p.querySelector(".ai-list");
+    p._seen = p._seen.concat(options);
+    list.innerHTML = "";
+    options.forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ai-opt";
+      b.innerHTML = "<span>" + esc(o) + "</span>" + (ref.f === "vo" ? "<small>" + words(o) + " words</small>" : "") + '<em>Use this</em>';
+      b.addEventListener("click", function () {
+        aiClose();
+        aiSet(ref, o);
+        say("Swapped in.", true);
+      });
+      list.appendChild(b);
+    });
+    aiPosition();
+  }
+  document.addEventListener("mousedown", function (e) {
+    if (aiPanel && !aiPanel.contains(e.target) && e.target !== aiBtn && !aiBtn.contains(e.target)) aiClose();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && aiPanel) { e.stopPropagation(); aiClose(); } }, true);
+  function aiCheck() {
+    fetch("/api/rewrite", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.ready === false) aiReady = false; }).catch(function () {});
+  }
 
   /* ---------- start ---------- */
   var params = new URLSearchParams(location.search);

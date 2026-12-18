@@ -9,12 +9,11 @@
 //   boards/<doc>/v-<inverted time>-s<shots>-w<words>.json
 // The inverted time makes the newest version sort first, so the newest is one list call.
 // Only someone with the edit key can save. The key itself is never stored: the page sends it, and this
-// checks its SHA-256 against KEY_SHA256 below (or BOARD_EDIT_KEY_SHA256 if that is set in Vercel).
+// checks its SHA-256 (see _lib/edit-key.js).
 
-const crypto = require("crypto");
+const keyOk = require("./_lib/edit-key");
 
 const ACCESS = process.env.COMMENTS_BLOB_ACCESS === "public" ? "public" : "private";
-const KEY_SHA256 = process.env.BOARD_EDIT_KEY_SHA256 || "32db3fa3e53e83b609c7adf7f98a45ef442aed621e823f14fc307c6bad58abab";
 const DOCS = new Set(["explainer"]);
 const REV = /^boards\/[a-z]+\/v-\d{16}-s\d{1,4}-w\d{1,6}[\w.-]*\.json$/;
 const MAX_BYTES = 400 * 1024;
@@ -30,12 +29,6 @@ function limited(ip, max) {
 function parse(body) {
   if (body && typeof body === "object") return body;
   try { return JSON.parse(body); } catch (e) { return null; }
-}
-function keyOk(key) {
-  if (typeof key !== "string" || !key || key.length > 200) return false;
-  const a = Buffer.from(crypto.createHash("sha256").update(key).digest("hex"));
-  const b = Buffer.from(KEY_SHA256);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 function prefix(doc) { return "boards/" + doc + "/"; }
 function counts(data) {
