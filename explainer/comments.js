@@ -357,8 +357,9 @@
     hint.hidden = false;
   });
 
+  function editingNow() { return document.documentElement.classList.contains("editing"); }
   document.addEventListener("keydown", function (e) {
-    if (!ready) return;
+    if (!ready || editingNow()) return;
     if (e.key === "Escape") {
       if (pop) { closePop(); return; }
       if (list) { closeList(); return; }
@@ -369,7 +370,7 @@
       set(!on);
     }
   });
-  hint.addEventListener("click", function () { if (ready) set(!on); });
+  hint.addEventListener("click", function () { if (ready && !editingNow()) set(!on); });
   done.addEventListener("click", function () { set(false); });
   count.addEventListener("click", openList);
 

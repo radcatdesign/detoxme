@@ -1,0 +1,448 @@
+{
+ "version": 1,
+ "eyebrow": "Detox Me explainer",
+ "title": "Shot by shot",
+ "summary": "Every shot in the 1:22 cut with its frame, its timing and the voiceover line that plays over it. Picture times come from the cut. Voiceover start times are targets worked out from word counts, so check them against a real read.",
+ "status": "Draft copy, not approved",
+ "footer": "Frames are from the self-rendered cut. Phone screens are simple illustrations. Photos and app screens are placeholders. Copy is draft and has not been through Silent Spring Institute or IRB review.",
+ "fps": 30,
+ "sections": [
+  {
+   "id": "open",
+   "name": "Every home tells a story",
+   "shots": [
+    {
+     "id": "1a",
+     "name": "Every home",
+     "dur": 2.5,
+     "frames": [
+      "1a-1",
+      "1a-2",
+      "1a-3"
+     ],
+     "passage": 1,
+     "voAt": 0.4,
+     "vo": "Every home tells a story.",
+     "onscreen": "No text.",
+     "shot": "Three quick cuts of home life: cooking together, reading on the sofa, playing in the park. A slow push in on each. Fades up from black.",
+     "note": "Sets up the line the film ends on."
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "name": "A harder story",
+   "shots": [
+    {
+     "id": "2a",
+     "name": "Cancer rates",
+     "dur": 3.0,
+     "frames": [
+      "2a"
+     ],
+     "passage": 2,
+     "voAt": 0.3,
+     "vo": "Lately, it’s a harder one. Cancer rates keep rising.",
+     "onscreen": "Cancer rates keep rising.",
+     "shot": "A family dinner photo goes out of focus and darkens to navy as the headline rises in word by word.",
+     "note": ""
+    },
+    {
+     "id": "2b",
+     "name": "Immune and chronic",
+     "dur": 3.0,
+     "frames": [
+      "2b"
+     ],
+     "passage": 2,
+     "voAt": 0.4,
+     "vo": "So do immune diseases and chronic conditions.",
+     "onscreen": "So do immune diseases and chronic conditions.",
+     "shot": "Same treatment over a photo of wiping down a counter.",
+     "note": ""
+    },
+    {
+     "id": "2c",
+     "name": "What we can’t see",
+     "dur": 3.0,
+     "frames": [
+      "2c"
+     ],
+     "passage": 2,
+     "voAt": 0.2,
+     "vo": "Most of us can’t see what’s in the things we use.",
+     "onscreen": "Most of us can’t see what’s in the things we use.",
+     "shot": "Same treatment over a photo of sorting bottles at home.",
+     "note": ""
+    },
+    {
+     "id": "2d",
+     "name": "All around us",
+     "dur": 3.0,
+     "frames": [
+      "2d"
+     ],
+     "passage": 2,
+     "voAt": 0.5,
+     "vo": "Part of the reason is all around us:",
+     "onscreen": "Part of the reason is all around us.",
+     "shot": "Blue wipe to navy with slow-turning molecule shapes. Two lines rise in word by word.",
+     "note": ""
+    },
+    {
+     "id": "2e",
+     "name": "Air and products",
+     "dur": 3.0,
+     "frames": [
+      "2e"
+     ],
+     "passage": 2,
+     "voAt": 0.2,
+     "vo": "chemicals, in our air and everyday products.",
+     "onscreen": "Chemicals are in our air and our everyday products.",
+     "shot": "Two lines land one after the other.",
+     "note": "Passage 2 ends at 0:17.2."
+    }
+   ]
+  },
+  {
+   "id": "action",
+   "name": "The good news",
+   "shots": [
+    {
+     "id": "3a",
+     "name": "The good news",
+     "dur": 3.5,
+     "frames": [
+      "3a"
+     ],
+     "passage": 3,
+     "voAt": 0.4,
+     "vo": "The good news? You can lower your exposure.",
+     "onscreen": "THE GOOD NEWS. You can lower your exposure.",
+     "shot": "Blue wipe to white. Big headline under a small label. The film turns hopeful here.",
+     "note": ""
+    },
+    {
+     "id": "3b",
+     "name": "You owe it",
+     "dur": 3.5,
+     "frames": [
+      "3b"
+     ],
+     "passage": 3,
+     "voAt": 0.2,
+     "vo": "You owe it to yourself, and to your community.",
+     "onscreen": "You owe it to yourself and your community.",
+     "shot": "Zoom into the park photo under a soft navy center. Two lines rise in word by word.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "name": "Only part of the story",
+   "shots": [
+    {
+     "id": "4a",
+     "name": "Where to start",
+     "dur": 2.5,
+     "frames": [
+      "4a"
+     ],
+     "passage": 4,
+     "voAt": 0.3,
+     "vo": "So where do you start?",
+     "onscreen": "So where do you start?",
+     "shot": "Push to grey. The question sits up top as a plain, unbranded scanner phone tilts up from the bottom edge.",
+     "note": ""
+    },
+    {
+     "id": "4b",
+     "name": "Only part of the story",
+     "dur": 6.0,
+     "frames": [
+      "4b"
+     ],
+     "passage": 4,
+     "voAt": -0.4,
+     "vo": "Most apps scan one product at a time and check about ten chemicals. That’s only part of the story.",
+     "onscreen": "TODAY’S APPS. They rely on limited databases. They scan one product at a time. They check about 10 chemicals. That’s only part of the story.",
+     "shot": "Three red ✕ sentences land one at a time, then the closing line lands in azure.",
+     "note": "Sets up the reveal. The limited-databases line is on screen only. Music rises from 0:30.4."
+    }
+   ]
+  },
+  {
+   "id": "solution",
+   "name": "The new Detox Me",
+   "shots": [
+    {
+     "id": "5a",
+     "name": "The reveal",
+     "dur": 3.5,
+     "frames": [
+      "5a"
+     ],
+     "passage": 5,
+     "voAt": 0.5,
+     "vo": "So we built the new Detox Me.",
+     "onscreen": "THE NEW. Detox Me, by Silent Spring Institute.",
+     "shot": "White flash. The logo springs in on plain azure with rings and a burst of dots, then pushes in slowly.",
+     "note": ""
+    },
+    {
+     "id": "5b",
+     "name": "App, wristband, reports",
+     "dur": 3.5,
+     "frames": [
+      "5b"
+     ],
+     "passage": 6,
+     "voAt": 0.3,
+     "vo": "An app, a wristband, and reports made for you.",
+     "onscreen": "An app, a wristband, and reports made for you.",
+     "shot": "Zoom to navy. The sentence rises in across the top as an illustrated app phone tilts up, the wristband pops in on the left and an illustrated reports phone flips in on the right.",
+     "note": "Phone screens are simple illustrations, not real app screens."
+    },
+    {
+     "id": "5c",
+     "name": "The whole story",
+     "dur": 6.0,
+     "frames": [
+      "5c"
+     ],
+     "passage": 7,
+     "voAt": 0.4,
+     "vo": "It reads the actual ingredients, looks at your whole routine, and covers over a hundred chemicals.",
+     "onscreen": "DETOX ME. It reads the actual ingredients. It looks at your whole routine. It covers 100+ chemicals. In partnership with Clearia.",
+     "shot": "Push to white. The mirror of 4b: three blue ✓ sentences. The last is in azure.",
+     "note": "Each line answers one in 4b. The Clearia credit is on screen only."
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "name": "How it works",
+   "shots": [
+    {
+     "id": "6a",
+     "name": "Step one",
+     "dur": 2.0,
+     "frames": [
+      "6a"
+     ],
+     "passage": 8,
+     "voAt": 0.3,
+     "vo": "Here’s how it works.",
+     "onscreen": "STEP ONE. See what’s in your environment.",
+     "shot": "Blue wipe to a navy chapter card with turning dashed rings. Headline rises in word by word.",
+     "note": ""
+    },
+    {
+     "id": "6b",
+     "name": "Wristband in daily life",
+     "dur": 2.0,
+     "frames": [
+      "6b-1",
+      "6b-2"
+     ],
+     "passage": 8,
+     "voAt": 0.2,
+     "vo": "First, wear the wristband for seven days.",
+     "onscreen": "No text.",
+     "shot": "Two one-second photos: cleaning by the stove, reading on the sofa. The wristband is visible in both.",
+     "note": ""
+    },
+    {
+     "id": "6c",
+     "name": "Seven days",
+     "dur": 3.0,
+     "frames": [
+      "6c"
+     ],
+     "passage": 8,
+     "voAt": 0.5,
+     "vo": "It picks up what’s in the air around you.",
+     "onscreen": "Wear the wristband for 7 days.",
+     "shot": "Push to white. Headline above the wristband in a circle. A progress ring sweeps around it as day markers 1 to 7 pop in.",
+     "note": "Passage 8 ends at 0:52.9."
+    },
+    {
+     "id": "6d",
+     "name": "Step two",
+     "dur": 2.0,
+     "frames": [
+      "6d"
+     ],
+     "passage": 9,
+     "voAt": 0.3,
+     "vo": "Then, scan the products you use every day.",
+     "onscreen": "STEP TWO. See what’s in your products.",
+     "shot": "Blue wipe to the matching navy chapter card.",
+     "note": ""
+    },
+    {
+     "id": "6e",
+     "name": "Scanning a product",
+     "dur": 2.0,
+     "frames": [
+      "6e"
+     ],
+     "passage": 9,
+     "voAt": 0.9,
+     "vo": "See what’s inside,",
+     "onscreen": "No text.",
+     "shot": "Photo card over its own blurred backdrop, framed by viewfinder corners. A scan line sweeps across it.",
+     "note": ""
+    },
+    {
+     "id": "6f",
+     "name": "Three steps",
+     "dur": 3.5,
+     "frames": [
+      "6f"
+     ],
+     "passage": 9,
+     "voAt": 0.2,
+     "vo": "and get safer suggestions.",
+     "onscreen": "1 Scan the barcode. 2 See what’s inside. 3 Get safer suggestions.",
+     "shot": "Push to white. Three numbered steps land one at a time.",
+     "note": ""
+    },
+    {
+     "id": "6g",
+     "name": "Step three",
+     "dur": 5.0,
+     "frames": [
+      "6g"
+     ],
+     "passage": 10,
+     "voAt": 0.4,
+     "vo": "Send it back, and in about three months, your report fills in the rest.",
+     "onscreen": "STEP THREE. Send the wristband back. Your report arrives in about 3 months.",
+     "shot": "Pushes up from below. The first sentence rises in, then the second lands at 1:02.4.",
+     "note": "“Fills in the rest” pays off “only part of the story” from 4b."
+    }
+   ]
+  },
+  {
+   "id": "app",
+   "name": "All in one place",
+   "shots": [
+    {
+     "id": "7a",
+     "name": "All together",
+     "dur": 2.0,
+     "frames": [
+      "7a"
+     ],
+     "passage": 11,
+     "voAt": 0.3,
+     "vo": "It all comes together in the Detox Me app:",
+     "onscreen": "It all comes together in the Detox Me app.",
+     "shot": "Fade to plain azure. Rings pulse out, the logo mark pops in and the headline rises in.",
+     "note": ""
+    },
+    {
+     "id": "7b",
+     "name": "Four features",
+     "dur": 5.5,
+     "frames": [
+      "7b"
+     ],
+     "passage": 11,
+     "voAt": 0.5,
+     "vo": "tips, reports, exposures, and news, all in one place.",
+     "onscreen": "Tips and actions. Your reports. Your exposures. News and resources.",
+     "shot": "Zoom to navy. Four illustrated phones flip in, then each pops forward and its label turns light blue as the voice names it.",
+     "note": "Phone screens are simple illustrations: Today, Reports, Exposures, News."
+    }
+   ]
+  },
+  {
+   "id": "join",
+   "name": "Make yours a healthier one",
+   "shots": [
+    {
+     "id": "8a",
+     "name": "Join the study",
+     "dur": 4.0,
+     "frames": [
+      "8a"
+     ],
+     "passage": 12,
+     "voAt": 0.3,
+     "vo": "Join the Detox Me Exposure Project, a research study by Silent Spring Institute.",
+     "onscreen": "Join the Detox Me Exposure Project. A research study by Silent Spring Institute.",
+     "shot": "Push to white. Six photo circles of the people from the film pop in around the edges and float. Headline, then one line under it.",
+     "note": "The line runs about half a second past the cut into 8b."
+    },
+    {
+     "id": "8b",
+     "name": "Every home",
+     "dur": 5.0,
+     "frames": [
+      "8b"
+     ],
+     "passage": 12,
+     "voAt": 0.9,
+     "vo": "Every home tells a story. Make yours a healthier one.",
+     "onscreen": "Every home tells a story. Make yours a healthier one. App Store and Google Play buttons.",
+     "shot": "Fade to plain azure with rings. Logo, headline and store buttons rise in, and the buttons pulse. Fades to black from 1:21.5.",
+     "note": "Bookends the opening line. Voice ends by 1:20.8."
+    }
+   ]
+  }
+ ],
+ "passages": {
+  "1": {
+   "dur": 2.0,
+   "rate": 2.5
+  },
+  "2": {
+   "dur": 14.4,
+   "rate": 2.9167
+  },
+  "3": {
+   "dur": 6.4,
+   "rate": 2.6562
+  },
+  "4": {
+   "dur": 7.6,
+   "rate": 3.1579
+  },
+  "5": {
+   "dur": 2.8,
+   "rate": 2.5
+  },
+  "6": {
+   "dur": 3.0,
+   "rate": 3.0
+  },
+  "7": {
+   "dur": 5.4,
+   "rate": 2.963
+  },
+  "8": {
+   "dur": 6.6,
+   "rate": 3.0303
+  },
+  "9": {
+   "dur": 7.0,
+   "rate": 2.1429
+  },
+  "10": {
+   "dur": 4.4,
+   "rate": 3.1818
+  },
+  "11": {
+   "dur": 6.8,
+   "rate": 2.6471
+  },
+  "12": {
+   "dur": 7.5,
+   "rate": 3.0667
+  }
+ }
+}

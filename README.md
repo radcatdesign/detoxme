@@ -69,9 +69,12 @@ Press C (or tap the Comment pill, bottom left) to comment on any part of the pag
 
 The shot list for the explainer film is at https://detoxme.vercel.app/explainer/ for client review, with the same Comment pill and C shortcut. It isn't linked from the landing page and asks search engines not to index it.
 
-- Comments are saved with the page's path, so shot list comments only show on `/explainer/` and landing page comments only on `/`.
-- To update it, rebuild the shot list (its `index.html` and `frames/` folder), then run `python3 tools/add_explainer.py <shot list folder> .` and push. That copies the page and frames into `explainer/` and adds the comment tool.
-- The comment tool's code lives in `explainer/comments.js` and `explainer/comments.css`, copied from the landing page's. A change to one belongs in the other.
+- `explainer/board.js` draws the page from data: the newest version saved through `api/board.js`, or `explainer/default.json` until one is saved. Shot times are worked out from durations, so moving a shot or changing a duration retimes everything after it.
+- **Editing:** open `/explainer/?edit=<key>` once in a browser to unlock it there, then press E or tap Edit (bottom right). Text edits in place; shots move with Drag or Up and Down (the Script only view is the quickest place to rearrange); shots and sections can be added, duplicated and deleted; frames come from `explainer/frames/`. Changes save on their own. Undo and redo work while editing, and History brings back any saved version, or the original.
+- **The edit key** is never stored in the repo: `api/board.js` keeps only its SHA-256. To change the key, set `BOARD_EDIT_KEY_SHA256` in Vercel to the new key's SHA-256 and redeploy.
+- Every save is a new file in the Blob store (`boards/explainer/`), so nothing is overwritten.
+- Comments are saved with the page's path, so shot list comments only show on `/explainer/` and landing page comments only on `/`. The comment tool's code is in `explainer/comments.js` and `explainer/comments.css`, copied from the landing page's; a change to one belongs in the other. Comments are off while editing.
+- New frames: add the JPEG (960 x 540) to `explainer/frames/` and its name to `FRAMES` in `explainer/board.js`.
 
 ## QR scan tracking
 
