@@ -2666,7 +2666,12 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || d.mode !== "on") return false;
-        threads = (d.threads || []).filter(function (t) { return t && t.anchor && t.comments && t.comments.length; });
+        // Comments left on other pages of this site (such as /explainer/) stay on those pages.
+        threads = (d.threads || []).filter(function (t) {
+          if (!t || !t.anchor || !t.comments || !t.comments.length) return false;
+          var p = t.anchor.page || "/";
+          return p === "/" || p === "/index.html";
+        });
         drawPins();
         return true;
       })

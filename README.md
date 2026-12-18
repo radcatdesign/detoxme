@@ -65,6 +65,14 @@ Press C (or tap the Comment pill, bottom left) to comment on any part of the pag
 - The pill only appears once the store is connected (Vercel sets `BLOB_READ_WRITE_TOKEN`). Set `COMMENTS_OFF=1` to switch commenting off, for example before the page goes public. If the store was made public instead of private, also set `COMMENTS_BLOB_ACCESS=public`.
 - `GET /api/comments` returns every open thread as JSON.
 
+## Explainer shot list
+
+The shot list for the explainer film is at https://detoxme.vercel.app/explainer/ for client review, with the same Comment pill and C shortcut. It isn't linked from the landing page and asks search engines not to index it.
+
+- Comments are saved with the page's path, so shot list comments only show on `/explainer/` and landing page comments only on `/`.
+- To update it, rebuild the shot list (its `index.html` and `frames/` folder), then run `python3 tools/add_explainer.py <shot list folder> .` and push. That copies the page and frames into `explainer/` and adds the comment tool.
+- The comment tool's code lives in `explainer/comments.js` and `explainer/comments.css`, copied from the landing page's. A change to one belongs in the other.
+
 ## QR scan tracking
 
 The printed rack cards carry QR codes that point at `https://detoxmeapp.org/?c=<code>`:
