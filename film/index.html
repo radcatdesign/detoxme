@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detox Me explainer film | Review</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
+<style>
+/* Review room for the explainer film. Notes are saved by /api/comments with this page's path, like the
+   shot list's comments, so the studio sees them in the same place. */
+:root{color-scheme:dark;--bg:#0b1d42;--deep:#071531;--card:#12285a;--line:#24407e;--ink:#fff;--sub:#b9c8ec;--az:#2962ff;--azl:#8fb0ff;--pin:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+h1,h2{margin:0;line-height:1.08;font-weight:900}
+a{color:var(--azl)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--azl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:26px 0 18px}
+header h1{font-size:clamp(30px,5.5vw,46px)}
+.by{margin:6px 0 0;color:var(--sub);font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.facts span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;color:var(--sub)}
+.facts .draft{border-color:#f0cf7a;color:#ffe3a1}
+.stage{background:var(--deep)}
+.stage .wrap{padding-top:16px;padding-bottom:18px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;cursor:pointer}
+.pick{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:14px}
+.grp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grp>b{font-size:14px;font-weight:800;color:var(--sub)}
+.seg2{display:inline-flex;flex-wrap:wrap;background:var(--card);border-radius:24px;padding:4px;gap:4px}
+.seg2 button{min-height:40px;padding:0 16px;border-radius:20px;border:0;background:none;color:var(--sub);font-weight:800;font-size:15px}
+.seg2 button[aria-pressed=true]{background:var(--az);color:#fff}
+.player{position:relative}
+#big{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;border:0;background:rgba(41,98,255,.94);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#big[hidden]{display:none}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ctl button{min-height:44px;min-width:44px;border-radius:22px;border:0;background:var(--card);color:#fff;font-weight:800;padding:0 18px}
+#clock{font-weight:700;color:var(--sub);font-size:15px}
+.now{display:flex;align-items:baseline;gap:10px;margin-top:14px;flex-wrap:wrap}
+.now b{font-size:15px;color:var(--azl);font-weight:800}
+.now q{font-size:18px;font-weight:700;quotes:"\201C" "\201D"}
+#tl{position:relative;margin-top:14px;height:64px;border-radius:10px;overflow:hidden;background:var(--card);touch-action:pan-y;cursor:pointer}
+#tl .seg{position:absolute;top:0;bottom:0;border-right:2px solid var(--deep);background-size:cover;background-position:center}
+#tl .seg span{position:absolute;left:4px;bottom:3px;font-size:11px;font-weight:900;text-shadow:0 1px 3px #000}
+#tl .seg.on{box-shadow:inset 0 0 0 3px var(--az)}
+#ph{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.6);pointer-events:none}
+#pins i{position:absolute;top:0;width:4px;height:100%;margin-left:-2px;background:var(--pin);pointer-events:none}
+.ticks{position:relative;height:18px;font-size:12px;font-weight:700;color:var(--sub)}
+.ticks span{position:absolute;top:2px;transform:translateX(-50%)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{min-height:46px;padding:0 20px;border-radius:23px;border:0;background:var(--az);color:#fff;font-weight:800}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.6;cursor:default}
+.hint{font-size:14px;color:var(--sub)}
+label{display:block;margin-top:12px;font-weight:800;font-size:15px}
+input[type=text],textarea{width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;line-height:1.45}
+textarea{min-height:90px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#form{margin-top:6px}
+#form h3{margin:14px 0 0;font-size:17px}
+#msg{margin-top:10px;font-weight:700;color:var(--azl);min-height:1.5em}
+.notes{padding:28px 0 8px}
+.notes h2{font-size:clamp(24px,4vw,30px)}
+.notes>p{margin:8px 0 0;color:var(--sub);max-width:62ch}
+#list{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.th{background:var(--card);border-radius:12px;padding:12px 14px}
+.th .at{display:inline-flex;align-items:center;min-height:36px;border:0;border-radius:18px;background:var(--deep);color:var(--pin);font-weight:900;padding:0 12px;font-size:14px}
+.th .lab{margin-left:8px;color:var(--sub);font-size:14px;font-weight:700}
+.c{margin-top:8px}
+.c b{font-size:15px}
+.c small{color:var(--sub);margin-left:6px}
+.c p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.th .rep{margin-top:8px;background:none;border:0;color:var(--azl);font-weight:800;min-height:36px;padding:0}
+.empty{color:var(--sub)}
+.beats{padding:30px 0 60px}
+.beats h2{font-size:clamp(24px,4vw,30px);margin-bottom:14px}
+#beats{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:0;border-radius:12px;padding:8px;color:var(--ink)}
+.row img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;display:block}
+.row b{display:block;font-size:14px;color:var(--azl)}
+.row span{display:block;font-size:16px;font-weight:700;line-height:1.35}
+.row.on{box-shadow:inset 0 0 0 2px var(--az)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--sub);font-size:14px}
+@media(max-width:520px){.row{grid-template-columns:96px minmax(0,1fr)}.row img{width:96px}.row span{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>Detox Me explainer film</h1>
+<p class="by">RADCAT for Silent Spring Institute</p>
+<div class="facts"><span>1:05</span><span>15 beats</span><span>2 versions · 3 voices</span><span>Stock footage shown as watermarked previews</span><span class="draft">Draft for review</span></div>
+</header>
+<section class="stage" aria-label="Film">
+<div class="wrap">
+<div class="pick">
+<div class="grp"><b>Version</b><div class="seg2" id="verPick"><button data-v="a" aria-pressed="true">A · Titles over video</button><button data-v="b" aria-pressed="false">B · Side panel</button></div></div>
+<div class="grp"><b>Voice</b><div class="seg2" id="voPick"><button data-k="molly" aria-pressed="true">Molly</button><button data-k="carolyn" aria-pressed="false">Carolyn</button><button data-k="emma" aria-pressed="false">Emma</button></div></div>
+</div>
+<div class="player"><video id="vid" src="film-a.mp4" poster="thumbs/a/poster.jpg" playsinline muted preload="auto"></video><button id="big" aria-label="Play"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M4 3l27 16L4 35z" fill="#fff"/></svg></button></div>
+<div class="ctl"><button id="pp">Play</button><span id="clock">0:00 / 1:05</span><span style="flex:1"></span><button id="fs">Full screen</button></div>
+<div class="now"><b id="nowT">0:00.0 · Beat 1</b><q id="nowQ">Every home tells a story.</q></div>
+<div id="tl" role="slider" aria-label="Film timeline" aria-valuemin="0" aria-valuemax="65" aria-valuenow="0" tabindex="0"><div id="segs"></div><div id="pins"></div><div id="ph"></div></div>
+<div class="ticks" id="ticks"></div>
+<div class="bar" id="addBar" hidden><button class="btn" id="add">Add a note at 0:00.0</button><span class="hint">Pause where you want a change, then add a note. It pins to that moment.</span></div>
+<form id="form" hidden>
+<h3 id="formAt">Note at 0:00.0</h3>
+<label for="who">Your name</label>
+<input type="text" id="who" autocomplete="name" maxlength="60">
+<label for="note">Your note</label>
+<textarea id="note" maxlength="1000" placeholder="What should change here?"></textarea>
+<div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+<div class="bar"><button class="btn" id="save" type="submit">Save note</button><button class="btn ghost" id="cancel" type="button">Cancel</button></div>
+</form>
+<div id="msg" role="status"></div>
+</div>
+</section>
+<section class="notes wrap" id="notes" aria-label="Notes" hidden>
+<h2>Notes</h2>
+<p>Every note on this film, in timeline order. Tap a time to jump to it.</p>
+<div id="list"></div>
+</section>
+<section class="beats wrap" aria-label="Beats">
+<h2>Every beat</h2>
+<div id="beats"></div>
+</section>
+<footer><div class="wrap">Draft for Silent Spring Institute review. Stock clips are iStock previews and will be licensed in full for the final cut. <a href="/explainer/">See the shot list</a>.</div></footer>
+<script>
+{
+const END=65.14;
+const B=[[0,"Every home","Every home tells a story."],[2.603,"Love, creativity, community","A story filled with love, creativity, and community."],[6.654,"Not always visible","Yet, some things in our story are not always visible."],[10.642,"Thousands of chemicals","The average person is exposed to thousands of toxic chemicals in their environment and products in their daily routine."],[17.081,"Today and tomorrow","Chemicals that harm our health today and tomorrow."],[21.354,"Change that story","Let's change that story and give you the power to limit your exposures."],[26.645,"30 years of research","Developed by scientists and 30 years of research."],[30.378,"Palm of your hand","That knowledge is now available in the palm of your hand."],[34.426,"The reveal","Introducing the new Detox Me app by Silent Spring Institute."],[39.434,"Reduce your exposures","Take action to reduce your exposures by..."],[42.529,"Daily tips","Committing to daily tips and actions."],[45.11,"Scan products","Scanning products to build your personal care report."],[48.139,"Wristband","Wearing a wristband to track chemicals in your environment."],[52.118,"Something bigger","Be part of something bigger and change your story today."],[55.919,"Join the project","Order your wristband and join the Detox Me Exposure Project, a research study by Silent Spring Institute."]];
+const $=id=>document.getElementById(id),v=$("vid"),tl=$("tl");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>{s=Math.max(0,s);const m=Math.floor(s/60),r=s-m*60;return m+":"+(r<10?"0":"")+r.toFixed(1)};
+const beatAt=s=>{let i=0;B.forEach((b,k)=>{if(s>=b[0])i=k});return i};
+const end=i=>i+1<B.length?B[i+1][0]:END;
+let ver="a",voice="molly";
+try{const p=JSON.parse(localStorage.getItem("dm-film-pick")||"{}");if(p.ver==="a"||p.ver==="b")ver=p.ver;if(["molly","carolyn","emma"].includes(p.voice))voice=p.voice}catch(e){}
+const VNAME={molly:"Molly",carolyn:"Carolyn",emma:"Emma"};
+const thumb=i=>`thumbs/${ver}/${String(i+1).padStart(2,"0")}.jpg`;
+$("segs").innerHTML=B.map((b,i)=>`<div class="seg" style="left:${b[0]/END*100}%;width:${(end(i)-b[0])/END*100}%;background-image:url(${thumb(i)})"><span>${i+1}</span></div>`).join("");
+$("ticks").innerHTML=[0,15,30,45,END].map(t=>`<span style="left:${t/END*100}%">${t===END?"1:05":fmt(t).replace(".0","")}</span>`).join("");
+$("beats").innerHTML=B.map((b,i)=>`<button class="row" data-i="${i}"><img src="${thumb(i)}" alt="" loading="lazy"><div><b>${fmt(b[0])} · Beat ${i+1}, ${esc(b[1])}</b><span>${esc(b[2])}</span></div></button>`).join("");
+const segs=[...document.querySelectorAll("#segs .seg")],rows=[...document.querySelectorAll(".row")];
+let last=-1;
+function tick(){const s=v.currentTime||0,i=beatAt(s);$("clock").textContent=`${fmt(s).replace(/\.\d$/,"")} / 1:05`;$("ph").style.left=(s/END*100)+"%";tl.setAttribute("aria-valuenow",Math.round(s));
+ $("nowT").textContent=`${fmt(s)} · Beat ${i+1}`;$("add").textContent=`Add a note at ${fmt(s)}`;
+ if(i!==last){last=i;$("nowQ").textContent=B[i][2];segs.forEach((g,k)=>g.classList.toggle("on",k===i));rows.forEach((r,k)=>r.classList.toggle("on",k===i))}}
+const au=new Audio();au.preload="auto";au.src=`voice-${voice}.mp3`;
+const syncA=()=>{if(Math.abs(au.currentTime-v.currentTime)>.12){try{au.currentTime=v.currentTime}catch(e){}}};
+let raf=0;const loop=()=>{tick();syncA();raf=v.paused?0:requestAnimationFrame(loop)};
+const setPP=()=>{const p=v.paused;$("pp").textContent=p?"Play":"Pause";$("big").hidden=!p};
+function play(){try{au.currentTime=v.currentTime}catch(e){}Promise.all([v.play(),au.play()]).catch(()=>{})}
+function pause(){v.pause();au.pause()}
+$("pp").addEventListener("click",()=>v.paused?play():pause());$("big").addEventListener("click",play);
+v.addEventListener("click",()=>v.paused?play():pause());
+v.addEventListener("pause",()=>{au.pause();setPP()});v.addEventListener("play",setPP);
+v.addEventListener("playing",()=>{try{au.currentTime=v.currentTime}catch(e){}au.play().catch(()=>{})});
+v.addEventListener("waiting",()=>au.pause());v.addEventListener("seeked",()=>{try{au.currentTime=v.currentTime}catch(e){}});
+v.addEventListener("ended",()=>{au.pause();setPP()});
+$("fs").addEventListener("click",()=>{try{(v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen).call(v)}catch(e){}});
+function savePick(){try{localStorage.setItem("dm-film-pick",JSON.stringify({ver,voice}))}catch(e){}}
+function marks(){document.querySelectorAll("#verPick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===ver));document.querySelectorAll("#voPick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===voice))}
+function setVer(nv){if(nv===ver)return;const t=v.currentTime,was=!v.paused;ver=nv;pause();v.src=`film-${ver}.mp4`;v.poster=`thumbs/${ver}/poster.jpg`;
+ v.addEventListener("loadedmetadata",()=>{v.currentTime=t;tick();if(was)play()},{once:true});
+ segs.forEach((g,k)=>g.style.backgroundImage=`url(${thumb(k)})`);rows.forEach((r,k)=>r.querySelector("img").src=thumb(k));marks();savePick()}
+function setVoice(k){if(k===voice)return;const was=!v.paused;voice=k;au.src=`voice-${k}.mp3`;try{au.currentTime=v.currentTime}catch(e){}
+ if(was)au.play().catch(()=>{});else au.addEventListener("loadedmetadata",()=>{try{au.currentTime=v.currentTime}catch(e){}},{once:true});marks();savePick()}
+$("verPick").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setVer(b.dataset.v)});
+$("voPick").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setVoice(b.dataset.k)});
+if(ver!=="a"){v.src=`film-${ver}.mp4`;v.poster=`thumbs/${ver}/poster.jpg`}marks();
+v.addEventListener("play",()=>{if(!raf)raf=requestAnimationFrame(loop)});
+["pause","seeked","timeupdate","loadedmetadata"].forEach(e=>v.addEventListener(e,tick));
+const timeAtX=cx=>{const r=tl.getBoundingClientRect();return Math.min(END,Math.max(0,(cx-r.left)/r.width*END))};
+const seek=s=>{v.currentTime=Math.min(END-.05,s);try{au.currentTime=v.currentTime}catch(e){}tick()};
+tl.addEventListener("click",e=>seek(timeAtX(e.clientX)));
+tl.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();seek((v.currentTime||0)+(e.key==="ArrowRight"?1:-1))}});
+rows.forEach(r=>r.addEventListener("click",()=>{seek(B[+r.dataset.i][0]+.05);v.scrollIntoView({block:"center",behavior:"smooth"})}));
+
+/* ---- notes, saved by /api/comments for this page (the same store as the shot list's comments) ---- */
+const API="/api/comments",PAGE="/film/";
+const norm=p=>{p=String(p||"/").replace(/index\.html$/,"");return p.endsWith("/")?p:p+"/"};
+const label=s=>{const i=beatAt(s);return `${fmt(s)} · Beat ${i+1}, ${B[i][1]} · ${ver.toUpperCase()}, ${VNAME[voice]}`};
+let threads=[],noteAt=0,replyTo=null;
+const msg=$("msg"),form=$("form");
+try{$("who").value=localStorage.getItem("dm-review-name")||""}catch(e){}
+const api=body=>fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok)throw j;return j}));
+const timeOf=t=>Math.max(0,Math.min(END,(+t.anchor.fx||0)*END));
+function draw(){
+ threads.sort((a,b)=>timeOf(a)-timeOf(b));
+ $("pins").innerHTML=threads.map(t=>`<i style="left:${timeOf(t)/END*100}%"></i>`).join("");
+ const L=$("list");L.textContent="";
+ if(!threads.length){const p=document.createElement("p");p.className="empty";p.textContent="No notes yet.";L.appendChild(p);return}
+ for(const t of threads){
+  const d=document.createElement("div");d.className="th";
+  const at=document.createElement("button");at.className="at";at.type="button";at.textContent=fmt(timeOf(t));at.onclick=()=>{pause();seek(timeOf(t));v.scrollIntoView({block:"center",behavior:"smooth"})};
+  const lab=document.createElement("span");lab.className="lab";lab.textContent=String(t.anchor.label||"").replace(/^\d+:\d+\.\d · /,"");
+  d.append(at,lab);
+  for(const c of t.comments){const e=document.createElement("div");e.className="c";const n=document.createElement("b");n.textContent=c.name||"Guest";const w=document.createElement("small");w.textContent=c.at?new Date(c.at).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";const p=document.createElement("p");p.textContent=c.text;e.append(n,w,p);d.appendChild(e)}
+  const r=document.createElement("button");r.className="rep";r.type="button";r.textContent="Reply";r.onclick=()=>openForm(timeOf(t),t);d.appendChild(r);
+  L.appendChild(d)}
+}
+function openForm(s,thread){replyTo=thread||null;noteAt=s;if(!thread){pause();seek(s)}
+ $("formAt").textContent=thread?`Reply to the note at ${fmt(s)}`:`Note at ${fmt(s)} · Beat ${beatAt(s)+1}, ${B[beatAt(s)][1]}`;
+ $("save").textContent=thread?"Save reply":"Save note";form.hidden=false;msg.textContent="";
+ form.scrollIntoView({block:"center",behavior:"smooth"});($("who").value?$("note"):$("who")).focus()}
+$("add").addEventListener("click",()=>openForm(v.currentTime||0));
+$("cancel").addEventListener("click",()=>{form.hidden=true;$("note").value=""});
+form.addEventListener("submit",async e=>{e.preventDefault();
+ const name=$("who").value.trim(),text=$("note").value.trim();
+ if(!text){msg.textContent="Write a note first.";return}
+ try{localStorage.setItem("dm-review-name",name)}catch(e){}
+ $("save").disabled=true;msg.textContent="Saving…";
+ try{
+  if(replyTo){const res=await api({action:"reply",thread:replyTo.id,name,text,website:$("website").value});if(res.comment)replyTo.comments.push(res.comment)}
+  else{const anchor={path:"#tl",fx:noteAt/END,fy:.5,label:label(noteAt),page:PAGE};const res=await api({action:"create",anchor,name,text,website:$("website").value});if(res.thread&&res.comment)threads.push({id:res.thread,anchor:res.anchor||anchor,comments:[res.comment]})}
+  $("note").value="";form.hidden=true;msg.textContent="Saved. Thanks.";draw()}
+ catch(err){msg.textContent="That didn't save. Try again in a moment."}
+ finally{$("save").disabled=false}});
+fetch(API).then(r=>r.json()).then(j=>{if(j.mode!=="on")return;$("addBar").hidden=false;$("notes").hidden=false;
+ threads=(j.threads||[]).filter(t=>t&&t.anchor&&t.comments&&t.comments.length&&norm(t.anchor.page)===PAGE);draw()}).catch(()=>{});
+tick();
+}
+</script>
+</body>
+</html>
