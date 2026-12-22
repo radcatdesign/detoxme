@@ -79,7 +79,7 @@ The shot list for the explainer film is at https://detoxme.vercel.app/explainer/
 
 ## Terms page
 
-The footer's Terms link opens `/terms/`, the app's paid-feature terms as SSI sent them (Dec 22, from the app's terms for app review). Edit `src/terms.md` and rebuild the page with `python3 tools/build_terms.py .` (needs pandoc). The Word file had the effective date in brackets; the page shows it without them.
+The footer's Terms link opens `terms/` (relative, so it works at `/` here and at `/landing/` on the launchpad), the app's paid-feature terms as SSI sent them (Dec 22, from the app's terms for app review). Edit `src/terms.md` and rebuild the page with `python3 tools/build_terms.py .` (needs pandoc). The Word file had the effective date in brackets; the page shows it without them.
 
 ## QR scan tracking
 

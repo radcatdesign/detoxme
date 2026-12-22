@@ -1,4 +1,4 @@
-"""Copy the built page and the assistant backend into a checkout of radcatdesign/detoxme-launchpad,
+"""Copy the built page, the terms page and the assistant backend into a checkout of radcatdesign/detoxme-launchpad,
 which Vercel serves at https://detoxme-launchpad.vercel.app/landing/.
 
     python3 tools/build.py .
@@ -17,6 +17,8 @@ os.makedirs(os.path.join(launchpad, "landing"), exist_ok=True)
 os.makedirs(os.path.join(launchpad, "api", "_kb"), exist_ok=True)
 
 shutil.copyfile(os.path.join(root, "index.html"), os.path.join(launchpad, "landing", "index.html"))
+os.makedirs(os.path.join(launchpad, "landing", "terms"), exist_ok=True)
+shutil.copyfile(os.path.join(root, "terms", "index.html"), os.path.join(launchpad, "landing", "terms", "index.html"))
 shutil.copyfile(os.path.join(root, "src", "assistant-kb.json"), os.path.join(launchpad, "api", "_kb", "assistant-kb.json"))
 
 # Same function, reading the knowledge file from api/_kb (underscored folders are not deployed as functions).
@@ -32,4 +34,4 @@ open(os.path.join(launchpad, "api", "assistant.js"), "w").write(fn)
 os.makedirs(os.path.join(launchpad, "api", "_lib"), exist_ok=True)
 for rel in ("checkout.js", "stripe-webhook.js", os.path.join("_lib", "stripe.js")):
     shutil.copyfile(os.path.join(root, "api", rel), os.path.join(launchpad, "api", rel))
-print("synced landing/index.html and api/ (assistant, checkout, stripe-webhook)")
+print("synced landing/index.html, landing/terms/ and api/ (assistant, checkout, stripe-webhook)")

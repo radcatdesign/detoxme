@@ -69,7 +69,7 @@ footer p{{margin:0}}
 <body>
 <header>
 <div class="wrap">
-<div class="top"><a href="/" aria-label="Detox Me home">{lockup}</a><a href="/">Back to Detox Me</a></div>
+<div class="top"><a href="../" aria-label="Detox Me home">{lockup}</a><a href="../">Back to Detox Me</a></div>
 <h1>{title}</h1>
 <p class="eff">{eff}</p>
 </div>
