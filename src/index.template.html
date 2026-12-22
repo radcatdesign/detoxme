@@ -422,7 +422,13 @@ html.anm [data-anm-scroll-reveal] > * { opacity: 0; }
 .study-note strong { font-weight: 800; color: #fff; }
 .study-note .mark { flex: none; border: 0; background: var(--azure); color: #fff; }
 .study-get { display: grid; gap: 10px; }
-.cell-media img.band-inset { position: absolute; inset: auto 14px 10px auto; width: clamp(112px, 30%, 184px); height: auto; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(5, 18, 44, 0.5)); }
+/* The wristband sits beside the join line, off the photo */
+.study-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 22px clamp(16px, 2.4vw, 32px); }
+.study-join { display: grid; gap: 22px; }
+.band-prod { width: clamp(132px, 15vw, 196px); display: grid; justify-items: center; gap: 10px; }
+.band-prod img { width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgba(5, 18, 44, 0.55)); }
+.band-prod figcaption { font-size: var(--fs-small); font-weight: 700; color: var(--on-navy-2); text-align: center; }
+@media (max-width: 599px) { .study-row { grid-template-columns: 1fr; } .band-prod { grid-row: 1; justify-self: center; width: 150px; } }
 .study-form { margin-top: 4px; }
 .cell-media { grid-column: 8 / 13; grid-row: 1 / 3; position: relative; overflow: hidden; min-height: 420px; }
 .cell-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
@@ -1025,14 +1031,19 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
             <h2 class="display" id="study-title">Wear a wristband.<br> Track your exposures</h2>
             <p class="lead">Wear a chemical-sensing wristband for 7 days and get a report on 100+ chemicals, plus actions you can take to protect your health.</p>
             <p class="bonus"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg><span>Sign up and you'll also get 2 free months of access to our personal care product report.</span></p>
-            <p class="study-note"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span><span>By wearing a wristband, you will join the <strong>Detox Me Exposure Project</strong>.</span></p>
-            <div class="study-get">
-              <div class="stores" data-note="Links go to the current Detox Me listings · the new app ships as an update"><a class="store" href="https://apps.apple.com/us/app/detox-me/id1056195091" target="_blank" rel="noopener" data-track="store_ios_study" aria-label="Download Detox Me on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=org.silentspring.myapplication" target="_blank" rel="noopener" data-track="store_android_study" aria-label="Get Detox Me on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small>Google Play</span></a></div>
-              <p class="stores-note">Join the study in the Detox Me app.</p>
+            <div class="study-row">
+              <div class="study-join">
+                <p class="study-note"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span><span>By wearing a wristband, you will join the <strong>Detox Me Exposure Project</strong>.</span></p>
+                <div class="study-get">
+                  <div class="stores" data-note="Links go to the current Detox Me listings · the new app ships as an update"><a class="store" href="https://apps.apple.com/us/app/detox-me/id1056195091" target="_blank" rel="noopener" data-track="store_ios_study" aria-label="Download Detox Me on the App Store (opens in a new tab)"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=org.silentspring.myapplication" target="_blank" rel="noopener" data-track="store_android_study" aria-label="Get Detox Me on Google Play (opens in a new tab)"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+                  <p class="stores-note">Join the study in the Detox Me app.</p>
+                </div>
+              </div>
+              <figure class="band-prod" data-note="Product render of the Fresh Air wristband from the Figma photo library, cut out"><img src="{{IMG_WRISTBANDCUT}}" alt="The Fresh Air wristband: a navy silicone strap with a round air sampler." width="360" height="435" loading="lazy"><figcaption>The Fresh Air wristband</figcaption></figure>
             </div>
           </div>
         </div>
-        <figure class="cell-media"><img src="{{IMG_FAMILY}}" alt="A mother plays with her two young children in a park, wearing a wristband." width="1100" height="825"><img class="band-inset" src="{{IMG_WRISTBANDCUT}}" alt="The Fresh Air wristband: a navy silicone strap with a round air sampler." width="360" height="435" loading="lazy" data-note="Product render of the Fresh Air wristband from the Figma photo library, cut out"></figure>
+        <figure class="cell-media"><img src="{{IMG_FAMILY}}" alt="A mother plays with her two young children in a park, wearing a wristband." width="1100" height="825"></figure>
         <div class="bento-sub" data-note="SSI copy, Dec 1 · IRB review">
           <h3>The Detox Me Exposure Project</h3>
           <p class="label">A research study by Silent Spring Institute</p>
@@ -1110,7 +1121,7 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
           </details>
           <details class="more" name="pcr-more">
             <summary>How it's different</summary>
-            <div class="more-body"><p>Unlike other apps, which look at products one at a time, we analyze your whole personal care routine: the hazardous ingredients in all your products and how much you're exposed based on how you use each product. Then we prioritize what to replace and give you clear steps to reduce your exposure, backed by the latest science.</p></div>
+            <div class="more-body"><p>Unlike other apps, which look at products one at a time, we analyze your whole personal care routine: the hazardous ingredients in all your products and how much you're exposed based on how you use each product. Then we prioritize what to replace and give you clear steps to reduce your exposure, backed by the latest science.</p><p>And unlike apps that depend on barcodes or product databases, we don't need your product to be listed anywhere. Our app reads the ingredient list directly from the label, so any product can be analyzed.</p></div>
           </details>
           <details class="more" name="pcr-more">
             <summary>For a deeper dive</summary>
@@ -1388,11 +1399,11 @@ html.cmode .cm-hint, html.cmode .cm-bar, html.cmode .cm-bar * { cursor: pointer 
         <p>Detox Me is a project of <a class="ilink" href="https://silentspring.org/" target="_blank" rel="noopener" data-track="footer_ssi">Silent Spring Institute</a>.</p>
         <a class="btn footer-donate" href="https://silentspring.org/donate" target="_blank" rel="noopener" data-track="footer_donate">Donate</a>
       </div>
-      <nav aria-label="Footer" data-note="Terms still needs the app's terms text (or a URL for it) from SSI">
+      <nav aria-label="Footer">
         <a class="tlink" href="https://silentspring.org/" target="_blank" rel="noopener" data-track="footer_ssi_site" data-anm-text-underline>silentspring.org</a>
         <a class="tlink" href="mailto:detoxme@silentspring.org" data-track="footer_contact" data-anm-text-underline>detoxme@silentspring.org</a>
         <a class="tlink" href="https://silentspring.org/detox-me-app-tips-healthier-living/detox-me-app-privacy-policy" target="_blank" rel="noopener" data-track="footer_privacy" data-anm-text-underline>Privacy policy</a>
-        <a class="tlink" href="#terms" data-track="footer_terms" data-anm-text-underline>Terms</a>
+        <a class="tlink" href="/terms/" data-track="footer_terms" data-anm-text-underline>Terms</a>
       </nav>
     </div>
     <div class="footer-legal">

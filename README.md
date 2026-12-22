@@ -77,6 +77,10 @@ The shot list for the explainer film is at https://detoxme.vercel.app/explainer/
 - **Rewrite ideas:** in edit mode each text field gets a ✦ Rewrite button (on hover, or while you're in the field). It sends the text, the shot around it and the whole voiceover script to `api/rewrite.js`, which asks Claude for four alternatives; click one to swap it in. Chips (Shorter, Warmer and so on) or a typed direction steer it, and More ideas asks for different ones. The prompt and the copy rules it follows (no outcome promises, no fear, no other brands, no new claims, no em dashes) are in `api/_lib/rewrite-prompt.js`. It needs one of: `ANTHROPIC_API_KEY` in Vercel (model `REWRITE_MODEL`, default `claude-sonnet-5-5`), or Vercel AI Gateway credit on the team, which it reaches with the deployment's own OIDC token (model `REWRITE_GATEWAY_MODEL`, default `anthropic/claude-sonnet-5.5`). Only someone with the edit key can use it.
 - New frames: add the JPEG (960 x 540) to `explainer/frames/` and its name to `FRAMES` in `explainer/board.js`.
 
+## Terms page
+
+The footer's Terms link opens `/terms/`, the app's paid-feature terms as SSI sent them (Dec 22, from the app's terms for app review). Edit `src/terms.md` and rebuild the page with `python3 tools/build_terms.py .` (needs pandoc). The Word file had the effective date in brackets; the page shows it without them.
+
 ## QR scan tracking
 
 The printed rack cards carry QR codes that point at `https://detoxmeapp.org/?c=<code>`:
@@ -98,7 +102,6 @@ The printed rack cards carry QR codes that point at `https://detoxmeapp.org/?c=<
 Open items are marked with `data-note` attributes in `src/index.template.html` (stripped from the built page). The main ones:
 
 - The newsletter form hands off to silentspring.org/sign-up until `notifyEndpoint` is set (see Newsletter).
-- The footer Terms link needs the app's terms text or a URL from SSI.
 - The gift card photo is still the AI kit render. Swap in a photo of the real mailer and insert.
 - The hero film needs `sizzleSrc` and captions in the same block. Until then the play button says the film is coming soon, and the poster is the hero photo.
 - Copy marked as RADCAT drafts needs SSI and IRB sign-off.
