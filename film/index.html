@@ -93,12 +93,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--sub);fon
 <header class="wrap">
 <h1>Detox Me Sizzle</h1>
 <p class="by">RADCAT for Silent Spring Institute</p>
-<div class="facts"><span>1:05</span><span>15 beats</span><span>2 versions · 3 voices</span><span>Stock footage shown as watermarked previews</span><span class="draft">Draft for review</span></div>
+<div class="facts"><span>1:05</span><span>15 beats</span><span>3 voices</span><span>Stock footage shown as watermarked previews</span><span class="draft">Draft for review</span></div>
 </header>
 <section class="stage" aria-label="Film">
 <div class="wrap">
 <div class="pick">
-<div class="grp"><b>Version</b><div class="seg2" id="verPick"><button data-v="a" aria-pressed="true">A · Titles over video</button><button data-v="b" aria-pressed="false">B · Side panel</button></div></div>
 <div class="grp"><b>Voice</b><div class="seg2" id="voPick"><button data-k="molly" aria-pressed="true">Molly</button><button data-k="carolyn" aria-pressed="false">Carolyn</button><button data-k="emma" aria-pressed="false">Emma</button></div></div>
 </div>
 <div class="player"><video id="vid" src="film-a.mp4" poster="thumbs/a/poster.jpg" playsinline muted preload="auto"></video><button id="big" aria-label="Play"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M4 3l27 16L4 35z" fill="#fff"/></svg></button></div>
@@ -139,8 +138,8 @@ const fmt=s=>{s=Math.max(0,s);const m=Math.floor(s/60),r=s-m*60;return m+":"+(r<
 const beatAt=s=>{let i=0;B.forEach((b,k)=>{if(s>=b[0])i=k});return i};
 const end=i=>i+1<B.length?B[i+1][0]:END;
 let ver="a",voice="molly";
-try{const p=JSON.parse(localStorage.getItem("dm-film-pick")||"{}");if(p.ver==="a"||p.ver==="b")ver=p.ver;if(["molly","carolyn","emma"].includes(p.voice))voice=p.voice}catch(e){}
 const VNAME={molly:"Molly",carolyn:"Carolyn",emma:"Emma"};
+try{const p=JSON.parse(localStorage.getItem("dm-film-pick")||"{}");if(Object.keys(VNAME).includes(p.voice))voice=p.voice}catch(e){}
 const thumb=i=>`thumbs/${ver}/${String(i+1).padStart(2,"0")}.jpg`;
 $("segs").innerHTML=B.map((b,i)=>`<div class="seg" style="left:${b[0]/END*100}%;width:${(end(i)-b[0])/END*100}%;background-image:url(${thumb(i)})"><span>${i+1}</span></div>`).join("");
 $("ticks").innerHTML=[0,15,30,45,END].map(t=>`<span style="left:${t/END*100}%">${t===END?"1:05":fmt(t).replace(".0","")}</span>`).join("");
@@ -164,13 +163,12 @@ v.addEventListener("waiting",()=>au.pause());v.addEventListener("seeked",()=>{tr
 v.addEventListener("ended",()=>{au.pause();setPP()});
 $("fs").addEventListener("click",()=>{try{(v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen).call(v)}catch(e){}});
 function savePick(){try{localStorage.setItem("dm-film-pick",JSON.stringify({ver,voice}))}catch(e){}}
-function marks(){document.querySelectorAll("#verPick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===ver));document.querySelectorAll("#voPick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===voice))}
+function marks(){document.querySelectorAll("#voPick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===voice))}
 function setVer(nv){if(nv===ver)return;const t=v.currentTime,was=!v.paused;ver=nv;pause();v.src=`film-${ver}.mp4`;v.poster=`thumbs/${ver}/poster.jpg`;
  v.addEventListener("loadedmetadata",()=>{v.currentTime=t;tick();if(was)play()},{once:true});
  segs.forEach((g,k)=>g.style.backgroundImage=`url(${thumb(k)})`);rows.forEach((r,k)=>r.querySelector("img").src=thumb(k));marks();savePick()}
 function setVoice(k){if(k===voice)return;const was=!v.paused;voice=k;au.src=`voice-${k}.mp3`;try{au.currentTime=v.currentTime}catch(e){}
  if(was)au.play().catch(()=>{});else au.addEventListener("loadedmetadata",()=>{try{au.currentTime=v.currentTime}catch(e){}},{once:true});marks();savePick()}
-$("verPick").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setVer(b.dataset.v)});
 $("voPick").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setVoice(b.dataset.k)});
 if(ver!=="a"){v.src=`film-${ver}.mp4`;v.poster=`thumbs/${ver}/poster.jpg`}marks();
 v.addEventListener("play",()=>{if(!raf)raf=requestAnimationFrame(loop)});
@@ -184,7 +182,7 @@ rows.forEach(r=>r.addEventListener("click",()=>{seek(B[+r.dataset.i][0]+.05);v.s
 /* ---- notes, saved by /api/comments for this page (the same store as the shot list's comments) ---- */
 const API="/api/comments",PAGE="/film/";
 const norm=p=>{p=String(p||"/").replace(/index\.html$/,"");return p.endsWith("/")?p:p+"/"};
-const label=s=>{const i=beatAt(s);return `${fmt(s)} · Beat ${i+1}, ${B[i][1]} · ${ver.toUpperCase()}, ${VNAME[voice]}`};
+const label=s=>{const i=beatAt(s);return `${fmt(s)} · Beat ${i+1}, ${B[i][1]} · ${VNAME[voice]}`};
 let threads=[],noteAt=0,replyTo=null;
 const msg=$("msg"),form=$("form");
 try{$("who").value=localStorage.getItem("dm-review-name")||""}catch(e){}
